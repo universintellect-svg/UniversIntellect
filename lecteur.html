@@ -91,6 +91,23 @@ body.nuit .pg .num{background:rgba(0,0,0,.6);color:#9fb4e6}
   <form id="sf"><input id="sq" type="search" placeholder="Un mot ou une expression…" aria-label="Rechercher"><button type="submit">Chercher</button><button type="button" class="x" id="sx">Fermer</button></form>
   <div id="sr"></div>
 </div></div>
+<script id="pfill">(function(g){
+  var U8 = g.Uint8Array && g.Uint8Array.prototype, def = function(o, k, v){ if (o && !(k in o)) Object.defineProperty(o, k, {value: v, writable: true, configurable: true}); };
+  def(U8, "toHex", function(){ var s = "", i; for (i = 0; i < this.length; i++) s += (this[i] < 16 ? "0" : "") + this[i].toString(16); return s; });
+  def(U8, "toBase64", function(o){ var s = "", i, c = 32768; for (i = 0; i < this.length; i += c) s += String.fromCharCode.apply(null, this.subarray(i, i + c)); var b = btoa(s); if (o && o.alphabet === "base64url") b = b.replace(/\+/g, "-").replace(/\//g, "_"); if (o && o.omitPadding) b = b.replace(/=+$/, ""); return b; });
+  if (g.Uint8Array){
+    def(g.Uint8Array, "fromBase64", function(str, o){ str = String(str).replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, ""); while (str.length % 4) str += "="; var bin = atob(str), a = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; });
+    def(g.Uint8Array, "fromHex", function(str){ str = String(str); var a = new Uint8Array(str.length >> 1), i; for (i = 0; i < a.length; i++) a[i] = parseInt(str.substr(i * 2, 2), 16); return a; });
+  }
+  def(g.Math, "sumPrecise", function(it){ var s = 0; for (var x of it) s += x; return s; });
+  if (g.URL) def(g.URL, "parse", function(u, b){ try { return new URL(u, b); } catch (e){ return null; } });
+  [g.Map, g.WeakMap].forEach(function(C){ if (!C) return; def(C.prototype, "getOrInsert", function(k, v){ if (!this.has(k)) this.set(k, v); return this.get(k); }); def(C.prototype, "getOrInsertComputed", function(k, f){ if (!this.has(k)) this.set(k, f(k)); return this.get(k); }); });
+  def(g.Promise, "try", function(f){ var a = [].slice.call(arguments, 1); return new Promise(function(ok){ ok(f.apply(null, a)); }); });
+  def(g.Promise, "withResolvers", function(){ var r = {}; r.promise = new Promise(function(a, b){ r.resolve = a; r.reject = b; }); return r; });
+  def(g.Array.prototype, "at", function(n){ n = Math.trunc(n) || 0; if (n < 0) n += this.length; return this[n]; });
+  def(g.Object, "groupBy", function(it, f){ var o = Object.create(null), i = 0; for (var x of it){ var k = f(x, i++); (o[k] = o[k] || []).push(x); } return o; });
+})(typeof globalThis !== "undefined" ? globalThis : self);
+</script>
 <script>(function(){
 /**
  * @licstart The following is the entire license notice for the
@@ -94811,7 +94828,7 @@ function bindPicker(){
 let pdfjs;
 function loadLib(){
   if (!window.pdfjsLib) throw new Error("pdf.js absent");
-  pdfjs = window.pdfjsLib; pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([document.getElementById("pdfw").textContent], {type: "text/javascript"}));
+  pdfjs = window.pdfjsLib; pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([document.getElementById("pfill").textContent + "\n" + document.getElementById("pdfw").textContent], {type: "text/javascript"}));
 }
 window.addEventListener("error", e => { if (!N) showMsg("Petit problème", "<p>Le lecteur a rencontré une erreur : " + esc(e.message || "inconnue") + "</p><p>Essayez d'ouvrir cette page avec Chrome.</p>"); });
 
