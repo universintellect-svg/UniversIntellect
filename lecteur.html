@@ -94941,16 +94941,28 @@ $("#sr").onclick = e => { const a = e.target.closest("a[data-p]"); if (!a) retur
 async function open(src, k){
   key = k; cache = {};
   $("#pages").innerHTML = `<div class="load"><div class="spin"></div><div id="ld">Ouverture du livre…</div></div>`;
-  const task = pdfjs.getDocument(src);
-  task.onProgress = p => { if (p.total){ const pc = Math.round(p.loaded / p.total * 100); $("#prog i").style.width = pc + "%"; const l = $("#ld"); if (l) l.textContent = "Chargement du livre… " + pc + " %"; } };
-  try { doc = await task.promise; }
+  const run = s => { const task = pdfjs.getDocument(s); task.onProgress = p => { if (p.total){ const pc = Math.round(p.loaded / p.total * 100); $("#prog i").style.width = pc + "%"; const l = $("#ld"); if (l) l.textContent = "Chargement du livre… " + pc + " %"; } }; return task.promise; };
+  try {
+    try { doc = await run(src); }
+    catch(e1){
+      const s1 = e1 && e1.status;
+      if (s1 === 401 || s1 === 403 || s1 === 404 || (e1 && e1.name === "PasswordException")) throw e1;
+      // 2e essai : téléchargement complet du fichier (sans lecture par morceaux)
+      try { doc = await run(Object.assign({}, src, {disableRange: true, disableStream: true, disableAutoFetch: false})); }
+      catch(e2){
+        // 3e essai : téléchargement manuel puis ouverture depuis la mémoire
+        const r = await fetch(src.url); if (!r.ok){ const er = new Error("HTTP " + r.status); er.status = r.status; throw er; }
+        doc = await run({data: new Uint8Array(await r.arrayBuffer())});
+      }
+    }
+  }
   catch(err){
     $("#prog i").style.width = "0";
     const st = err && err.status;
     if (err && err.name === "PasswordException") return showMsg("Livre protégé", "<p>Ce fichier est protégé par un mot de passe et ne peut pas être ouvert ici.</p>");
     if (st === 403 || st === 401) return showMsg("Accès refusé", "<p>Le livre n'est pas partagé publiquement, ou la clé de lecture n'est pas autorisée pour ce site.</p><p>Dans Google Drive : <b>Partager → Accès général → Tous les utilisateurs disposant du lien (lecteur)</b>.</p>");
     if (st === 404) return showMsg("Livre introuvable", "<p>Ce livre n'existe plus à cette adresse. Contactez-nous sur universintellect@gmail.com.</p>");
-    return showMsg("Ouverture impossible", "<p>Le livre n'a pas pu être chargé. Vérifiez votre connexion Internet, puis réessayez.</p>", `<p><a class="btn" href="" onclick="location.reload();return false">Réessayer</a></p>`);
+    return showMsg("Ouverture impossible", "<p>Le livre n'a pas pu être chargé. Vérifiez votre connexion Internet, puis réessayez.</p><p style='font-size:12px;color:#6b7799'>Détail technique : " + String((err && (err.name + " " + (err.message || err.status || ""))) || err).replace(/[<>&]/g, " ").slice(0, 160) + "</p>", `<p><a class="btn" href="" onclick="location.reload();return false">Réessayer</a></p>`);
   }
   $("#prog i").style.width = "100%"; setTimeout(() => $("#prog i").style.width = "0", 600);
   N = doc.numPages; $("#pTot").textContent = N; $("#pIn").max = N; $("#bar").hidden = false;
