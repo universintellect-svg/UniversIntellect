@@ -163,6 +163,8 @@
   .submsg.errm{background:#fdeeee;border:1px solid #f3c0c0;color:#8a1f1f}
   .submsg.okm{background:#e8f7ee;border:1px solid #b9e3c8;color:#17623a}
   .submsg.infom{background:#eef4ff;border:1px solid #c5d9ff;color:#1c3f86}
+  #rdPop{position:fixed;inset:0;z-index:300;background:rgba(0,24,88,.5);display:flex;align-items:center;justify-content:center;padding:20px}.rdbox{position:relative;background:#fff;border-radius:16px;max-width:360px;width:100%;padding:24px 46px 22px 22px;box-shadow:0 16px 44px rgba(0,24,88,.4);color:#1c3f86;font-size:15.5px;line-height:1.5}.rdbox p{margin:0}.rdx{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #9db8ee;background:#fff;color:#1c3f86;font-size:20px;line-height:1;cursor:pointer;padding:0}
+  .fhint{display:block;font-weight:400;font-size:12px;opacity:.7}.cnt{display:block;text-align:right;font-size:12px;opacity:.7;margin-top:2px}.cnt.full{color:#b3261e;opacity:1}
   .readmsg{position:relative;padding:16px 38px 16px 16px;margin:0;font-size:15px;min-height:70px;display:flex;align-items:center}.readmsg[hidden],#actRow[hidden]{display:none}
   .xclose{position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;border:1px solid #9db8ee;background:#fff;color:#1c3f86;font-size:18px;line-height:1;cursor:pointer;padding:0}
   .backrow{padding:6px 0 38px}.backrow .wrap{text-align:left}
@@ -445,6 +447,7 @@ form.f .rd input{width:auto;min-width:0;margin:0}
 .pselopts[hidden]{display:none}.pselopts button{text-align:left;padding:12px 14px;border:0;background:transparent;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}.pselopts button:hover{background:#eef3ff}.pselopts button.on{background:var(--accent,#0040b8);color:#fff}
 .prodtabs{margin:14px 0}.prodtabs button{border:1px solid #c9d0e0;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.prodtabs button.on{background:var(--accent,#0040b8);color:#fff;border-color:transparent}
 .pv-imgs{display:grid;gap:8px;margin:10px 0}.pv-imgs img{width:100%;border-radius:12px;display:block}
+.annmore{grid-column:1/-1;text-align:center;margin:6px 0 0}.annmore span{color:var(--accent,#0040b8);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ann{padding:0;overflow:hidden;cursor:pointer}.ann-img{position:relative;aspect-ratio:16/9;background:#000}.ann-img img{width:100%;height:100%;object-fit:cover;display:block}.ann .play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
 .ann .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}@media(min-width:800px){.ann.big{grid-column:span 2}}
 .yt{position:relative;aspect-ratio:16/9;margin:10px 0}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
@@ -493,7 +496,7 @@ form.f .rd input{width:auto;min-width:0;margin:0}
       </div>
     </div>
     <h4 class="fsoc">Suivez-nous</h4><div class="soc" id="socFoot"></div>
-    <div class="copy">© 2026 UniversIntellect. Tous droits réservés. · Développé par Johel Yad Muaku.</div>
+    <div class="copy">© 2027 UniversIntellect. Tous droits réservés. · Développé par Johel Yad Muaku.</div>
   </div>
 </footer>
 
@@ -760,6 +763,8 @@ function heroPhoto(img, title, text, small){
 }
 const ICON = {book:I("book"), audio:I("headphones"), video:I("play")};
 const TYPE = {book:"Livre", audio:"Audio", video:"Vidéo"};
+function closeReadPop(){ const p = $("#rdPop"); if (p) p.remove(); }
+function readPop(txt){ closeReadPop(); const d = document.createElement("div"); d.id = "rdPop"; d.innerHTML = `<div class="rdbox" role="dialog" aria-modal="true" aria-label="Information"><button type="button" class="rdx" data-rdclose aria-label="Fermer">×</button><p>${esc(txt)}</p></div>`; document.body.appendChild(d); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3800); }
 
 function coverHTML(i){
@@ -783,9 +788,25 @@ function field(f){
   if (type === "textarea") ctl = `<textarea name="${name}" ${r}></textarea>`;
   else if (type === "select") ctl = `<select name="${name}" ${r}><option value="">Choisir…</option>${opts.map(o => `<option>${esc(o)}</option>`).join("")}</select>`;
   else if (type === "consent") return `<label class="consent" data-l="Consentement"><input type="checkbox" name="${name}" required><span>${esc(label)}</span></label><div class="note" style="margin:-4px 0 0">${opts}</div>`;
-  else if (type === "file") ctl = `<input name="${name}" type="file" ${r} ${accept ? `accept="${accept}"` : ""}>`;
+  else if (type === "file") ctl = `<input name="${name}" type="file" ${r} ${accept ? `accept="${accept}"` : ""}><small class="fhint">Appuyez pour choisir un fichier (10 Mo maximum, tous formats).</small>`;
   else ctl = `<input name="${name}" type="${type}" ${r}>`;
   return `<label data-l="${esc(label)}">${esc(label)}${req === false ? " (facultatif)" : ""}${ctl}</label>`;
+}
+/* Dépôt de fichier : le fichier est transmis à l'espace sécurisé (Supabase, dossier privé « depots »), lisible uniquement par l'administrateur. */
+const DEP_BAD = /\.(exe|bat|cmd|com|msi|scr|vbs|jse?|jar|apk|sh|ps1|dll|lnk|hta)$/i;
+async function depotUpload(file){
+  if (!sbOn()) throw new Error("nodep");
+  if (DEP_BAD.test(file.name)) throw new Error("badtype");
+  const safe = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w.\-]+/g, "_").slice(-80) || "fichier";
+  const path = isoDate() + "/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + "_" + safe;
+  const hd = {apikey: CONFIG.supabase.anonKey, "Content-Type": file.type || "application/octet-stream"};
+  if (/^eyJ/.test(CONFIG.supabase.anonKey)) hd.Authorization = "Bearer " + CONFIG.supabase.anonKey;
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 180000);
+  try {
+    const r = await fetch(CONFIG.supabase.url.replace(/\/+$/, "") + "/storage/v1/object/depots/" + path.split("/").map(encodeURIComponent).join("/"), {method: "POST", headers: hd, body: file, signal: ac.signal});
+    if (!r.ok) throw new Error("dep " + r.status);
+  } finally { clearTimeout(tm); }
+  return path;
 }
 function formHTML(fields, btn, kind){
   const note = CONFIG.formEndpoint ? "" : `<div class="banner" style="margin:0">Mode démonstration : le formulaire n'est pas encore relié à l'adresse e-mail. Rien ne sera envoyé pour le moment.${CONFIG.email ? ` En attendant, écrivez-nous à ${esc(CONFIG.email)}.` : ""}</div>`;
@@ -809,7 +830,7 @@ function doneHTML(kind, mail, title, extra){
     formation: ["Merci, votre inscription est bien envoyée", `Notre équipe vous contactera à l'adresse indiquée${m} pour la suite.`],
     commande: ["Merci, votre commande est bien envoyée", `Notre équipe la traitera et vous contactera${m} pour les modalités de paiement et de livraison.`],
     couverture: ["Merci, votre demande est bien envoyée", `Nous vous contacterons${m} pour convenir de la personnalisation de la couverture.`],
-    contrib: ["Merci, votre proposition est bien envoyée", `Elle sera examinée par l'administration avant toute mise en ligne. Si elle est validée, nous vous écrirons pour recevoir votre fichier par e-mail. Nous vous écrirons à l'adresse e-mail indiquée${m}.`]
+    contrib: ["Merci, votre proposition est bien envoyée", `Elle sera examinée par l'administration avant toute mise en ligne. Votre fichier a bien été reçu. Si elle est validée, nous vous écrirons à l'adresse e-mail indiquée${m}.`]
   }[kind] || ["Merci", "Votre demande est bien envoyée."];
   const demo = CONFIG.formEndpoint ? "" : `<div class="banner">Mode démonstration : rien n'a été envoyé, car le formulaire n'est pas encore relié à l'adresse e-mail.${CONFIG.email ? ` En attendant, écrivez-nous à ${esc(CONFIG.email)}.` : ""}</div>`;
   return `<div class="done"><div class="ok">${I("check")}</div><h3>${T[0]}</h3><p>${T[1]}</p>${extra || ""}${demo}</div>`;
@@ -923,13 +944,14 @@ PAGES["intellect-editions"] = () => `
     ].map(s => `<article class="card branch"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><div class="meta">${s[2]}</div></article>`).join("")}</div>
   </div></section>
   <section class="blk white"><div class="wrap two">
-    <div><h2>Vous avez un projet de livre ?</h2><p class="sub">Vous avez écrit un manuscrit ou souhaitez transformer une idée en livre ? Notre équipe peut vous accompagner dans les différentes étapes de votre projet. Chaque demande est examinée par l'équipe éditoriale avant toute proposition commerciale. Votre manuscrit nous parvient par e-mail : il n'est jamais publié sur le site sans notre validation.</p><p><b>Intellect Éditions : vos idées prennent forme, vos œuvres prennent vie.</b></p></div>
+    <div><h2>Vous avez un projet de livre ?</h2><p class="sub">Vous avez écrit un manuscrit ou souhaitez transformer une idée en livre ? Notre équipe peut vous accompagner dans les différentes étapes de votre projet. Chaque demande est examinée par l'équipe éditoriale avant toute proposition commerciale. Votre manuscrit nous est transmis de façon sécurisée : il n'est jamais publié sur le site sans notre validation.</p><p><b>Intellect Éditions : vos idées prennent forme, vos œuvres prennent vie.</b></p></div>
     <div id="manus">${formHTML([
       ["nom","Nom complet","text"],["email","Adresse électronique","email"],["tel","Numéro de téléphone","tel"],
       ["titre","Titre provisoire du livre","text"],["genre","Genre littéraire","text"],
       ["desc","Description du projet","textarea"],["etat","État d'avancement du manuscrit","select",["Idée","En cours d'écriture","Manuscrit terminé","Manuscrit relu"]],
       ["service","Service recherché","select",["Accompagnement éditorial","Correction et relecture","Mise en page et couverture","Édition et publication","Promotion"]],
-      ["accord","Pour des raisons de confidentialité, j'accepte d'envoyer mon fichier par e-mail après validation de mon dossier.","consent","Le fichier devra faire 10 Mo au maximum, au format PDF, DOC, DOCX, EPUB ou autre format de livre numérique."]
+      ["fichier","Votre manuscrit : joindre le fichier","file",null,false],
+      ["accord","Pour des raisons de confidentialité, j'accepte que mon fichier soit transmis de façon sécurisée à l'équipe, uniquement pour l'examen de mon dossier.","consent","Le fichier est facultatif. Taille maximale : 10 Mo. Tous les formats sont acceptés (PDF, DOC, DOCX, EPUB, etc.)."]
     ], "Soumettre mon manuscrit", "editions")}</div>
   </div></section>
   <section class="blk" hidden><div class="wrap"><h2>Publications et offres</h2><div class="grid lg pgrid" data-cms="editions:" data-hide-empty></div></div></section>`;
@@ -1022,8 +1044,8 @@ function bindLib(){
 /* ============ PAGE : CONTRIBUTEUR (formulaires) ============ */
 const ID = [["nom","Nom complet","text"],["email","Adresse électronique","email"]];
 const CF = {
-  book: [...ID,["titre","Titre","text"],["auteur","Nom de l'auteur","text"],["desc","Description","textarea"],["cat","Catégorie","select",CATS],["lang","Langue","select",["Français","Anglais","Lingala","Swahili","Autre"]],["droits","Informations sur les droits de diffusion","textarea"],["accord","Pour des raisons de confidentialité, j'accepte d'envoyer mon fichier par e-mail après validation de mon dossier.","consent","Le fichier devra faire 10 Mo au maximum, au format PDF, DOC, DOCX, EPUB ou autre format de livre numérique."]],
-  audio: [...ID,["titre","Titre","text"],["desc","Description","textarea"],["cat","Catégorie","select",CATS],["droits","Informations sur les droits","textarea"],["accord","Pour des raisons de confidentialité, j'accepte d'envoyer mon fichier par e-mail après validation de mon dossier.","consent","Le fichier devra faire 10 Mo au maximum, au format MP3 ou autre format audio."]],
+  book: [...ID,["titre","Titre","text"],["auteur","Nom de l'auteur","text"],["desc","Description","textarea"],["cat","Catégorie","select",CATS],["lang","Langue","select",["Français","Anglais","Lingala","Swahili","Autre"]],["droits","Informations sur les droits de diffusion","textarea"],["fichier","Fichier du livre : joindre le fichier","file"],["accord","Pour des raisons de confidentialité, j'accepte que mon fichier soit transmis de façon sécurisée à l'équipe, uniquement pour l'examen de ma proposition.","consent","Taille maximale : 10 Mo. Tous les formats sont acceptés (PDF, DOC, DOCX, EPUB, etc.)."]],
+  audio: [...ID,["titre","Titre","text"],["desc","Description","textarea"],["cat","Catégorie","select",CATS],["droits","Informations sur les droits","textarea"],["fichier","Fichier audio : joindre le fichier","file"],["accord","J'accepte que mon fichier soit transmis de façon sécurisée à l'équipe pour examen.","consent","Taille maximale : 10 Mo."]],
   video: [...ID,["titre","Titre","text"],["desc","Description","textarea"],["cat","Catégorie","select",CATS],["fichier","Lien vers la vidéo (lien autorisé)","text"],["droits","Informations sur les droits","textarea"]]
 };
 function bindContrib(){
@@ -1657,8 +1679,8 @@ PAGES.temoignages = () => `
 function openTem(){
   openModal(`<div class="pad"><h2 style="margin:0">Raconter mon témoignage</h2><p class="meta" style="margin:6px 0 12px">Tous les champs sont obligatoires. Aucun témoignage n'est publié automatiquement : l'équipe l'examine d'abord, et votre choix de publication est respecté.</p>
     <form class="f temf" novalidate>
-      <label>Nom<input name="nom" maxlength="50" autocomplete="family-name" required></label>
-      <label>Prénom<input name="prenom" maxlength="50" autocomplete="given-name" required></label>
+      <label>Nom<input name="nom" maxlength="100" autocomplete="family-name" required></label>
+      <label>Prénom<input name="prenom" maxlength="100" autocomplete="given-name" required></label>
       <label>Adresse e-mail<input name="email" type="email" maxlength="150" autocomplete="email" inputmode="email" required></label>
       <label>Type de témoignage<select name="type" required><option value="">Choisissez…</option>${TEM_TYPES.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
       <label>Racontez-nous ce que Dieu a fait pour vous.<textarea name="texte" rows="7" maxlength="1000" data-max="1000" required></textarea><span class="cnt">0 / 1 000 caractères</span></label>
@@ -1750,8 +1772,8 @@ function encFormHTML(kind, pre){
   return `<div class="pad enc-pad"><h2 style="margin:0">${esc(c.t)}</h2><p class="sub" style="margin:0">${esc(c.intro)}</p>
     ${pre.note ? `<div class="submsg infom" style="display:block">${pre.note}</div>` : ""}
     <form class="f encf" data-enc="${kind}"${pre.origin ? ` data-origin="${esc(pre.origin)}"` : ""} novalidate>
-      <label>Nom<input name="nom" maxlength="50" autocomplete="family-name" required value="${esc(pre.nom || "")}"></label>
-      <label>Prénom<input name="prenom" maxlength="50" autocomplete="given-name" required value="${esc(pre.prenom || "")}"></label>
+      <label>Nom<input name="nom" maxlength="100" autocomplete="family-name" required value="${esc(pre.nom || "")}"></label>
+      <label>Prénom<input name="prenom" maxlength="100" autocomplete="given-name" required value="${esc(pre.prenom || "")}"></label>
       <label>Adresse e-mail<input name="email" type="email" maxlength="150" autocomplete="email" inputmode="email" required value="${esc(pre.email || "")}"></label>
       ${paid ? `<fieldset class="rg"><legend>Avez-vous actuellement un abonnement valide à UniversIntellect ?</legend>${rd("abo", ["Oui", "Non, mais aidez-moi"])}</fieldset>
       <label>Type d'accompagnement souhaité<select name="service" required><option value="">Choisissez…</option>${ENC_SERV.map(s => `<option${pre.service === s ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>` : ""}
@@ -1943,8 +1965,8 @@ let ENC_O = {};
 function encOrientForm(){
   openModal(`<div class="pad enc-pad"><h2 style="margin:0">Décrire ma situation</h2><p class="sub" style="margin:0">Expliquez simplement ce que vous vivez. Cette étape est gratuite et n'envoie rien : elle sert uniquement à vous proposer le service le plus adapté.</p>
     <form class="f encf" data-enc="orient" novalidate>
-      <label>Nom<input name="nom" maxlength="50" autocomplete="family-name" required value="${esc(ENC_O.nom || "")}"></label>
-      <label>Prénom<input name="prenom" maxlength="50" autocomplete="given-name" required value="${esc(ENC_O.prenom || "")}"></label>
+      <label>Nom<input name="nom" maxlength="100" autocomplete="family-name" required value="${esc(ENC_O.nom || "")}"></label>
+      <label>Prénom<input name="prenom" maxlength="100" autocomplete="given-name" required value="${esc(ENC_O.prenom || "")}"></label>
       <label>Adresse e-mail<input name="email" type="email" maxlength="150" autocomplete="email" inputmode="email" required value="${esc(ENC_O.email || "")}"></label>
       <label>Description de la situation<textarea name="texte" rows="6" maxlength="1000" data-max="1000" placeholder="Que vivez-vous ? Écrivez avec vos propres mots." required>${esc(ENC_O.texte || "")}</textarea><span class="cnt">${encFmt((ENC_O.texte || "").length)} / 1 000 caractères</span></label>
       <div class="submsg errm" role="alert" hidden></div>
@@ -1982,6 +2004,7 @@ function encChoose(k){
 /* --- interactions --- */
 document.addEventListener("click", e => {
   const t = e.target;
+  if (t.closest("[data-annmore]")){ ANN_ALL = !ANN_ALL; cmsPaint(); return; }
   const g = t.closest("[data-encgo]"); if (g){ const el = document.getElementById(g.dataset.encgo); if (el) el.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   const o = t.closest("[data-encopen]"); if (o){ openEnc(o.dataset.encopen); return; }
   if (t.closest("[data-encorient]")){ ENC_O = {}; encOrientForm(); return; }
@@ -2079,6 +2102,7 @@ function openBookWhenReady(id){
 }
 
 /* ============ PRODUITS ET SERVICES : CONTENUS DYNAMIQUES (Supabase) ============ */
+let ANN_ALL = false;
 const CMS = {contenus: [], annonces: [], textes: {}, ok: false, t: 0, busy: false};
 const CMS_RUB = {
   editions: {n: "Intellect Éditions", sub: "Édition et publication", ic: "pen", img: "q4", r: "intellect-editions", t: "Accompagnement, correction, mise en page et publication de vos œuvres."},
@@ -2181,7 +2205,8 @@ function cmsPaint(){
       if (sec) sec.hidden = false;
       const thumb = a => safeUrl(a.image_url) || "https://i.ytimg.com/vi/" + ytId(a.youtube_url || a.youtube_id) + "/hqdefault.jpg";
       const one = (a, big) => `<article class="card ann${big ? " big" : ""}" data-ann="${esc(a.id)}" tabindex="0" role="button" aria-label="Regarder : ${esc(a.titre)}"><div class="ann-img"><img src="${esc(thumb(a))}" alt="" loading="lazy"><span class="play">▶</span></div><div class="body">${a.mis_en_avant ? `<span class="tag free">À la une</span>` : ""}${a.categorie ? `<span class="tag blue">${esc(a.categorie)}</span>` : ""}<b>${esc(a.titre)}</b><div class="meta">${esc(a.description || "")}</div></div></article>`;
-      an.innerHTML = L.map((a, i) => one(a, i === 0 && a.mis_en_avant)).join("");
+      const vis = ANN_ALL ? L : L.slice(0, 5);
+      an.innerHTML = vis.map((a, i) => one(a, i === 0 && a.mis_en_avant)).join("") + (L.length > 5 ? `<p class="annmore"><span role="link" tabindex="0" data-annmore>${ANN_ALL ? "Voir moins d'annonces" : "Voir plus d'annonces…"}</span></p>` : "");
     }
   }
 }
@@ -2332,9 +2357,33 @@ function route(){
   paintLikes();
   if (typeof helpRoute === "function") helpRoute(PAGES[h] ? h : "accueil", parts);
   if (CONFIG.email) document.querySelectorAll('.ph[data-ph="email"]').forEach(s => { s.textContent = CONFIG.email; s.classList.remove("ph"); });
-  window.scrollTo(0, 0);
+  const rl = h === "bibliotheque" && SCROLL_LIB && $("#libList"); SCROLL_LIB = false;
+  if (rl) window.scrollTo(0, Math.max(0, rl.getBoundingClientRect().top + window.scrollY - 84)); else window.scrollTo(0, 0);
 }
+let SCROLL_LIB = false;
 function goLib(){ if (location.hash === "#/bibliotheque") route(); else location.hash = "#/bibliotheque"; }
+
+/* ============ LIMITES DE SAISIE (tous les formulaires) ============ */
+function applyLimits(root){
+  (root || document).querySelectorAll("input,textarea").forEach(el => {
+    if (el.dataset.lim) return;
+    const ty = (el.getAttribute("type") || "text").toLowerCase();
+    if (el.tagName === "INPUT" && !/^(text|email|tel|search|url)$/.test(ty)) return;
+    el.dataset.lim = "1";
+    if (el.tagName === "TEXTAREA"){
+      if (!el.getAttribute("maxlength")) el.setAttribute("maxlength", "1000");
+      if (!el.dataset.max) el.dataset.max = el.getAttribute("maxlength");
+      if (!el.parentElement.querySelector(".cnt")){ const c = document.createElement("span"); c.className = "cnt"; c.textContent = encFmt(el.value.length) + " / " + encFmt(Number(el.dataset.max)) + " caractères"; el.insertAdjacentElement("afterend", c); }
+    } else if (!el.getAttribute("maxlength")) el.setAttribute("maxlength", ty === "email" ? "150" : "100");
+  });
+}
+let LIMT = 0;
+function limitHit(el){ const n = Number(el.getAttribute("maxlength")); if (!n || Date.now() - LIMT < 1800) return; LIMT = Date.now(); toast("Limite atteinte : " + encFmt(n) + " caractères maximum pour ce champ."); }
+document.addEventListener("beforeinput", e => { const el = e.target; if (!el || !el.getAttribute || !el.getAttribute("maxlength") || !/^insert/.test(e.inputType || "")) return; const n = Number(el.getAttribute("maxlength")), sel = (el.selectionEnd || 0) - (el.selectionStart || 0); if (el.value.length - sel >= n) limitHit(el); });
+document.addEventListener("input", e => { const el = e.target; if (el && el.getAttribute && el.getAttribute("maxlength") && el.value.length >= Number(el.getAttribute("maxlength"))) limitHit(el); });
+document.addEventListener("paste", e => { const el = e.target; if (el && el.getAttribute && el.getAttribute("maxlength")) setTimeout(() => { if (el.value.length >= Number(el.getAttribute("maxlength"))) limitHit(el); }, 0); });
+let LIMQ = 0; new MutationObserver(() => { if (LIMQ) return; LIMQ = requestAnimationFrame(() => { LIMQ = 0; applyLimits(document); }); }).observe(document.body, {childList: true, subtree: true});
+applyLimits(document);
 
 /* ============ ÉVÉNEMENTS ============ */
 document.addEventListener("click", e => {
@@ -2366,10 +2415,10 @@ document.addEventListener("click", e => {
   const gb = t.closest("[data-getbook]"); if (gb){ closeModal(); location.hash = "#/telecharger/" + gb.dataset.getbook; return; }
   const rd = t.closest("[data-read]"); if (rd){
     const m = $("#readMsg"), a = BOOK_ACCESS[rd.dataset.read];
-    if (m){ $("#readTxt").textContent = a && a.statut === "gratuit" ? "La lecture en ligne de cet ouvrage sera bientôt disponible." : "La lecture en ligne de cet ouvrage n'est pas autorisée pour le moment, car il est actuellement en vente."; $("#actRow").hidden = true; m.hidden = false; }
+    readPop(a && a.statut === "gratuit" ? "La lecture en ligne de cet ouvrage sera bientôt disponible." : "La lecture en ligne de cet ouvrage n'est pas autorisée pour le moment, car il est actuellement en vente.");
     return;
   }
-  if (t.closest("[data-readclose]")){ $("#readMsg").hidden = true; $("#actRow").hidden = false; return; }
+  if (t.closest("[data-rdclose]") || t.id === "rdPop"){ closeReadPop(); return; }
   const lk = t.closest("[data-like]"); if (lk){ likeToggle(lk.dataset.like, lk); return; }
   const hv = t.closest("[data-have]"); if (hv){ const b = $("#haveBox"); b.hidden = !b.hidden; if (!b.hidden){ b.scrollIntoView({behavior:"smooth", block:"center"}); const em = b.querySelector("input"); if (em) em.focus({preventScroll:true}); } return; }
   const tk = t.closest("[data-track]"); if (tk){ const b = $("#trackBox"); b.hidden = !b.hidden; if (!b.hidden){ b.scrollIntoView({behavior:"smooth", block:"center"}); const em = b.querySelector("input"); if (em) em.focus({preventScroll:true}); } return; }
@@ -2415,13 +2464,25 @@ document.addEventListener("submit", async e => {
   for (const inp of f.querySelectorAll('input[type="file"]')){
     if (inp.files[0] && inp.files[0].size > max){ toast("Le fichier « " + inp.files[0].name + " » dépasse " + CONFIG.maxFileMo + " Mo."); return; }
   }
+  if (f.querySelector('input[name="website"]') && f.querySelector('input[name="website"]').value) return;   // champ-piège pour les robots
+  const DEP = {};
+  for (const inp of f.querySelectorAll('input[type="file"]')){
+    const fl = inp.files[0]; if (!fl) continue;
+    if (btn){ btn.disabled = true; btn.textContent = "Envoi du fichier…"; }
+    try { DEP[inp.name] = {name: fl.name, path: await depotUpload(fl)}; }
+    catch (err){
+      if (btn){ btn.disabled = false; btn.textContent = "Réessayer"; }
+      toast(err.message === "badtype" ? "Ce type de fichier (programme) n'est pas accepté. Envoyez un document, un livre ou une image." : err.message === "nodep" ? "L'envoi de fichier n'est pas encore disponible. Réessayez plus tard." : "Le fichier n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.");
+      return;
+    }
+  }
   const fd = new FormData();
   let mail = "";
   f.querySelectorAll("input,select,textarea").forEach(c => {
     if (!c.name) return;
     const lab = c.closest("label");
     const key = (lab && lab.dataset.l) || c.name;
-    if (c.type === "file"){ if (c.files[0]) fd.append(key, c.files[0]); }
+    if (c.type === "file"){ if (DEP[c.name]) fd.append(key, "Fichier reçu : « " + DEP[c.name].name + " » (dossier sécurisé : depots/" + DEP[c.name].path + ") : à ouvrir dans l'administration, rubrique « Fichiers reçus »."); }
     else if (c.type === "checkbox"){ if (c.checked) fd.append(key, "Oui"); }
     else { fd.append(key, c.value); if (c.type === "email") mail = c.value; }
   });
@@ -2461,7 +2522,7 @@ document.addEventListener("submit", async e => {
   f.replaceWith(done);
   done.scrollIntoView({behavior:"smooth", block:"center"});
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ if ($("#rdPop")) closeReadPop(); else closeModal(); } });
 let loadT;
 function showLoader(ms){ const l = $("#loader"); l.classList.add("on"); clearTimeout(loadT); loadT = setTimeout(() => l.classList.remove("on"), ms || 550); }
 window.addEventListener("hashchange", () => { showLoader(550); route(); });
@@ -2481,7 +2542,7 @@ $("#hsearch").addEventListener("submit", e => {
     if (form.classList.contains("open") && !enter){ form.classList.remove("open"); inp.blur(); return; }   // refermer sans rien faire
     toast("Rien n'est écrit : saisissez un titre, un auteur ou un mot à rechercher."); inp.focus(); return;
   }
-  LIB.q = q; LIB.type = "all"; LIB.cat = "all";
+  LIB.q = q; LIB.type = "all"; LIB.cat = "all"; SCROLL_LIB = true;
   form.classList.remove("open"); inp.blur();
   goLib();
 });
