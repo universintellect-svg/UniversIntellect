@@ -548,7 +548,6 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   /* ===== Retouches v23 ===== */
   .chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}.bkr{margin-left:4px}
   .bibband .ar{display:inline-flex}.bibband .ar .chev{width:22px;height:22px}
-  .ann{cursor:default}.ann-img iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
   /* ===== Retouches v24 : boutons du corps de page plus petits (ni en-tête ni bandes bleues) ===== */
   main .btn{font-size:12px;padding:9px 16px;border-radius:10px;letter-spacing:.02em}
@@ -559,6 +558,14 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   @media(max-width:520px){main .centerbtns .btn{width:auto}}
   main .hero .btn{font-size:12px;padding:9px 16px;letter-spacing:.02em}main .hero .btn.ghost{padding:7px 15px;border-width:1.5px}
   .btn.likebtn,main .btn.likebtn{font-size:12.5px;padding:7px 12px}
+
+  /* ===== Retouches v25 : lecteur d'annonces ===== */
+  .ann{cursor:default}.ann-img{overflow:hidden}
+  .ann-img iframe{position:absolute;left:0;top:-26%;width:100%;height:152%;border:0;pointer-events:none}   /* déborde pour cacher titre et bandeaux YouTube */
+  .annclick{position:absolute;inset:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ann .body{position:relative;padding-right:58px}
+  .annsnd{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid #c9d3e6;background:var(--skybg);color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .annsnd .si{width:18px;height:18px;stroke-width:2.2}
 </style>
 </head>
 <body>
@@ -2304,7 +2311,7 @@ function cmsPaint(){
     else {
       if (sec) sec.hidden = false;
       const thumb = a => safeUrl(a.image_url) || "https://i.ytimg.com/vi/" + ytId(a.youtube_url || a.youtube_id) + "/hqdefault.jpg";
-      const one = (a, big) => `<article class="card ann${big ? " big" : ""}" aria-label="${esc(a.titre)}"><div class="ann-img" data-yt="${ytId(a.youtube_url || a.youtube_id)}" data-yt-title="${esc(a.titre)}"><img src="${esc(thumb(a))}" alt="" loading="lazy"></div><div class="body">${a.mis_en_avant ? `<span class="tag free">À la une</span>` : ""}${a.categorie ? `<span class="tag blue">${esc(a.categorie)}</span>` : ""}<b>${esc(a.titre)}</b><div class="meta">${esc(a.description || "")}</div></div></article>`;
+      const one = (a, big) => `<article class="card ann${big ? " big" : ""}" aria-label="${esc(a.titre)}"><div class="ann-img" data-yt="${ytId(a.youtube_url || a.youtube_id)}" data-aid="${esc(a.id)}" data-yt-title="${esc(a.titre)}"><img src="${esc(thumb(a))}" alt="" loading="lazy"><div class="annclick" data-annclick></div></div><div class="body"><button type="button" class="annsnd" data-annsnd="${esc(a.id)}" aria-label="${annSoundOn(a.id) ? "Couper le son" : "Activer le son"}" aria-pressed="${annSoundOn(a.id) ? "false" : "true"}">${annSoundOn(a.id) ? SND_ON : SND_OFF}</button>${a.mis_en_avant ? `<span class="tag free">À la une</span>` : ""}${a.categorie ? `<span class="tag blue">${esc(a.categorie)}</span>` : ""}<b>${esc(a.titre)}</b><div class="meta">${esc(a.description || "")}</div></div></article>`;
       const vis = ANN_ALL ? L : L.slice(0, 5);
       an.innerHTML = vis.map((a, i) => one(a, i === 0 && a.mis_en_avant)).join("") + (L.length > 5 ? `<p class="annmore"><span role="link" tabindex="0" data-annmore>${ANN_ALL ? "Voir moins d'annonces" : "Voir plus d'annonces…"}</span></p>` : "");
       annSetup(an);
@@ -2336,50 +2343,109 @@ const F_CONTACT = [["nom", "Nom et prénom", "text"], ["email", "Adresse e-mail"
 function cmsOrder(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("commande", c.titre, F_CONTACT.concat([["message", "Message complémentaire", "textarea", null, false]]), "Passer ma commande", "Votre commande sera traitée par notre équipe, qui vous contactera pour les modalités de paiement et de livraison."); }
 function cmsCover(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("couverture", c.titre, F_CONTACT.concat([["message", "Souhaits pour la couverture", "textarea"]]), "Demander la personnalisation de la couverture", "Offerte après l'achat, selon les modalités convenues."); }
 function cmsReg(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("formation", c.titre, [["nom", "Nom et prénom", "text"], ["email", "Adresse e-mail", "email"], ["tel", "Téléphone", "tel"], ["niveau", "Niveau actuel", "text", null, false], ["message", "Message complémentaire", "textarea", null, false]], "M'inscrire à cette formation"); }
-/* Annonces : une seule vidéo joue à la fois — celle dont le bloc est le plus visible à l'écran.
-   Elle démarre seule (muette tant que le visiteur n'a pas touché la page : règle des navigateurs) ; le son se règle avec le lecteur vidéo lui-même. */
-let ANN_IO = null; const ANN_R = new Map();
+/* ===== Annonces vidéo =====
+   - la vidéo démarre seule, avec le son, quand son bloc est (assez) visible ; une seule vidéo « active » à la fois ;
+   - hors de l'écran : pause + son coupé par sécurité (jamais deux sons) ; au retour elle repart toujours ;
+   - un clic sur l'écran vidéo = pause / lecture ; l'icône de son (en bas du bloc) est la seule préférence gardée, par vidéo ;
+   - si le navigateur refuse le son automatique, la vidéo démarre muette puis le son s'active au premier toucher de la page. */
+const SND_ON = `<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+const SND_OFF = `<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>`;
 const YTO = "https://www.youtube-nocookie.com";
+const ANNPREF = (() => { try { return JSON.parse(sessionStorage.getItem("annsnd") || "{}") || {}; } catch (_e) { return {}; } })();
+const annSoundOn = id => ANNPREF[id] !== false;
+const annSave = () => { try { sessionStorage.setItem("annsnd", JSON.stringify(ANNPREF)); } catch (_e) {} };
+let ANN_IO = null, ANN_ACTIVE = null;
+const ANN_R = new Map(), ANN_S = new WeakMap();
 const ytCmd = (f, fn, args) => { try { f.contentWindow.postMessage(JSON.stringify({event: "command", func: fn, args: args || []}), YTO); } catch (_e) {} };
-function annPick(){
-  let best = null, br = 0.45;
-  ANN_R.forEach((r, box) => { if (r > br){ br = r; best = box; } });
-  ANN_R.forEach((r, box) => {
-    const ifr = box.querySelector("iframe");
-    if (box === best){
-      if (!ifr){
-        const loud = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
-        const f = document.createElement("iframe");
-        f.src = `${YTO}/embed/${box.dataset.yt}?autoplay=1&mute=${loud ? 0 : 1}&playsinline=1&rel=0&enablejsapi=1${/^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : ""}`;
-        f.title = box.dataset.ytTitle || "Annonce"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
-        f.addEventListener("load", () => { try { f.contentWindow.postMessage(JSON.stringify({event: "listening", id: 1, channel: "widget"}), YTO); } catch (_e) {} });
-        box.appendChild(f);
-      } else if (box.dataset.userpaused !== "1") ytCmd(ifr, "playVideo");
-    } else if (ifr){ box.dataset.autopause = "1"; ytCmd(ifr, "pauseVideo"); }
-  });
+const annSt = box => { let s = ANN_S.get(box); if (!s){ s = {ready: false, playing: false, muted: true, force: false, t: 0}; ANN_S.set(box, s); } return s; };
+function annPaint(box){
+  const btn = box.closest(".ann") && box.closest(".ann").querySelector(".annsnd"); if (!btn) return;
+  const s = annSt(box), on = (box === ANN_ACTIVE && s.ready) ? !s.muted : annSoundOn(box.dataset.aid);
+  btn.innerHTML = on ? SND_ON : SND_OFF; btn.setAttribute("aria-pressed", on ? "false" : "true"); btn.setAttribute("aria-label", on ? "Couper le son" : "Activer le son");
 }
+function annEnsure(box){
+  if (box.querySelector("iframe")) return;
+  const s = annSt(box), loud = annSoundOn(box.dataset.aid) && !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+  s.force = annSoundOn(box.dataset.aid) && !loud; s.muted = !loud;
+  const f = document.createElement("iframe");
+  f.src = `${YTO}/embed/${box.dataset.yt}?autoplay=1&mute=${loud ? 0 : 1}&controls=0&disablekb=1&fs=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&rel=0&playsinline=1&enablejsapi=1${/^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : ""}`;
+  f.title = box.dataset.ytTitle || "Annonce"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.tabIndex = -1;
+  const hello = () => { try { f.contentWindow.postMessage(JSON.stringify({event: "listening", id: 1, channel: "widget"}), YTO); } catch (_e) {} };
+  f.addEventListener("load", () => { hello(); setTimeout(() => { if (!s.ready) hello(); }, 700); setTimeout(() => { if (!s.ready) hello(); }, 1800); });
+  box.insertBefore(f, box.querySelector(".annclick"));
+}
+/* applique l'état voulu : active → son selon la préférence + lecture ; sinon → pause + son coupé */
+function annApply(box){
+  const s = annSt(box), ifr = box.querySelector("iframe"); if (!ifr || !s.ready){ annPaint(box); return; }
+  clearTimeout(s.t);
+  if (box === ANN_ACTIVE){
+    const want = annSoundOn(box.dataset.aid) && !s.force;
+    ytCmd(ifr, want ? "unMute" : "mute"); s.muted = !want;
+    ytCmd(ifr, "playVideo");
+    s.t = setTimeout(() => {   // le navigateur a refusé le son automatique : on joue muet et on rétablit le son au premier toucher
+      if (box === ANN_ACTIVE && !s.playing){ s.force = annSoundOn(box.dataset.aid); s.muted = true; ytCmd(ifr, "mute"); ytCmd(ifr, "playVideo"); annPaint(box); }
+    }, 1800);
+  } else { ytCmd(ifr, "pauseVideo"); ytCmd(ifr, "mute"); s.playing = false; }
+  annPaint(box);
+}
+function annPick(){
+  /* candidates : blocs vidéo visibles à moitié au moins ; gagnant : celui dont le centre est le plus proche du centre de l'écran */
+  const mid = innerHeight / 2, dist = box => { const r = box.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - mid); };
+  let best = null, bd = Infinity;
+  ANN_R.forEach((r, box) => { if (r >= 0.5){ const d = dist(box); if (d < bd){ bd = d; best = box; } } });
+  if (best !== ANN_ACTIVE && ANN_ACTIVE && (ANN_R.get(ANN_ACTIVE) || 0) >= 0.5 && best && bd > dist(ANN_ACTIVE) - 15) return;   // marge : pas de va-et-vient
+  if (best === ANN_ACTIVE) return;
+  const prev = ANN_ACTIVE; ANN_ACTIVE = best;
+  if (prev) annApply(prev);   // d'abord on arrête l'ancienne…
+  if (best){ annEnsure(best); annApply(best); }   // …puis on lance la nouvelle
+}
+let ANN_RAF = 0;
+addEventListener("scroll", () => { if (!ANN_R.size || ANN_RAF) return; ANN_RAF = requestAnimationFrame(() => { ANN_RAF = 0; annPick(); }); }, {passive: true});
 function annSetup(zone){
   if (ANN_IO) ANN_IO.disconnect();
-  ANN_R.clear();
+  ANN_R.clear(); ANN_ACTIVE = null;
   if (!("IntersectionObserver" in window)) return;
-  ANN_IO = new IntersectionObserver(es => { es.forEach(en => { if (en.intersectionRatio > 0) ANN_R.set(en.target, en.intersectionRatio); else ANN_R.set(en.target, 0); }); annPick(); }, {threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]});
+  ANN_IO = new IntersectionObserver(es => { es.forEach(en => ANN_R.set(en.target, en.intersectionRatio)); annPick(); }, {threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]});
   zone.querySelectorAll(".ann-img[data-yt]").forEach(b => { ANN_R.set(b, 0); ANN_IO.observe(b); });
 }
 window.addEventListener("message", e => {
   if (e.origin !== YTO) return;
   let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (_e) { return; }
-  const st = d && (d.event === "onStateChange" ? d.info : d.event === "infoDelivery" && d.info ? d.info.playerState : undefined);
+  if (!d || typeof d !== "object") return;
+  const f = [...document.querySelectorAll(".ann-img iframe")].find(x => x.contentWindow === e.source); if (!f) return;
+  const box = f.parentNode, s = annSt(box);
+  if (!s.ready){ s.ready = true; annApply(box); }
+  const st = d.event === "onStateChange" ? d.info : (d.event === "infoDelivery" && d.info) ? d.info.playerState : undefined;
   if (st === undefined) return;
-  const fr = [...document.querySelectorAll(".ann-img iframe")], me = fr.find(f => f.contentWindow === e.source); if (!me) return;
-  const b = me.parentNode;
+  s.playing = st === 1;
   if (st === 1){
-    b.dataset.userpaused = "0";
-    fr.forEach(o => { if (o !== me){ o.parentNode.dataset.autopause = "1"; ytCmd(o, "pauseVideo"); } });   // jamais deux sons à la fois
-  } else if (st === 2){ if (b.dataset.autopause === "1") b.dataset.autopause = "0"; else b.dataset.userpaused = "1"; }
+    clearTimeout(s.t);
+    if (box !== ANN_ACTIVE){ ytCmd(f, "pauseVideo"); ytCmd(f, "mute"); s.playing = false; }   // filet de sécurité : jamais deux sons
+  }
+});
+/* premier toucher de la page : rétablit le son de la vidéo active si le navigateur l'avait bloqué */
+["pointerdown", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, () => {
+  const box = ANN_ACTIVE; if (!box) return; const s = annSt(box), f = box.querySelector("iframe");
+  if (s.force && f && s.ready && annSoundOn(box.dataset.aid)){ s.force = false; s.muted = false; ytCmd(f, "unMute"); annPaint(box); }
+}, true));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden){ const a = ANN_ACTIVE; ANN_ACTIVE = null; if (a) annApply(a); }
+  else annPick();
 });
 document.addEventListener("click", e => {
   const t = e.target, g = k => t.closest("[" + k + "]");
   let x;
+  if ((x = g("data-annsnd"))){
+    const id = x.dataset.annsnd, box = x.closest(".ann").querySelector(".ann-img"), s = annSt(box), f = box.querySelector("iframe");
+    ANNPREF[id] = !annSoundOn(id); annSave();
+    if (f && s.ready && box === ANN_ACTIVE){ s.force = false; const want = annSoundOn(id); ytCmd(f, want ? "unMute" : "mute"); s.muted = !want; }
+    annPaint(box); return;
+  }
+  if ((x = g("data-annclick"))){
+    const box = x.closest(".ann-img"), s = annSt(box), f = box.querySelector("iframe");
+    if (f && s.ready) ytCmd(f, s.playing ? "pauseVideo" : "playVideo");
+    return;
+  }
   if ((x = g("data-cmsview"))) return cmsView(x.dataset.cmsview);
   if ((x = g("data-cmsorder"))) return cmsOrder(x.dataset.cmsorder);
   if ((x = g("data-cmscover"))) return cmsCover(x.dataset.cmscover);
