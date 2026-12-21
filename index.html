@@ -544,6 +544,13 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .moreln{font-size:12.5px;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
   p:has(>.moreln){text-align:left!important}
   .btn.likebtn{font-size:12.5px;padding:8px 14px;gap:6px}.btn.likebtn .si{width:1em;height:1em;stroke-width:2}
+
+  /* ===== Retouches v23 ===== */
+  .bk{stroke-width:2}.bkr{margin-left:4px}
+  .bibband .ar{display:inline-flex}.bibband .ar .bk{width:26px;height:26px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  .ann{cursor:default}.ann-img iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .annsnd{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,15,58,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .annsnd .si{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -587,7 +594,7 @@ form.f .rd input{width:auto;min-width:0;margin:0}
       </div>
     </div>
     <h4 class="fsoc">Suivez-nous</h4><div class="soc" id="socFoot"></div>
-    <div class="copy">© 2027 UniversIntellect - Tous les droits sont réservés<br>Johel Muaku</div>
+    <div class="copy">© 2027 UniversIntellect - Tous les droits sont réservés - Johel Muaku</div>
   </div>
 </footer>
 
@@ -986,7 +993,7 @@ PAGES.bibliotheque = () => `
   ${heroPhoto(PH.p4, "Notre bibliothèque.", "Découvrez notre bibliothèque numérique et accédez à une diversité de ressources intellectuelles, éducatives et culturelles. Recherchez un contenu, explorez les catégories ou découvrez les dernières publications.")}
   ${slideSec([IMG["ph-l1"], IMG["ph-l2"], IMG["ph-l3"]])}
   <section class="blk"><div class="wrap">
-    <a class="bibband" href="#/bible"><span class="bi">${I("book")}</span><span><b>Lire la Bible en ligne</b><br><small>Plusieurs versions sont proposées gratuitement</small></span><span class="ar">→</span></a>
+    <a class="bibband" href="#/bible"><span class="bi">${I("book")}</span><span><b>Lire la Bible en ligne</b><br><small>Plusieurs versions sont proposées gratuitement</small></span><span class="ar"><svg class='bk' viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></span></a>
     <div class="tools">
       <input id="libQ" type="search" placeholder="Que souhaitez-vous découvrir ?" value="${esc(LIB.q)}" aria-label="Rechercher">
       <select id="libSort" aria-label="Trier">
@@ -1151,12 +1158,10 @@ function bindContrib(){
 function openModal(html){ $("#panel").innerHTML = `<button class="x" data-close aria-label="Fermer">${I("x")}</button>` + html; $("#modal").classList.add("show"); }
 function closeModal(){ $("#modal").classList.remove("show"); $("#panel").innerHTML = ""; }
 
-const DON_AMOUNTS = [5, 10, 20, 50, 100, 200, 500, 1000];
 function openDon(){
-  openModal(`<div class="pad"><h2 style="margin:0">Faire un don</h2><p class="meta">Choisissez un montant (minimum 5 $), puis payez en toute sécurité avec SasPay : Orange Money, M-Pesa, Airtel Money, carte bancaire.</p>
+  openModal(`<div class="pad"><h2 style="margin:0">Faire un don</h2><p class="meta">Saisissez un montant en dollars (minimum 1 $), et effectuez votre transfert avec Orange Money, M-Pesa, Airtel Money ou Carte bancaire (Visa ou MasterCard).</p>
   <form class="f subf" data-sub="don" novalidate>
-    <div class="donamts" role="group" aria-label="Montants proposés">${DON_AMOUNTS.map(a => `<button type="button" class="donamt" data-amt="${a}">${a} $</button>`).join("")}</div>
-    <label>Ou saisissez un autre montant, en dollars (minimum 5)<input name="montant" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="Ex. 25"></label>
+    <label>Montant en dollars<input name="montant" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="Ex. 5"></label>
     <label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
     <label>Nom (facultatif)<input name="nom" type="text" autocomplete="name" maxlength="100"></label>
     <div class="submsg errm" role="alert" hidden></div>
@@ -1189,7 +1194,7 @@ function openItem(id){
       <button class="btn ghost" data-share="${id}">Partager</button>
     </div></div>
     <div><div class="meta">Votre note :</div><div class="rate" data-rate="${id}">${[1,2,3,4,5].map(n => `<button data-n="${n}" class="${n <= my ? "on" : ""}" aria-label="${n} étoile${n > 1 ? "s" : ""}">★</button>`).join("")}</div></div>
-    <a href="#/auteurs" data-close class="meta">Consulter la fiche de l'auteur →</a>
+    <a href="#/auteurs" data-close class="meta bkbtn">Consulter la fiche de l'auteur<svg class='bk bkr' viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></a>
   </div>`);
 }
 
@@ -1360,7 +1365,7 @@ function bindBible(parts){
     store.set("bib_last", {id: bk.id, ch});
     const prev = ch > 1 ? [bk.id, ch - 1, bk.n + " " + (ch - 1)] : (bk.k > 0 ? [BIB[bk.k - 1].id, BIB[bk.k - 1].c.length, BIB[bk.k - 1].n + " " + BIB[bk.k - 1].c.length] : null);
     const next = ch < bk.c.length ? [bk.id, ch + 1, bk.n + " " + (ch + 1)] : (bk.k < BIB.length - 1 ? [BIB[bk.k + 1].id, 1, BIB[bk.k + 1].n + " 1"] : null);
-    const nav = `<div class="bnav">${prev ? `<a class="btn light bkbtn" href="#/bible/${prev[0]}/${prev[1]}"><svg class='bk' viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg>${esc(prev[2])}</a>` : "<span></span>"}${next ? `<a class="btn" href="#/bible/${next[0]}/${next[1]}">${esc(next[2])} →</a>` : "<span></span>"}</div>`;
+    const nav = `<div class="bnav">${prev ? `<a class="btn light bkbtn" href="#/bible/${prev[0]}/${prev[1]}"><svg class='bk' viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg>${esc(prev[2])}</a>` : "<span></span>"}${next ? `<a class="btn bkbtn" href="#/bible/${next[0]}/${next[1]}">${esc(next[2])}<svg class='bk' viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></a>` : "<span></span>"}</div>`;
     sec.classList.toggle("bdark", !!store.get("bib_dark", false));
     root.innerHTML = `${crumbs}<h2 class="bt">${esc(bk.n)} ${ch}</h2>${sForm("Chercher dans " + bk.n + " " + ch + " : un mot, ou un verset (ex. 16)", "Rechercher dans " + bk.n + " " + ch)}<div id="bmain">${nav}<article class="btext">${bibChapterHTML(bk.c[ch - 1], parts[3])}</article>${nav}<p class="note" style="margin-top:18px">${esc(V.cr)}</p></div>`;
     bind();
@@ -1667,7 +1672,7 @@ document.addEventListener("submit", async e => {
   }
   if (kind === "don"){
     const amt = Math.round(parseFloat(String(val("montant")).replace(",", ".")) * 100) / 100;
-    if (!(amt >= 5)){ show("Le montant minimum d'un don est de 5 $."); return; }
+    if (!(amt >= 1)){ show("Le montant minimum d'un don est de 1 $."); return; }
     if (amt > 10000){ show("Pour un don supérieur à 10 000 $, merci de nous contacter."); return; }
     if (!val("email") || !el("email").checkValidity()){ show(MSG.mail); return; }
     await startPay(val("email").toLowerCase(), "don", btn, show, {amount: amt.toFixed(2), nom: val("nom")}); return;
@@ -2291,9 +2296,10 @@ function cmsPaint(){
     else {
       if (sec) sec.hidden = false;
       const thumb = a => safeUrl(a.image_url) || "https://i.ytimg.com/vi/" + ytId(a.youtube_url || a.youtube_id) + "/hqdefault.jpg";
-      const one = (a, big) => `<article class="card ann${big ? " big" : ""}" data-ann="${esc(a.id)}" tabindex="0" role="button" aria-label="Regarder : ${esc(a.titre)}"><div class="ann-img"><img src="${esc(thumb(a))}" alt="" loading="lazy"><span class="play">▶</span></div><div class="body">${a.mis_en_avant ? `<span class="tag free">À la une</span>` : ""}${a.categorie ? `<span class="tag blue">${esc(a.categorie)}</span>` : ""}<b>${esc(a.titre)}</b><div class="meta">${esc(a.description || "")}</div></div></article>`;
+      const one = (a, big) => `<article class="card ann${big ? " big" : ""}" aria-label="${esc(a.titre)}"><div class="ann-img" data-yt="${ytId(a.youtube_url || a.youtube_id)}" data-yt-title="${esc(a.titre)}"><img src="${esc(thumb(a))}" alt="" loading="lazy"><button type="button" class="annsnd" data-annsnd aria-label="Activer le son" aria-pressed="true">${SND_OFF}</button></div><div class="body">${a.mis_en_avant ? `<span class="tag free">À la une</span>` : ""}${a.categorie ? `<span class="tag blue">${esc(a.categorie)}</span>` : ""}<b>${esc(a.titre)}</b><div class="meta">${esc(a.description || "")}</div></div></article>`;
       const vis = ANN_ALL ? L : L.slice(0, 5);
       an.innerHTML = vis.map((a, i) => one(a, i === 0 && a.mis_en_avant)).join("") + (L.length > 5 ? `<p class="annmore"><span role="link" tabindex="0" data-annmore>${ANN_ALL ? "Voir moins d'annonces" : "Voir plus d'annonces…"}</span></p>` : "");
+      annSetup(an);
     }
   }
 }
@@ -2322,10 +2328,43 @@ const F_CONTACT = [["nom", "Nom et prénom", "text"], ["email", "Adresse e-mail"
 function cmsOrder(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("commande", c.titre, F_CONTACT.concat([["message", "Message complémentaire", "textarea", null, false]]), "Passer ma commande", "Votre commande sera traitée par notre équipe, qui vous contactera pour les modalités de paiement et de livraison."); }
 function cmsCover(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("couverture", c.titre, F_CONTACT.concat([["message", "Souhaits pour la couverture", "textarea"]]), "Demander la personnalisation de la couverture", "Offerte après l'achat, selon les modalités convenues."); }
 function cmsReg(id){ const c = CMS.contenus.find(x => x.id === id); if (c) cmsForm("formation", c.titre, [["nom", "Nom et prénom", "text"], ["email", "Adresse e-mail", "email"], ["tel", "Téléphone", "tel"], ["niveau", "Niveau actuel", "text", null, false], ["message", "Message complémentaire", "textarea", null, false]], "M'inscrire à cette formation"); }
-function annPlay(id){
-  const a = CMS.annonces.find(x => x.id === id), v = a && ytId(a.youtube_url || a.youtube_id); if (!v) return;
-  openModal(`<div class="pad"><h2 style="margin:0">${esc(a.titre)}</h2><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v}?rel=0&autoplay=1&playsinline=1${/^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : ""}" title="${esc(a.titre)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>${a.description ? `<p>${esc(a.description)}</p>` : ""}<p><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${v}">Ouvrir sur YouTube</a></p></div>`);
+const SND_ON = `<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+const SND_OFF = `<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>`;
+/* Annonces : la vidéo démarre seule quand le bloc est visible, se met en pause quand il sort de l'écran.
+   Sans son au départ (les navigateurs l'exigent) sauf si le visiteur a déjà touché la page ; l'icône coupe/rétablit le son. */
+let ANN_IO = null;
+const YTO = "https://www.youtube-nocookie.com";
+const ytCmd = (f, fn, args) => { try { f.contentWindow.postMessage(JSON.stringify({event: "command", func: fn, args: args || []}), YTO); } catch (_e) {} };
+function annSetup(zone){
+  if (ANN_IO) ANN_IO.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  ANN_IO = new IntersectionObserver(es => es.forEach(en => {
+    const box = en.target, ifr = box.querySelector("iframe");
+    if (en.isIntersecting){
+      if (!ifr){
+        const loud = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+        box.dataset.muted = loud ? "0" : "1"; paintSnd(box);
+        const f = document.createElement("iframe");
+        f.src = `${YTO}/embed/${box.dataset.yt}?autoplay=1&mute=${loud ? 0 : 1}&playsinline=1&rel=0&enablejsapi=1${/^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : ""}`;
+        f.title = box.dataset.ytTitle || "Annonce"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+        f.addEventListener("load", () => { try { f.contentWindow.postMessage(JSON.stringify({event: "listening", id: 1, channel: "widget"}), YTO); } catch (_e) {} });
+        box.insertBefore(f, box.querySelector(".annsnd"));
+      } else if (box.dataset.userpaused !== "1") ytCmd(ifr, "playVideo");
+    } else if (ifr){ box.dataset.autopause = "1"; ytCmd(ifr, "pauseVideo"); }
+  }), {threshold: 0.55});
+  zone.querySelectorAll(".ann-img[data-yt]").forEach(b => { b.dataset.muted = "1"; ANN_IO.observe(b); });
 }
+function paintSnd(box){ const b = box.querySelector(".annsnd"), m = box.dataset.muted !== "0"; b.innerHTML = m ? SND_OFF : SND_ON; b.setAttribute("aria-pressed", m ? "true" : "false"); b.setAttribute("aria-label", m ? "Activer le son" : "Couper le son"); }
+window.addEventListener("message", e => {
+  if (e.origin !== YTO) return;
+  let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (_e) { return; }
+  const st = d && (d.event === "onStateChange" ? d.info : d.event === "infoDelivery" && d.info ? d.info.playerState : undefined);
+  if (st === undefined) return;
+  const box = [...document.querySelectorAll(".ann-img iframe")].find(f => f.contentWindow === e.source); if (!box) return;
+  const b = box.parentNode;
+  if (st === 1) b.dataset.userpaused = "0";
+  else if (st === 2){ if (b.dataset.autopause === "1") b.dataset.autopause = "0"; else b.dataset.userpaused = "1"; }
+});
 document.addEventListener("click", e => {
   const t = e.target, g = k => t.closest("[" + k + "]");
   let x;
@@ -2333,13 +2372,12 @@ document.addEventListener("click", e => {
   if ((x = g("data-cmsorder"))) return cmsOrder(x.dataset.cmsorder);
   if ((x = g("data-cmscover"))) return cmsCover(x.dataset.cmscover);
   if ((x = g("data-cmsreg"))) return cmsReg(x.dataset.cmsreg);
-  if ((x = g("data-ann"))) return annPlay(x.dataset.ann);
+  if ((x = g("data-annsnd"))){ const box = x.closest(".ann-img"), f = box.querySelector("iframe"); box.dataset.muted = box.dataset.muted === "0" ? "1" : "0"; paintSnd(box); if (f) ytCmd(f, box.dataset.muted === "1" ? "mute" : "unMute"); return; }
   if ((x = g("data-socname"))){ toast("Recherchez « UniversIntellect » sur " + x.dataset.socname + "."); return; }
   if ((x = t.closest("#pselBtn"))){ const o = $("#pselOpts"); o.hidden = !o.hidden; x.setAttribute("aria-expanded", String(!o.hidden)); return; }
   if (!t.closest("#prodSel")) closeProdSel();
   if ((x = g("data-prodtab"))){ PROD_TAB = x.dataset.prodtab; if (location.hash.replace(/^#\/?/, "").split("/")[0] === "intellect-produits") drawProd(); else location.hash = "#/intellect-produits"; return; }
 });
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-ann]")){ e.preventDefault(); annPlay(e.target.dataset.ann); } });
 function closeProdSel(){ const o = $("#pselOpts"), b = $("#pselBtn"); if (o) o.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); }
 function drawProd(){
   const b = $("#prodBody"); if (!b) return;
@@ -2504,7 +2542,6 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.closest("[data-don]")){ openDon(); return; }
-  const da = t.closest(".donamt"); if (da){ const f = da.closest("form"); f.elements.montant.value = da.dataset.amt; f.querySelectorAll(".donamt").forEach(b => b.classList.toggle("on", b === da)); return; }
   const gb = t.closest("[data-getbook]"); if (gb){ closeModal(); location.hash = "#/telecharger/" + gb.dataset.getbook; return; }
   const rd = t.closest("[data-read]"); if (rd){
     const m = $("#readMsg"), a = BOOK_ACCESS[rd.dataset.read];
