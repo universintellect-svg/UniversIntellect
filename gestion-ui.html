@@ -599,6 +599,10 @@ function livForm(b){
     ${imgField("cover_url", "Photo de couverture (JPG, PNG, WebP, GIF…)", b.cover_url)}${seeded ? `<div class="m" style="margin:-6px 0 10px">La couverture actuelle du site est conservée tant que vous n'en choisissez pas une nouvelle.</div>` : ""}
     <div class="cols"><label>Langue<input name="langue" list="langs" value="${esc(b.langue || "Français")}"><datalist id="langs"><option>Français</option><option>Anglais</option><option>Lingala</option><option>Swahili</option><option>Portugais</option></datalist></label>
     <label>Nombre de pages<input name="pages" type="number" min="1" inputmode="numeric" value="${b.pages || ""}"></label></div>
+    <div class="cols"><label>Format du fichier<select name="format">${["PDF","EPUB","Word (DOCX)","Texte","Audio (MP3)"].map(x => `<option${(b.format || "PDF") === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+    <label>Téléchargements affichés<input name="telechargements" type="number" min="0" max="100000000" inputmode="numeric" value="${b.telechargements || 0}"></label></div>
+    <label>J'aime de départ (s'ajoute aux « J'aime » des visiteurs)<input name="aime_base" type="number" min="0" max="100000000" inputmode="numeric" value="${b.aime_base || 0}"></label>
+    <div class="m" style="margin:-6px 0 10px">Ces informations apparaissent dans le bloc du livre : catégorie, format (PDF…), titre, auteur, couverture, téléchargements, J'aime, langue et nombre de pages. À partir de 10, le site affiche par exemple « 100+ ».</div>
     <label>Description (courte phrase)<textarea name="description" rows="2">${esc(b.description || "")}</textarea></label>
     <label>Résumé<textarea name="resume" rows="5">${esc(b.resume || "")}</textarea></label>
     <label>Catégorie (où le livre apparaît dans « Catégories »)<select name="categorie">${LCATS.map(c => `<option${b.categorie === c ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
@@ -620,13 +624,13 @@ function livForm(b){
     const free = f.acces.value === "gratuit";
     let lien = free ? v("lien_lecture") : "";
     if (lien){ lien = safeUrl(lien); if (!lien) return fail("Le lien de lecture n'est pas valide : il doit commencer par https://"); }
-    const row = {titre: v("titre"), auteur: v("auteur"), cover_url: f.cover_url.value || null, langue: v("langue") || "Français", pages: parseInt(v("pages"), 10) || null,
+    const row = {titre: v("titre"), auteur: v("auteur"), cover_url: f.cover_url.value || null, langue: v("langue") || "Français", pages: parseInt(v("pages"), 10) || null, format: v("format") || "PDF", telechargements: Math.max(0, parseInt(v("telechargements"), 10) || 0), aime_base: Math.max(0, parseInt(v("aime_base"), 10) || 0),
       description: v("description") || null, resume: v("resume") || null, categorie: v("categorie"), en_avant: f.en_avant.checked, acces: free ? "gratuit" : "payant", lien_lecture: lien || null, statut: st};
     let dl = v("lien_dl"); if (dl){ dl = safeUrl(dl); if (!dl || /^mailto:/i.test(dl)) return fail("Le lien de téléchargement n'est pas valide : il doit commencer par https://"); }
     document.querySelectorAll("#lf2 button[type=submit]").forEach(x => x.disabled = true);
     let r;
     if (edit) r = await sb.from("livres").update(row).eq("id", b.id);
-    else { row.id = "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); row.date_ajout = new Date().toISOString().slice(0, 10); row.format = "PDF"; r = await sb.from("livres").insert(row); }
+    else { row.id = "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); row.date_ajout = new Date().toISOString().slice(0, 10); r = await sb.from("livres").insert(row); }
     if (r.error){ document.querySelectorAll("#lf2 button[type=submit]").forEach(x => x.disabled = false); return fail("Erreur : " + r.error.message); }
     const bid = edit ? b.id : row.id;
     const rd = dl ? await sb.from("livres_telechargement").upsert({book_id: bid, lien: dl}) : await sb.from("livres_telechargement").delete().eq("book_id", bid);

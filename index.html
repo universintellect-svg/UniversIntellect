@@ -11,10 +11,10 @@
 <meta name="description" content="UniversIntellect : bibliothèque numérique, médias, jeux intellectuels, édition et publicité. La connaissance à portée de tous.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#001858;--navy2:#0a2f8f;--accent:#0040b8;--accent2:#002f8a;--sky:#8cbcff;--skybg:#eaf2ff;--silver:#d6e2fa;--bg:#f2f6fd;--card:#fff;--ink:#0b1b44;--mut:#5a6a8e;--line:#dde6f5;--ok:#1f9d55}
+  :root{--navy:#001858;--navy2:#0a2f8f;--accent:#0040b8;--accent2:#002f8a;--sky:#8cbcff;--skybg:#eaf2ff;--silver:#d6e2fa;--bg:#fff;--card:#fff;--ink:#0b1b44;--mut:#5a6a8e;--line:#dde6f5;--ok:#1f9d55}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
   a{color:inherit}
   img,svg{max-width:100%}
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
@@ -582,16 +582,13 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   /* v26 : bande de connexion, point vert, Mon compte en rubriques */
   .gdot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none;display:inline-block;animation:gblink 1.3s ease-in-out infinite}
   @keyframes gblink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{opacity:.3;box-shadow:0 0 0 5px rgba(34,197,94,0)}}
-  .mdot{margin-left:auto}
-  #authbar:not(.in) .abin{justify-content:space-between}
+  .mdot{margin-left:-4px}
+  body.menuopen #authbar .abin{visibility:hidden}
+  #authbar .abin{justify-content:space-between}
   .abt{font-weight:600;font-size:11.5px;letter-spacing:-.01em;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  #authbar:not(.in) .abin{gap:8px}
+  #authbar .abin{gap:8px}
   .abl.pill{background:var(--accent);color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;white-space:nowrap;flex:none}
-  #authbar.in{background:#fff;border-top-color:transparent;padding:0 6px}
-  #authbar.in .abin{background:var(--skybg);border-radius:999px;justify-content:center;gap:12px;max-width:none}
-  #authbar.in .wrap{max-width:none}
-  .abn{max-width:62%}.abn .abnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .absep{width:2px;height:16px;background:#b6c6e6;border-radius:2px;flex:none}
+  .abn{max-width:60%}.abn .abnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .abl .loi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;vertical-align:-3px}
   .abl{white-space:nowrap}
   form.f[hidden],.mcd[hidden]{display:none!important}
@@ -606,7 +603,43 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .bar2{height:9px;border-radius:9px;background:#e6ecf7;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);border-radius:9px}
   .favl{list-style:none;padding:0;margin:8px 0}.favl li{padding:9px 0;border-bottom:1px solid #e6ecf7;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
   .favl .fr{margin-left:auto;font-size:13px}
-  .loginm{text-align:left}
+  /* v27 : bloc livre */
+  .grid.bkgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+  .bk{background:#fff;border:1px solid #d9e5fb;border-radius:26px;padding:16px;box-shadow:0 8px 26px rgba(0,40,120,.08);display:flex;flex-direction:column;gap:14px;min-width:0}
+  .bk-top{display:flex;gap:14px;align-items:flex-start}
+  .bk-cover{flex:0 0 40%;max-width:168px}
+  .bk-cover .cover,.bk-cover .cover.imgcover{height:auto;aspect-ratio:3/4.1;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(60,40,0,.18);background:#efe3c4}
+  .bk-cover .cover.imgcover img{object-fit:cover}
+  .bk-info{min-width:0;display:flex;flex-direction:column;gap:8px}
+  .bk-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .bk-tags span{font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;line-height:1.2}
+  .bk-tags .t1{background:#0a2f8f;color:#fff}.bk-tags .t2{background:#e4eeff;color:#1448a8}.bk-tags .t3{background:#dff5e8;color:#136b3a}
+  .bk-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:800;color:var(--navy);font-size:clamp(24px,6.4vw,30px);line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .bk-auth{font-weight:700;color:var(--navy);font-size:16px}
+  .bk-st{display:grid;grid-template-columns:1fr 1fr;row-gap:14px;font-size:14px;color:var(--navy);margin-top:2px}
+  .bk-st>*{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;background:none;border:0;padding:0;font:inherit;color:inherit}
+  .bk-st>*:nth-child(odd){position:relative}.bk-st>*:nth-child(odd)::after{content:"";position:absolute;right:0;top:15%;height:70%;width:1.5px;background:#bccaea}
+  .bk-st svg{width:22px;height:22px;flex:none;fill:none;stroke:#0a2f8f;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .bk-st b{font-weight:800}
+  .bk-like{cursor:pointer}.bk-like.on svg{fill:#0a2f8f}
+  .bk-read .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;border-radius:18px;padding:15px 18px;font-size:17px;background:#0a2f8f;box-shadow:0 6px 14px rgba(10,47,143,.25)}
+  .bk-read .btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bk-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bk-btns .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 4px;font-size:13px;border-radius:999px;border-width:1.5px;white-space:nowrap;min-width:0}
+  .bk-btns .btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .bk-read .btn,.bk-btns .btn{text-transform:none;letter-spacing:0;font-weight:700}
+  .bk-btns .btn{font-size:13px;gap:5px;padding:10px 2px}
+  .bk-open{text-align:center}
+  .bk-open button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:4px 6px;color:#0a2f8f;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .bk-open svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .loginm{text-align:left;padding:26px 22px 24px}
+  .loginm h3{margin:0 40px 10px 0;font-size:22px;line-height:1.25}
+  .loginm p{margin:0 0 14px}
+  .loginm .centerbtns{margin-top:6px;flex-direction:column;align-items:stretch}
+  .loginm .centerbtns .btn{width:100%}
+  .gbtn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1.5px solid #c7d4ec!important}
+  .gbtn2 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #toast{z-index:300}
 </style>
 </head>
 <body>
@@ -932,8 +965,26 @@ function coverHTML(i){
 }
 const isFree = i => i.type === "book" && BOOK_ACCESS[i.id] && BOOK_ACCESS[i.id].statut === "gratuit";
 let LIKES = {};
+const fmtN = n => { n = Number(n) || 0; return n >= 10 ? n + "+" : String(n); };
+const likeN = id => (LIKES[id] || 0) + ((ITEMS.find(x => x.id === id) || {}).likeBase || 0);
+const BKI = {
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
+  like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.5 1.2 2.2 2.8L12.7 9H19a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.6 20H7"/></svg>',
+  lang: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>',
+  pages: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
 function itemCard(i){
-  return `<article class="card click" data-open="${i.id}">${coverHTML(i)}<div class="body"><span class="tag">${TYPE[i.type]} · ${esc(i.cat)}</span>${isFree(i) ? `<span class="tag free">Gratuit</span>` : ""}<b>${esc(i.title)}</b><div class="meta">${esc(i.author)}</div>${i.type === "book" ? `<div class="likec" aria-label="Mentions J'aime">${I("thumb")} <span data-likecount="${i.id}">${LIKES[i.id] || 0}</span></div>` : ""}${i.rating ? `<div class="stars">${stars(i.rating)} <span class="meta">${i.rating.toFixed(1)}</span></div>` : ""}</div></article>`;
+  if (i.type !== "book") return `<article class="card click" data-open="${i.id}">${coverHTML(i)}<div class="body"><span class="tag">${TYPE[i.type]} · ${esc(i.cat)}</span><b>${esc(i.title)}</b><div class="meta">${esc(i.author)}</div></div></article>`;
+  const added = store.get("fav", []).includes(i.id);
+  return `<article class="bk"><div class="bk-top"><div class="bk-cover">${coverHTML(i)}</div><div class="bk-info"><div class="bk-tags"><span class="t1">${esc(i.cat)}</span><span class="t2">${esc(i.format || "PDF")}</span>${isFree(i) ? `<span class="t3">Gratuit</span>` : ""}</div><h3 class="bk-title">${esc(i.title)}</h3><div class="bk-auth">de ${esc(i.author)}</div></div></div>
+  <div class="bk-st"><span>${BKI.dl}<span>Téléchargement <b>${fmtN(i.dlc)}</b></span></span><button type="button" class="bk-like" data-like="${i.id}" aria-pressed="false" title="J'aime">${BKI.like}<span>J'aime <b data-likecount="${i.id}">${fmtN(likeN(i.id))}</b></span></button><span>${BKI.lang}<span>Langue <b>${esc(i.lang || "Français")}</b></span></span><span>${BKI.pages}<span>Pages <b>${i.pages || "—"}</b></span></span></div>
+  <div class="bk-read">${readBtn(i, BKI.book + "<span>Lire en ligne</span>")}</div>
+  <div class="bk-btns"><button type="button" class="btn ghost" data-getbook="${i.id}">${BKI.dl}<span>Télécharger</span></button><button type="button" class="btn ghost bkadd" data-fav="${i.id}">${BKI.plus}<span>${added ? "Ajouté" : "Ajouter"}</span></button><button type="button" class="btn ghost" data-share="${i.id}">${BKI.share}<span>Partager</span></button></div>
+  <div class="bk-open"><button type="button" data-open="${i.id}">${BKI.eye}<span>Ouvrir l'affiche</span></button></div></article>`;
 }
 function hero(title, text, small){
   return `<div class="hero small"><div class="wrap">${small ? `<small>${esc(small)}</small>` : ""}<h1>${title}</h1><p>${text}</p></div></div>`;
@@ -1008,7 +1059,7 @@ PAGES.accueil = () => {
   const fe = i => i.feat ? 1 : 0;
   const byDate = [...ITEMS].sort((a, b) => fe(b) - fe(a) || b.date.localeCompare(a.date));
   const pop = t => ITEMS.filter(i => i.type === t).sort((a, b) => fe(b) - fe(a) || b.pop - a.pop).slice(0, 4);
-  const row = (title, list) => !list.length ? "" : `<div style="margin-bottom:28px"><h3>${title}</h3><div class="grid" style="margin-top:10px">${list.map(itemCard).join("")}</div></div>`;
+  const row = (title, list) => !list.length ? "" : `<div style="margin-bottom:28px"><h3>${title}</h3><div class="grid bkgrid" style="margin-top:10px">${list.map(itemCard).join("")}</div></div>`;
   return `
   <div class="hero photo multi"><div class="herobg" data-slider aria-hidden="true"><i class="on" style="background-image:url('${IMG["ph-p10"]}')"></i><i style="background-image:url('${IMG["ph-h2"]}');background-position:center 30%"></i><i style="background-image:url('${IMG["ph-h3"]}');background-position:center 75%"></i></div><div class="wrap herogrid"><div class="herotxt">
     <small>La connaissance à portée de tous</small>
@@ -1043,7 +1094,7 @@ PAGES.accueil = () => {
 
   <section class="blk"><div class="wrap">
     <h2>Nos nouveautés</h2><p class="sub">Les dernières publications de la plateforme.</p>
-    <div class="grid">${byDate.slice(0, 4).map(itemCard).join("")}</div>
+    <div class="grid bkgrid">${byDate.slice(0, 4).map(itemCard).join("")}</div>
   </div></section>`;
 };
 
@@ -1060,7 +1111,7 @@ PAGES.bibliotheque = () => `
       <select id="libCat" aria-label="Catégorie"><option value="all">Toutes les catégories</option>${CATS.map(c => `<option>${esc(c)}</option>`).join("")}</select>
     </div>
     <div class="note" style="margin:-4px 0 14px">La recherche fonctionne par titre, auteur, sujet ou mot-clé.</div>
-    <div class="grid" id="libList"></div>
+    <div class="grid bkgrid" id="libList"></div>
   </div></section>`;
 
 PAGES.livres = () => {
@@ -1234,23 +1285,13 @@ function openItem(id){
   let media = "";
   if (i.type === "audio") media = `<audio controls preload="none" src="${esc(i.src)}"></audio>`;
   if (i.type === "video") media = `<video controls preload="none" src="${esc(i.src)}"></video>`;
-  openModal(`${coverHTML(i)}<div class="pad">
-    <span class="tag">${TYPE[i.type]} · ${esc(i.cat)}</span>
-    <h2 style="margin:0">${esc(i.title)}</h2>
-    <div class="meta">Par <b>${esc(i.author)}</b> · Ajouté le ${fdate(i.date)}</div>
+  openModal(`<div class="pad">
+    <h2 style="margin:0;padding-right:34px">${esc(i.title)}</h2>
+    <div class="meta">Ajouté le ${fdate(i.date)}</div>
     ${i.rating ? `<div class="stars">${stars(i.rating)} <span class="meta">${i.rating.toFixed(1)}</span></div>` : ""}
     <p><b>${esc(i.desc)}</b></p>
     ${i.resume ? `<h3 style="margin:14px 0 4px">Résumé</h3><p>${esc(i.resume)}</p>` : ""}
-    <div class="meta">${i.pages ? `${i.pages} pages · ` : ""}Langue : ${esc(i.lang)} · Format : ${esc(i.format)}</div>
     ${media}
-    <div id="actBox"><div class="submsg infom readmsg" id="readMsg" role="alert" hidden><button class="xclose" type="button" data-readclose aria-label="Fermer">×</button><span id="readTxt"></span></div>
-    <div class="acts" id="actRow">
-      ${i.type === "book" ? readBtn(i) : ""}
-      ${i.type === "book" ? `<button class="btn" data-getbook="${id}">Télécharger</button>` : i.dl ? `<a class="btn ghost" href="${esc(i.src)}" download>Télécharger</a>` : `<button class="btn ghost" disabled title="Téléchargement non autorisé par l'auteur">Téléchargement non autorisé</button>`}
-      ${i.type === "book" ? `<button class="btn ghost likebtn" data-like="${id}" aria-pressed="false" title="J'aime">${I("thumb")} <span data-likecount="${id}">${LIKES[id] || 0}</span></button>` : ""}
-      <button class="btn ghost" data-fav="${id}">${fav ? "★ Dans mes favoris" : "☆ Ajouter aux favoris"}</button>
-      <button class="btn ghost" data-share="${id}">Partager</button>
-    </div></div>
     <div><div class="meta">Votre note :</div><div class="rate" data-rate="${id}">${[1,2,3,4,5].map(n => `<button data-n="${n}" class="${n <= my ? "on" : ""}" aria-label="${n} étoile${n > 1 ? "s" : ""}">★</button>`).join("")}</div></div>
     <a href="#/auteurs" data-close class="meta bkbtn">Consulter la fiche de l'auteur<svg class='chev bkr' viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></a>
   </div>`);
@@ -1491,14 +1532,15 @@ const fd2 = d => d ? new Date(d + "T00:00:00").toLocaleDateString("fr-FR", {year
 const driveIdOf = u => { const m = String(u || "").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([-\w]{20,})|docs\.google\.com\/(?:file\/d\/)([-\w]{20,})|drive\.usercontent\.google\.com\/download\?(?:[^#]*&)?id=([-\w]{20,})/i); return m ? (m[1] || m[2] || m[3]) : ""; };
 // Lien Drive (partage ou aperçu) -> lien de téléchargement direct, sans passer par l'application Drive
 const dlDirect = u => { const id = driveIdOf(u); return id ? "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t" : u; };
-function readBtn(i){
+function readBtn(i, inner){
+  inner = inner || "Lire en ligne";
   const a = BOOK_ACCESS[i.id];
   if (a && a.statut === "gratuit" && /^https?:\/\//i.test(a.maipdf || "")){
     const d = driveIdOf(a.maipdf);
-    if (d) return `<a class="btn" data-readlink href="lecteur.html?id=${encodeURIComponent(d)}&t=${encodeURIComponent(i.title)}&a=${encodeURIComponent(i.author || "")}&b=${encodeURIComponent(i.id)}">Lire en ligne</a>`;   // lecteur PDF du site
-    return `<a class="btn" data-readext href="${esc(a.maipdf)}" target="_blank" rel="noopener noreferrer">Lire en ligne</a>`;
+    if (d) return `<a class="btn" data-readlink href="lecteur.html?id=${encodeURIComponent(d)}&t=${encodeURIComponent(i.title)}&a=${encodeURIComponent(i.author || "")}&b=${encodeURIComponent(i.id)}">${inner}</a>`;   // lecteur PDF du site
+    return `<a class="btn" data-readext href="${esc(a.maipdf)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
   }
-  return `<button class="btn" data-read="${i.id}">Lire en ligne</button>`;
+  return `<button class="btn" data-read="${i.id}">${inner}</button>`;
 }
 async function shareCopy(link){
   try { await navigator.clipboard.writeText(link); toast("Lien copié : il mène directement à ce livre."); return; } catch (e){}
@@ -1512,7 +1554,7 @@ function deviceId(){
 }
 const LIKED = () => store.get("liked", {});
 function paintLikes(){
-  document.querySelectorAll("[data-likecount]").forEach(el => { el.textContent = LIKES[el.dataset.likecount] || 0; });
+  document.querySelectorAll("[data-likecount]").forEach(el => { el.textContent = fmtN(likeN(el.dataset.likecount)); });
   const l = LIKED();
   document.querySelectorAll("button[data-like]").forEach(b => { const on = AUTH.user ? AUTH.favs.has(b.dataset.like) : !!l[b.dataset.like]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
@@ -2190,7 +2232,7 @@ function livresApply(rows, auth){
     const free = r.acces === "gratuit";
     BOOK_ACCESS[r.id] = {titre: r.titre, statut: free ? "gratuit" : "payant", maipdf: free ? safeUrl(r.lien_lecture) : ""};
     return Object.assign({}, b, {id: r.id, type: "book", title: r.titre, author: r.auteur, cat: r.categorie, desc: r.description || b.desc || "", resume: r.resume || b.resume || "",
-      pages: r.pages || b.pages || 0, lang: r.langue || "Français", format: r.format || "PDF", date: r.date_ajout || b.date || "2026-01-01", feat: !!r.en_avant, cover: safeUrl(r.cover_url) || b.cover || ""});
+      pages: r.pages || b.pages || 0, lang: r.langue || "Français", format: r.format || "PDF", date: r.date_ajout || b.date || "2026-01-01", feat: !!r.en_avant, cover: safeUrl(r.cover_url) || b.cover || "", dlc: Number(r.telechargements) || 0, likeBase: Number(r.aime_base) || 0});
   });
   const ids = new Set(books.map(b => b.id));
   const keep = ITEMS.filter(i => i.type !== "book" || (!auth && !ids.has(i.id)));
@@ -2610,6 +2652,7 @@ document.addEventListener("click", e => {
   const fv = t.closest("[data-fav]"); if (fv){
     const id = fv.dataset.fav; let f = store.get("fav", []);
     f = f.includes(id) ? f.filter(x => x !== id) : [...f, id]; store.set("fav", f);
+    if (fv.classList.contains("bkadd")){ const sp = fv.querySelector("span"); if (sp) sp.textContent = f.includes(id) ? "Ajouté" : "Ajouter"; toast(f.includes(id) ? "Livre ajouté à vos favoris." : "Livre retiré de vos favoris."); return; }
     fv.textContent = f.includes(id) ? "★ Dans mes favoris" : "☆ Ajouter aux favoris"; return;
   }
   const sh = t.closest("[data-share]"); if (sh){
@@ -2928,6 +2971,7 @@ const FLAG = {
   en: '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7.5"/></svg>'
 };
 const EN_RULES = [
+  [/^de (.+)$/, (m, a) => "by " + a],
   [/^\s*sur (\d+)$/, (m, a) => " of " + a],
   [/^Ce que vous permet votre abonnement (.+)$/, (m, a) => "What your " + a + " subscription gives you"],
   [/^(\d+) jours? restants?$/, (m, a) => a + (a === "1" ? " day left" : " days left")],
@@ -3100,7 +3144,7 @@ function paintAuthBar(){
   let n = AUTH.user ? displayName() : ""; if (!n){ try { n = JSON.parse(lsGet("ui_au") || "{}").n || ""; } catch (e){} }
   const av = avHTML(AUTH.prof, n, "abav");
   $("#authbar").classList.toggle("in", !!lg);
-  b.innerHTML = lg ? `<a class="abn" href="#/mon-compte">${av}<span class="gdot" aria-hidden="true"></span><span class="abnm">${esc(n || "Mon compte")}</span></a><span class="absep" aria-hidden="true"></span><button type="button" class="abl" data-logout>${LOGOI}<span>Se déconnecter</span></button>`
+  b.innerHTML = lg ? `<a class="abn" href="#/mon-compte">${av}<span class="gdot" aria-hidden="true"></span><span class="abnm">${esc(n || "Mon compte")}</span></a><button type="button" class="abl" data-logout>${LOGOI}<span>Se déconnecter</span></button>`
                    : `<span class="abt">Connectez-vous à votre espace personnel</span><button type="button" class="abl pill" data-login>Se connecter</button>`;
   document.querySelectorAll('nav.menu a[data-r="mon-compte"]').forEach(a => { a.hidden = !lg; });
 }
@@ -3111,8 +3155,9 @@ const LOGIN_TXT = {
   dl: ["Connectez-vous pour télécharger", "Le téléchargement est réservé aux abonnés. Votre abonnement est vérifié automatiquement sur votre compte UniversIntellect : connectez-vous avec Google, aucun numéro à saisir."],
   gen: ["Connexion à votre compte UniversIntellect", "Connectez-vous ou créez votre compte gratuit en un geste avec votre compte Google."]
 };
+const OTHI = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2 2"/></svg>`;
 const loginBox = (why, ret) => { const t = LOGIN_TXT[why] || LOGIN_TXT.gen;
-  return `<h3 style="margin-top:0">${t[0]}</h3><p>${t[1]}</p>${inApp() ? `<div class="submsg errm">Google n'autorise pas la connexion dans ce navigateur intégré. Ouvrez cette page dans Chrome ou Safari, puis réessayez.</div>` : ""}<div class="centerbtns"><button class="btn gbtn" type="button" data-glogin${ret ? ` data-ret="${esc(ret)}"` : ""}>${GIC}<span>Continuer avec Google</span></button></div><p class="note" style="text-align:center">Un seul bouton pour créer votre compte ou vous connecter. UniversIntellect ne reçoit jamais votre mot de passe Google.</p>`; };
+  return `<h3 style="margin-top:0">${t[0]}</h3><p>${t[1]}</p>${inApp() ? `<div class="submsg errm">Google n'autorise pas la connexion dans ce navigateur intégré. Ouvrez cette page dans Chrome ou Safari, puis réessayez.</div>` : ""}<div class="centerbtns"><button class="btn gbtn" type="button" data-glogin${ret ? ` data-ret="${esc(ret)}"` : ""}>${GIC}<span>Continuer avec Google</span></button><button class="btn gbtn2" type="button" data-otherlogin>${OTHI}<span>Continuer d'une autre façon</span></button></div><p class="note" style="text-align:center">Un seul bouton pour créer votre compte ou vous connecter. UniversIntellect ne reçoit jamais votre mot de passe Google.</p>`; };
 function openLogin(why, ret){
   if (ret){ setReturn(ret); AUTH.retSet = Date.now(); }
   openModal(`<div class="loginm">${loginBox(why)}</div>`);
@@ -3153,7 +3198,8 @@ document.addEventListener("click", e => {
   const t = e.target; if (!t.closest) return;
   const g = t.closest("[data-glogin]"); if (g){ authGoogle(g); return; }
   if (t.closest("[data-login]")){ $("#menu").classList.remove("open"); syncBurger(); openLogin("gen"); return; }
-  if (t.closest("[data-logout]")){ $("#menu").classList.remove("open"); syncBurger(); openModal(`<div class="loginm"><h3 style="margin-top:0">Se déconnecter ?</h3><p>Voulez-vous vraiment vous déconnecter de votre compte UniversIntellect ?</p><div class="centerbtns"><button class="btn" type="button" data-logout-ok>Oui, me déconnecter</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>`); return; }
+  if (t.closest("[data-logout]")){ $("#menu").classList.remove("open"); syncBurger(); openModal(`<div class="loginm"><h3 style="margin-top:0">Se déconnecter ?</h3><p>Voulez-vous vraiment vous déconnecter de votre compte UniversIntellect ?</p><div class="centerbtns"><button class="btn" type="button" data-logout-ok>Oui</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>`); return; }
+  if (t.closest("[data-otherlogin]")){ toast("Il n'est pas prévu une autre façon de se connecter à part avec Google pour le moment."); return; }
   if (t.closest("[data-logout-ok]")){ closeModal(); authLogout(); return; }
   const tg = t.closest("[data-tog]"); if (tg){ mcToggle(tg.dataset.tog); return; }
   if (t.closest("[data-photopick]")){ const i = $("#phFile"); if (i) i.click(); return; }
