@@ -579,6 +579,27 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .mccard{display:flex;gap:16px;align-items:center;margin-bottom:6px}
   .mcav{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
   .mcav.ph{font-size:26px}
+  /* v26 : bande de connexion, point vert, Mon compte en rubriques */
+  .gdot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none;display:inline-block;animation:gblink 1.3s ease-in-out infinite}
+  @keyframes gblink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{opacity:.3;box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+  .mdot{margin-left:auto}
+  #authbar:not(.in) .abin{justify-content:space-between}
+  .abt{font-weight:600;font-size:11.5px;letter-spacing:-.01em;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #authbar:not(.in) .abin{gap:8px}
+  .abl.pill{background:var(--accent);color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;white-space:nowrap;flex:none}
+  #authbar.in{background:#fff;border-top-color:transparent;padding:0 6px}
+  #authbar.in .abin{background:var(--skybg);border-radius:999px;justify-content:center;gap:12px;max-width:none}
+  #authbar.in .wrap{max-width:none}
+  .abn{max-width:62%}.abn .abnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .absep{width:2px;height:16px;background:#b6c6e6;border-radius:2px;flex:none}
+  .abl .loi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;vertical-align:-3px}
+  .abl{white-space:nowrap}
+  form.f[hidden],.mcd[hidden]{display:none!important}
+  .mcs{padding:24px 0}.mcs+.mcs{border-top:1px solid #dde5f3}
+  .mcs h2{margin:0 0 4px}.mcs .centerbtns{margin-top:14px}
+  .mcd{margin-top:10px}
+  .phrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.phbtn{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .phbtn .textlink{font-size:13px}
   .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1.5px solid #c7d4ec!important}
   .gic{width:18px;height:18px;flex:none}
   .evo{margin:16px 0}.evol{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;color:var(--navy)}
@@ -602,7 +623,7 @@ form.f .rd input{width:auto;min-width:0;margin:0}
       <a href="#/abonnement" data-r="abonnement"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg><span>Abonnement</span></a>
       <a href="#/temoignages" data-r="temoignages"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Témoignages</span></a>
       <a href="#/dons" data-r="dons"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Vos dons</span></a>
-      <a href="#/mon-compte" data-r="mon-compte" hidden><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Mon compte</span></a>
+      <a href="#/mon-compte" data-r="mon-compte" hidden><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Mon compte</span><span class="gdot mdot" aria-hidden="true"></span></a>
       <span class="sep" aria-hidden="true"></span>
       <a href="#/apropos" data-r="apropos"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>À propos</span></a>
       <a href="#/contact" data-r="contact"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
@@ -2907,6 +2928,7 @@ const FLAG = {
   en: '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7.5"/></svg>'
 };
 const EN_RULES = [
+  [/^\s*sur (\d+)$/, (m, a) => " of " + a],
   [/^Ce que vous permet votre abonnement (.+)$/, (m, a) => "What your " + a + " subscription gives you"],
   [/^(\d+) jours? restants?$/, (m, a) => a + (a === "1" ? " day left" : " days left")],
   [/^Vous disposez actuellement d'un abonnement (.+) actif\.$/, (m, a) => "You currently have an active " + a + " subscription."],
@@ -3071,13 +3093,15 @@ async function authData(){
   } catch (e){}
 }
 const GIC = `<svg class="gic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.7l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`;
+const LOGOI = `<svg class="loi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg>`;
 function paintAuthBar(){
   const b = $("#authbar .abin"); if (!b) return;
   const lg = uiLoggedIn();
   let n = AUTH.user ? displayName() : ""; if (!n){ try { n = JSON.parse(lsGet("ui_au") || "{}").n || ""; } catch (e){} }
-  const av = AUTH.prof && /^https:\/\//.test(AUTH.prof.avatar_url || "") ? `<img class="abav" src="${esc(AUTH.prof.avatar_url)}" alt="" referrerpolicy="no-referrer">` : `<span class="abav ph">${esc((n || "?").charAt(0).toUpperCase())}</span>`;
-  b.innerHTML = lg ? `<a class="abn" href="#/mon-compte">${av}<span>${esc(n || "Mon compte")}</span></a><button type="button" class="abl" data-logout>Se déconnecter</button>`
-                   : `<button type="button" class="abl" data-login>Se connecter</button>`;
+  const av = avHTML(AUTH.prof, n, "abav");
+  $("#authbar").classList.toggle("in", !!lg);
+  b.innerHTML = lg ? `<a class="abn" href="#/mon-compte">${av}<span class="gdot" aria-hidden="true"></span><span class="abnm">${esc(n || "Mon compte")}</span></a><span class="absep" aria-hidden="true"></span><button type="button" class="abl" data-logout>${LOGOI}<span>Se déconnecter</span></button>`
+                   : `<span class="abt">Connectez-vous à votre espace personnel</span><button type="button" class="abl pill" data-login>Se connecter</button>`;
   document.querySelectorAll('nav.menu a[data-r="mon-compte"]').forEach(a => { a.hidden = !lg; });
 }
 const inApp = () => /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent || "");
@@ -3129,10 +3153,20 @@ document.addEventListener("click", e => {
   const t = e.target; if (!t.closest) return;
   const g = t.closest("[data-glogin]"); if (g){ authGoogle(g); return; }
   if (t.closest("[data-login]")){ $("#menu").classList.remove("open"); syncBurger(); openLogin("gen"); return; }
-  if (t.closest("[data-logout]")){ authLogout(); return; }
+  if (t.closest("[data-logout]")){ $("#menu").classList.remove("open"); syncBurger(); openModal(`<div class="loginm"><h3 style="margin-top:0">Se déconnecter ?</h3><p>Voulez-vous vraiment vous déconnecter de votre compte UniversIntellect ?</p><div class="centerbtns"><button class="btn" type="button" data-logout-ok>Oui, me déconnecter</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>`); return; }
+  if (t.closest("[data-logout-ok]")){ closeModal(); authLogout(); return; }
+  const tg = t.closest("[data-tog]"); if (tg){ mcToggle(tg.dataset.tog); return; }
+  if (t.closest("[data-photopick]")){ const i = $("#phFile"); if (i) i.click(); return; }
+  if (t.closest("[data-photoreset]")){ PHO.data = null; PHO.reset = true; const w = $("#phWrap"); if (w){ const pr = AUTH.prof ? Object.assign({}, AUTH.prof, {photo: null}) : null; w.innerHTML = avHTML(pr, (pr && pr.full_name) || displayName(), "mcav"); } t.closest("[data-photoreset]").hidden = true; return; }
   const fr = t.closest("[data-favrm]"); if (fr){ const b = document.createElement("button"); b.dataset.like = fr.dataset.favrm; likeToggle(fr.dataset.favrm, b); return; }
   if (t.closest("[data-delacc]")){ openModal(`<div class="loginm"><h3 style="margin-top:0">Supprimer mon compte ?</h3><p>Cette action est définitive : votre profil et vos favoris seront supprimés. Votre abonnement et l'historique de paiement sont conservés sans lien avec un compte.</p><form class="f" id="delForm" novalidate><label>Pour confirmer, tapez SUPPRIMER<input name="c" autocomplete="off" autocapitalize="characters" maxlength="12"></label><div class="submsg errm" role="alert" hidden></div><button class="btn" type="submit" style="background:#b42318">Supprimer définitivement mon compte</button></form></div>`); return; }
-  const pf = t.closest("[data-profedit]"); if (pf){ const f = $("#profForm"); if (f){ f.hidden = !f.hidden; if (!f.hidden) f.scrollIntoView({behavior: "smooth", block: "center"}); } return; }
+});
+document.addEventListener("change", async e => {
+  const i = e.target; if (!i || i.id !== "phFile") return;
+  const f = $("#profForm"), msg = f && f.querySelector(".submsg");
+  try { PHO.data = await photoPrep(i.files[0]); PHO.reset = false; const w = $("#phWrap"); if (w) w.innerHTML = `<img class="mcav" src="${PHO.data}" alt="">`; if (msg) msg.hidden = true; }
+  catch (x){ PHO.data = null; if (msg){ msg.hidden = false; msg.textContent = "Cette image ne peut pas être utilisée. Choisissez une photo JPEG, PNG ou WebP."; } }
+  i.value = "";
 });
 
 /* ---------- page : connexion (utilisée par le lecteur PDF) ---------- */
@@ -3146,29 +3180,55 @@ async function connexionRoute(){
 }
 
 /* ---------- page : mon compte ---------- */
-PAGES["mon-compte"] = () => `${hero("Mon compte", "Vos informations, votre abonnement et vos livres favoris.", "Compte")}
+PAGES["mon-compte"] = () => `${heroPhoto(IMG["compte-fond"], "Mon compte", "Vos informations, votre abonnement et vos livres favoris.", "Compte")}
+  ${slideSec([IMG["compte-1"], IMG["compte-2"]])}
   <section class="blk"><div class="wrap legal" id="mcBox"><p class="meta" style="text-align:center">Chargement de votre compte…</p></div></section>`;
 const fdt = d => { try { return new Date(d).toLocaleDateString("fr-FR", {year: "numeric", month: "long", day: "numeric"}); } catch (e){ return "—"; } };
+const avUrl = p => p && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo || "") ? p.photo : (p && /^https:\/\//.test(p.avatar_url || "") ? p.avatar_url : "");
+const avHTML = (p, name, cls) => { const u = avUrl(p); return u ? `<img class="${cls}" src="${esc(u)}" alt="" referrerpolicy="no-referrer">` : `<span class="${cls} ph">${esc((name || "?").charAt(0).toUpperCase())}</span>`; };
+const mcs = (id, title, body, b1, b2) => `<section class="mcs" id="mc-${id}"><h2>${title}</h2><div class="mcd" hidden>${body}</div><div class="centerbtns"><button class="btn ghost" type="button" data-tog="${id}" data-t1="${b1}" data-t2="${b2}" aria-expanded="false">${b1}</button></div></section>`;
+function mcToggle(id, on){
+  const s = $("#mc-" + id); if (!s) return;
+  const d = s.querySelector(".mcd"), b = s.querySelector("[data-tog]"); if (!d || !b) return;
+  const o = on == null ? d.hidden : on;
+  d.hidden = !o; b.textContent = o ? b.dataset.t2 : b.dataset.t1; b.setAttribute("aria-expanded", o ? "true" : "false");
+  if (o && on == null) s.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+const PHO = {data: null, reset: false};
+function photoPrep(file){
+  return new Promise((ok, ko) => {
+    if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 15e6) return ko();
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { try {
+      const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 192;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 192, 192);
+      x.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 192, 192);
+      const d = c.toDataURL("image/jpeg", .82); URL.revokeObjectURL(u); d.length < 55000 ? ok(d) : ko();
+    } catch (e){ ko(); } };
+    im.onerror = () => ko(); im.src = u;
+  });
+}
 function compteHTML(p, s, f, h, w){
   p = p || {}; const name = p.full_name || displayName(), mail = p.email || accEmail();
-  const av = /^https:\/\//.test(p.avatar_url || "") ? `<img class="mcav" src="${esc(p.avatar_url)}" alt="" referrerpolicy="no-referrer">` : `<span class="mcav ph">${esc((name || "?").charAt(0).toUpperCase())}</span>`;
-  let o = (w && w.status === "ok" && (w.items || []).length ? `<div class="submsg errm" role="alert" style="font-size:15px"><b>Message de l'équipe UniversIntellect</b>${w.items.map(x => `<p style="margin:6px 0 0">${esc(x.message)}<span class="meta"> (${fdt(x.at)})</span></p>`).join("")}<p style="margin:8px 0 0">Merci de respecter les règles d'utilisation de la plateforme.</p></div>` : "") + `<div class="mccard">${av}<div><h2 style="margin:0">${esc(name)}</h2><p class="meta" style="margin:2px 0">${esc(mail)}</p><p class="meta" style="margin:0">Compte créé avec Google${p.created_at ? " · Membre depuis le " + fdt(p.created_at) : ""}</p></div></div>
-  <div class="centerbtns" style="margin-top:12px"><button class="btn ghost" type="button" data-profedit>Modifier mes informations</button></div>
-  <form class="f" id="profForm" hidden novalidate>
+  const warn = w && w.status === "ok" && (w.items || []).length ? `<div class="submsg errm" role="alert" style="font-size:15px"><b>Message de l'équipe UniversIntellect</b>${w.items.map(x => `<p style="margin:6px 0 0">${esc(x.message)}<span class="meta"> (${fdt(x.at)})</span></p>`).join("")}<p style="margin:8px 0 0">Merci de respecter les règles d'utilisation de la plateforme.</p></div>` : "";
+  const prof = `<div class="mccard"><span id="phWrap">${avHTML(p, name, "mcav")}</span><div><h3 style="margin:0">${esc(name)}</h3><p class="meta" style="margin:2px 0">${esc(mail)}</p><p class="meta" style="margin:0">Compte créé avec Google${p.created_at ? " · Membre depuis le " + fdt(p.created_at) : ""}</p></div></div>
+  <form class="f" id="profForm" novalidate>
+    <div class="phrow"><div><b>Ma photo</b><div class="meta">Sans photo personnalisée, votre photo Google est utilisée.</div></div>
+      <div class="phbtn"><input type="file" id="phFile" accept="image/jpeg,image/png,image/webp" hidden><button class="btn ghost sm" type="button" data-photopick>Changer la photo</button>${p.photo ? `<button class="textlink" type="button" data-photoreset>Revenir à ma photo Google</button>` : ""}</div></div>
     <label>Nom complet<input name="full_name" maxlength="100" required value="${esc(p.full_name || "")}"></label>
     <label>Prénom<input name="given_name" maxlength="60" value="${esc(p.given_name || "")}"></label>
     <label>Nom de famille<input name="family_name" maxlength="60" value="${esc(p.family_name || "")}"></label>
     <label>Téléphone (facultatif)<input name="phone" type="tel" maxlength="30" autocomplete="tel" value="${esc(p.phone || "")}"></label>
-    <div class="note" style="margin:-4px 0 0">L'adresse e-mail et la photo proviennent de votre compte Google et ne peuvent pas être modifiées ici.</div>
+    <div class="note" style="margin:-4px 0 0">L'adresse e-mail provient de votre compte Google et ne peut pas être modifiée ici.</div>
     <div class="submsg errm" role="alert" hidden></div>
     <button class="btn" type="submit">Enregistrer</button></form>`;
-  o += `<h2>Mon abonnement</h2>`;
+  let sub = "";
   if (s && s.status === "ok"){
     const t = SUBTYPE[s.type] || [s.type, ""], actif = s.state === "actif";
     const a = s.purchased ? new Date(s.purchased + "T00:00:00").getTime() : 0, z = s.expires ? new Date(s.expires + "T00:00:00").getTime() : 0, n = Date.now();
     const pct = a && z > a ? Math.max(0, Math.min(100, Math.round((n - a) / (z - a) * 100))) : 0, jours = z ? Math.max(0, Math.ceil((z - n) / 86400000)) : 0;
     const lim = Number(s.dl_limit) || 0, used = Number(s.dl_used) || 0, dp = lim ? Math.min(100, Math.round(used / lim * 100)) : 0;
-    o += `<div class="submsg ${actif ? "okm" : "errm"}" role="status" style="font-size:15.5px"><b>${actif ? "Vous disposez actuellement d'un abonnement " + esc(t[0]) + " actif." : "Votre abonnement " + esc(t[0]) + " a expiré. Vous ne bénéficiez plus des avantages réservés aux abonnés."}</b></div>
+    sub = `<div class="submsg ${actif ? "okm" : "errm"}" role="status" style="font-size:15.5px"><b>${actif ? "Vous disposez actuellement d'un abonnement " + esc(t[0]) + " actif." : "Votre abonnement " + esc(t[0]) + " a expiré. Vous ne bénéficiez plus des avantages réservés aux abonnés."}</b></div>
     <table class="infotbl"><tr><td>Numéro d'abonnement</td><td><b>${esc(s.number)}</b></td></tr><tr><td>Type d'abonnement</td><td>${esc(t[0])}</td></tr><tr><td>Date d'achat</td><td>${fd2(s.purchased)}</td></tr><tr><td>Date d'expiration</td><td>${fd2(s.expires)}</td></tr><tr><td>Téléchargements restants</td><td><b>${esc(String(actif ? (s.dl_left == null ? "—" : s.dl_left) : 0))}</b>${lim ? " sur " + lim : ""}</td></tr></table>
     <div class="evo"><div class="evol"><span>Évolution de l'abonnement</span><span>${actif ? jours + (jours > 1 ? " jours restants" : " jour restant") : "Expiré"}</span></div><div class="bar2"><i style="width:${actif ? pct : 100}%"></i></div>
     ${lim ? `<div class="evol" style="margin-top:10px"><span>Téléchargements utilisés</span><span>${used} / ${lim}</span></div><div class="bar2"><i style="width:${dp}%"></i></div>` : ""}</div>
@@ -3182,20 +3242,19 @@ function compteHTML(p, s, f, h, w){
         <button class="btn" type="submit">Envoyer ma demande</button></form></div>
     ${subAdv(s.type)}`;
   } else {
-    o += `<p>Vous n'avez pas d'abonnement UniversIntellect actif sur ce compte. Le téléchargement des livres est réservé aux abonnés ; la lecture en ligne reste gratuite.</p>
+    sub = `<p>Vous n'avez pas d'abonnement UniversIntellect actif sur ce compte. Le téléchargement des livres est réservé aux abonnés ; la lecture en ligne reste gratuite.</p>
     <p class="meta">Vous avez déjà un abonnement acheté avec une autre adresse e-mail ? Écrivez-nous : nous le rattacherons à ce compte.</p>
     <div class="centerbtns"><a class="btn" href="#/acheter">Acheter un abonnement</a></div>${offersHTML()}`;
   }
   const ids = f && f.status === "ok" ? (f.books || []) : [], books = ids.map(id => ITEMS.find(x => x.id === id)).filter(Boolean);
-  o += `<h2>Mes livres favoris</h2>` + (books.length ? `<ul class="favl">${books.map(b => `<li><button type="button" class="textlink" data-open="${esc(b.id)}">${esc(b.title)}</button>${b.author ? `<span class="meta"> — ${esc(b.author)}</span>` : ""}<button type="button" class="textlink fr" data-favrm="${esc(b.id)}">Retirer</button></li>`).join("")}</ul>`
-    : `<p>Vous n'avez pas encore de livre favori. Appuyez sur le cœur d'un livre pour l'ajouter à vos favoris.</p>`);
+  const fav = books.length ? `<ul class="favl">${books.map(b => `<li><button type="button" class="textlink" data-open="${esc(b.id)}">${esc(b.title)}</button>${b.author ? `<span class="meta"> — ${esc(b.author)}</span>` : ""}<button type="button" class="textlink fr" data-favrm="${esc(b.id)}">Retirer</button></li>`).join("")}</ul>`
+    : `<p>Vous n'avez pas encore de livre favori. Appuyez sur le cœur d'un livre pour l'ajouter à vos favoris.</p>`;
   const pay = h && h.status === "ok" ? (h.payments || []) : [], dls = h && h.status === "ok" ? (h.downloads || []) : [];
-  o += `<h2>Historique</h2>`;
-  o += pay.length ? `<table class="infotbl">${pay.map(x => `<tr><td>${fdt(x.paid_at)}</td><td>${x.renewal ? "Renouvellement" : "Achat"} · Abonnement ${esc((SUBTYPE[x.plan] || [x.plan])[0])}</td><td style="text-align:right">${esc(String(x.amount))} $</td></tr>`).join("")}</table>` : `<p class="meta">Aucun paiement pour le moment.</p>`;
-  o += dls.length ? `<h3>Téléchargements récents</h3><ul class="favl">${dls.slice(0, 20).map(x => `<li>${esc(x.titre || x.book_id)}<span class="meta"> — ${fdt(x.at)}</span></li>`).join("")}</ul>` : "";
-  o += `<div class="centerbtns" style="margin-top:26px"><button class="btn ghost" type="button" data-logout>Se déconnecter</button></div>
-  <h2>Supprimer mon compte</h2><p>Vous pouvez supprimer votre compte à tout moment. Votre profil, vos favoris et l'accès à votre compte seront supprimés définitivement.</p><p class="meta">Votre abonnement et l'historique de vos paiements sont conservés pour des raisons comptables, mais ne seront plus reliés à un compte. Si vous vous reconnectez plus tard avec la même adresse Google, ils seront retrouvés.</p><div class="centerbtns"><button class="btn ghost" type="button" data-delacc style="color:#b42318;border-color:#b42318">Supprimer mon compte</button></div>`;
-  return o;
+  let his = pay.length ? `<table class="infotbl">${pay.map(x => `<tr><td>${fdt(x.paid_at)}</td><td>${x.renewal ? "Renouvellement" : "Achat"} · Abonnement ${esc((SUBTYPE[x.plan] || [x.plan])[0])}</td><td style="text-align:right">${esc(String(x.amount))} $</td></tr>`).join("")}</table>` : `<p class="meta">Aucun paiement pour le moment.</p>`;
+  his += dls.length ? `<h3>Téléchargements récents</h3><ul class="favl">${dls.slice(0, 20).map(x => `<li>${esc(x.titre || x.book_id)}<span class="meta"> — ${fdt(x.at)}</span></li>`).join("")}</ul>` : "";
+  const out = `<section class="mcs"><h2>Déconnexion</h2><div class="centerbtns"><button class="btn ghost" type="button" data-logout>Se déconnecter</button></div></section>`;
+  const del = `<section class="mcs"><h2>Supprimer mon compte</h2><div class="centerbtns"><button class="btn ghost" type="button" data-delacc style="color:#b42318;border-color:#b42318">Supprimer mon compte</button></div></section>`;
+  return warn + mcs("profil", "Mon profil", prof, "Modifier les informations", "Fermer") + mcs("abo", "Mon abonnement", sub, "Voir mon abonnement", "Fermer") + mcs("fav", "Mes livres favoris", fav, "Voir mes favoris", "Fermer") + mcs("his", "Historique", his, "Voir l'historique", "Fermer") + out + del;
 }
 async function bindCompte(){
   const box = $("#mcBox"); if (!box) return;
@@ -3208,7 +3267,9 @@ async function bindCompte(){
   const b2 = $("#mcBox"); if (!b2) return;
   if (p && p.status === "ok") AUTH.prof = p;
   if (f && f.status === "ok") AUTH.favs = new Set(f.books || []);
-  b2.innerHTML = compteHTML(p, s, f, h, w); paintAuthBar(); paintLikes();
+  const opened = [...b2.querySelectorAll(".mcs")].filter(x => x.id && x.querySelector(".mcd:not([hidden])")).map(x => x.id.slice(3));
+  PHO.data = null; PHO.reset = false;
+  b2.innerHTML = compteHTML(p, s, f, h, w); opened.forEach(i => mcToggle(i, true)); paintAuthBar(); paintLikes();
 }
 async function profSubmit(f, btn, show){
   const v = n => f.elements[n].value.trim();
@@ -3217,6 +3278,7 @@ async function profSubmit(f, btn, show){
   try {
     const r = await rpcA("update_my_profile", {p_full_name: v("full_name"), p_given_name: v("given_name"), p_family_name: v("family_name"), p_phone: v("phone")});
     if (r.status !== "ok") throw 0;
+    if (PHO.data || PHO.reset){ const r2 = await rpcA("set_my_photo", {p_data: PHO.reset ? null : PHO.data}); if (r2.status !== "ok") throw 0; }
     toast("Vos informations ont été enregistrées."); await authData(); bindCompte();
   } catch (e){ show("Vos informations n'ont pas pu être enregistrées. Vérifiez les champs, puis réessayez."); btn.disabled = false; btn.textContent = lab; }
 }
