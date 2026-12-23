@@ -91,7 +91,7 @@ async function start(){
 function shell(){
   $("#app").innerHTML = `<header><div><b>UNIVERSINTELLECT</b><small>Tableau de bord administratif</small></div><button class="btn sm" id="out">Se déconnecter</button></header>
   <div class="gearban"><img src="data:image/jpeg;base64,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uw9/ynboMsCEdanQzTR2MP7OcfjKBAFWR1ovFXpeMGYiEI61ACW9+LqLM0Ei1o4+c7d+x6/Wz8gWV/1T9V/1T9UrKwC9Hzl0BrHHVR2UEPjxS07WQywftVlSacCmqfNKE/vvJQEA42PX78q0ye5loE17VYbUpHdm1ZMvJwHcoRznCZchckhSSQ5UEEGXRKtMjwEU6lntkATMWC5DJIza9S2ZKAiEhomvLDRGZCeqadWx4HN9h7e8FbPDYIQ+eG0QB86A0AmgTyCCerJ9g8Fs0y5O1coMpXagt0SQa0mWQ5rJqDvbl2m92pXLZvHPVu0z4PBpBUJRcLM7QQESxoo1gjcxQ0RnU1pXHKoTD8ekt1ZFJRUr4QQkNWRbUdqVgJZYKdzndtQUCcEdN0X0FKEl8MlCoSh94aPfH3hoUlKpXxNv9BrLGHZ7eeMuxVv9A8bkVmzRfrrYPnQuTeuKOZetbh8qL99ZlZsf4Uf/2gAMAwEAAgADAAAAEPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOP/APTTzzzzzzzzzzzzif733335vzzzzzzzzzzyDeR3/wB999Y888888888nMv89+X9999b888888847w5mk818839+08888884p8/99V8l8tL00888888//o9518W9Hv59/wDPPPPPP/dcvPfv/Poudv8Azzzzzyz2z9nW+9rTk/1zzzzzzyz73332sMuq1z5zzzzzzzxv3333sG3732fzzzzzzzzxj3330iJ/2Tzzzzzzzzzzxv733336fzzzzzzzzzzzzyyz/wDcc8888888888888888888888888888888888888888888888888888888888888888888/8QAJhEBAAICAgIBAgcAAAAAAAAAAQAREDEhMCBBUWChYXGBkbHh8P/aAAgBAwEBPxD6EHnv3nzlV47j8eyjlgCyPxFBCBp8bOo+4l1gFLAqsilrGFPrxPvpUNsoTlAtohVzlTCGq1LKuKdZN4X6430HmbcVpeaW1g9LhH7/AJw/wCC5O9S+3+94PPRAUylYFGyMIqYQIN/3GrblYFrFBUkOhxDT2dXarqCWGAXgiKkgKavqFSgASkihruMIaj7kdF85AUROIwYQopqVc5jr+H4Rm2EpkhpXC++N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" alt=""></div>
-  <div class="wrap"><label class="navsel">Rubrique<select id="tabsel"><option value="subs">Abonnés</option><option value="lib">Livres de la bibliothèque</option><option value="prod">Produits et services</option><option value="ann">Annonces</option><option value="hist">Historique</option><option value="tr">Transferts</option><option value="dl">Téléchargements</option><option value="vis">Visiteurs du site</option><option value="tem">Témoignages</option><option value="pen">Paiements en ligne</option><option value="num">Numéros oubliés</option><option value="dep">Fichiers reçus</option></select></label><div id="main"></div></div>`;
+  <div class="wrap"><label class="navsel">Rubrique<select id="tabsel"><option value="subs">Abonnés</option><option value="cpt">Comptes</option><option value="pen">Paiements et dons</option><option value="tr">Transferts d'abonnement</option><option value="dl">Téléchargements</option><option value="lib">Livres de la bibliothèque</option><option value="prod">Produits et services</option><option value="ann">Annonces</option><option value="tem">Témoignages</option><option value="dep">Fichiers reçus</option><option value="vis">Visiteurs du site</option></select></label><div id="main"></div></div>`;
   $("#out").onclick = async () => { await sb.auth.signOut(); loginView(); };
   $("#tabsel").onchange = e => { tab = e.target.value; draw(); };
 }
@@ -106,9 +106,9 @@ async function loadAll(){
 }
 function subCard(s, hist){
   const on = isActive(s);
-  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><h3>${esc(s.full_name)}</h3><div class="m">${esc(s.email)}</div></div><div><span class="pill ${on ? "on" : "exp"}">${on ? "Actif" : "Expiré"}</span> <span class="pill nb">${s.type === "vip" ? "VIP" : "Standard"}</span></div></div>
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><h3>${esc(s.full_name)}</h3><div class="m">${esc(s.email)}</div></div><div><span class="pill ${on ? "on" : "exp"}">${on ? "Actif" : "Expiré"}</span> <span class="pill nb">${s.type === "vip" ? "VIP" : "Standard"}</span> <span class="pill ${s.user_id ? "on" : "pen"}">${s.user_id ? "Compte relié" : "Sans compte"}</span></div></div>
     <div class="m" style="margin-top:6px">Numéro : <span class="num">${esc(s.number)}</span> · Achat : ${fd(s.purchased)} · Expiration : ${fd(s.expires)}</div>${s.note ? `<div class="m">Note : ${esc(s.note)}</div>` : ""}
-    <div class="row"><button class="btn sm ghost" data-edit="${s.id}">${hist ? "Renouveler / modifier" : "Modifier"}</button><button class="btn sm ghost" data-copy="${esc(s.number)}">Copier le numéro</button><button class="btn sm red" data-del="${s.id}">Supprimer</button></div></div>`;
+    <div class="row"><button class="btn sm ghost" data-edit="${s.id}">${hist ? "Renouveler / modifier" : "Modifier"}</button><button class="btn sm ghost" data-copy="${esc(s.number)}">Copier le numéro</button><button class="btn sm ghost" data-link="${s.id}">Relier à un compte</button><button class="btn sm red" data-del="${s.id}">Supprimer</button></div></div>`;
 }
 async function drawVis(){
   { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
@@ -131,7 +131,7 @@ function draw(){
   if (tab === "vis") return drawVis();
   if (tab === "tem") return drawTem();
   if (tab === "pen") return drawPen();
-  if (tab === "num") return drawNum();
+  if (tab === "cpt") return drawCpt();
   if (tab === "dep") return drawDep();
   if (tab === "lib"){ { const s = document.getElementById("tabsel"); if (s) s.value = tab; } return drawLiv(); }
   if (tab === "prod" || tab === "ann" || tab === "txt"){ { const s = document.getElementById("tabsel"); if (s) s.value = tab; } return drawCms(); }
@@ -139,26 +139,27 @@ function draw(){
   const m = $("#main");
   if (tab === "subs"){
     const ql = q.toLowerCase();
+    if (flt === "del"){
+      m.innerHTML = `<div class="bar"><input id="q" type="search" placeholder="Rechercher : nom, e-mail ou numéro" value="${esc(q)}"><select id="flt"><option value="all">Tous</option><option value="on">Actifs</option><option value="off">Expirés</option><option value="del">Supprimés</option></select></div><h3>Enregistrements supprimés (${DEL.length})</h3><p class="m">Une copie de chaque enregistrement supprimé est conservée ici.</p>${DEL.length ? DEL.filter(d => { const x = d.data || {}; return !ql || (String(x.full_name) + " " + x.email + " " + x.number).toLowerCase().includes(ql); }).map(d => { const x = d.data || {}; return `<div class="card"><h3>${esc(x.full_name)}</h3><div class="m">${esc(x.email)} · <span class="num">${esc(x.number)}</span> · ${x.type === "vip" ? "VIP" : "Standard"}<br>Achat : ${fd(x.purchased)} · Expiration : ${fd(x.expires)} · Supprimé le ${fd((d.deleted_at || "").slice(0, 10))}</div></div>`; }).join("") : `<div class="empty">Aucune suppression.</div>`}`;
+      $("#flt").value = flt; $("#flt").onchange = e => { flt = e.target.value; draw(); }; $("#q").onchange = e => { q = e.target.value; draw(); };
+      return;
+    }
     const list = SUBS.filter(s => (flt === "all" || (flt === "on") === isActive(s)) && (!ql || (s.full_name + " " + s.email + " " + s.number).toLowerCase().includes(ql)));
     const nOn = SUBS.filter(isActive).length;
-    m.innerHTML = `<div class="stats"><span><b>${SUBS.length}</b> enregistrements</span><span><b>${nOn}</b> actifs</span><span><b>${SUBS.length - nOn}</b> expirés</span></div>
-      <div class="bar"><input id="q" type="search" placeholder="Rechercher : nom, e-mail ou numéro" value="${esc(q)}"><select id="flt"><option value="all">Tous</option><option value="on">Actifs</option><option value="off">Expirés</option></select><button class="btn" id="new">Nouvel enregistrement</button></div>
+    m.innerHTML = `<div class="stats"><span><b>${SUBS.length}</b> enregistrements</span><span><b>${nOn}</b> actifs</span><span><b>${SUBS.length - nOn}</b> expirés</span><span><b>${SUBS.filter(x => x.user_id).length}</b> reliés à un compte</span></div>
+      <div class="bar"><input id="q" type="search" placeholder="Rechercher : nom, e-mail ou numéro" value="${esc(q)}"><select id="flt"><option value="all">Tous</option><option value="on">Actifs</option><option value="off">Expirés</option><option value="del">Supprimés</option></select><button class="btn" id="new">Nouvel enregistrement</button></div>
       <div id="list">${list.length ? list.map(s => subCard(s)).join("") : `<div class="empty">Aucun abonné trouvé.</div>`}</div>`;
     $("#flt").value = flt;
     $("#q").oninput = e => { q = e.target.value; const l = SUBS.filter(s => (flt === "all" || (flt === "on") === isActive(s)) && (!q || (s.full_name + " " + s.email + " " + s.number).toLowerCase().includes(q.toLowerCase()))); $("#list").innerHTML = l.length ? l.map(s => subCard(s)).join("") : `<div class="empty">Aucun abonné trouvé.</div>`; };
     $("#flt").onchange = e => { flt = e.target.value; draw(); };
     $("#new").onclick = () => form();
-  } else if (tab === "hist"){
-    const ex = SUBS.filter(s => !isActive(s));
-    m.innerHTML = `<h3>Abonnements expirés (${ex.length})</h3>${ex.length ? ex.map(s => subCard(s, true)).join("") : `<div class="empty">Aucun abonnement expiré.</div>`}
-      <h3 style="margin-top:24px">Enregistrements supprimés (${DEL.length})</h3>${DEL.length ? DEL.map(d => { const x = d.data || {}; return `<div class="card"><h3>${esc(x.full_name)}</h3><div class="m">${esc(x.email)} · <span class="num">${esc(x.number)}</span> · ${x.type === "vip" ? "VIP" : "Standard"}<br>Achat : ${fd(x.purchased)} · Expiration : ${fd(x.expires)} · Supprimé le ${fd((d.deleted_at || "").slice(0, 10))}</div></div>`; }).join("") : `<div class="empty">Aucune suppression.</div>`}`;
   } else if (tab === "tr"){
-    m.innerHTML = `<h3>Demandes de transfert d'abonnement</h3><p class="m" style="color:var(--mut)">Le site a déjà vérifié que l'ancienne adresse et le numéro correspondent. « Appliquer » remplace l'adresse e-mail de l'abonné. Pensez ensuite à lui envoyer l'e-mail de confirmation.</p>` +
+    m.innerHTML = `<h3>Demandes de transfert d'abonnement</h3><p class="m" style="color:var(--mut)">Le site a déjà vérifié que l'ancienne adresse et le numéro correspondent. « Appliquer » remplace l'adresse e-mail de l'abonné ; pour que l'abonnement suive son compte Google, utilisez ensuite « Relier à un compte » dans la rubrique Abonnés. Pensez à lui envoyer l'e-mail de confirmation.</p>` +
       (TR.length ? TR.map(t => `<div class="card"><div class="m">${fd(t.created_at.slice(0, 10))} · <span class="pill ${t.status === "pending" ? "pen" : t.status === "done" ? "on" : "exp"}">${t.status === "pending" ? "À traiter" : t.status === "done" ? "Traité" : "Refusé"}</span></div>
         <div style="margin-top:6px">Numéro : <span class="num">${esc(t.number)}</span><br>De : ${esc(t.old_email)}<br>Vers : <b>${esc(t.new_email)}</b></div>
         ${t.status === "pending" ? `<div class="row"><button class="btn sm" data-trok="${t.id}">Appliquer le transfert</button><button class="btn sm ghost" data-trno="${t.id}">Refuser</button></div>` : ""}</div>`).join("") : `<div class="empty">Aucune demande.</div>`);
   } else {
-    m.innerHTML = `<h3>Demandes de téléchargement vérifiées (${DL.length})</h3><p class="m" style="color:var(--mut)">Chaque ligne correspond à un abonné valide qui a demandé un livre. Comparez avec les e-mails reçus avant d'envoyer un lien.</p>` +
+    m.innerHTML = `<h3>Demandes de téléchargement vérifiées (${DL.length})</h3><p class="m" style="color:var(--mut)">Chaque ligne correspond à un téléchargement accordé à un abonné valide (le lien est remis automatiquement après vérification du compte).</p>` +
       (DL.length ? DL.map(x => `<div class="card"><div class="m">${fd(x.created_at.slice(0, 10))} · ${new Date(x.created_at).toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"})}</div><div>${esc(x.email)} · <span class="num">${esc(x.number)}</span><br>Livre : <b>${esc(x.book_id || "—")}</b></div></div>`).join("") : `<div class="empty">Aucune demande.</div>`);
   }
 }
@@ -209,6 +210,39 @@ document.addEventListener("click", async ev => {
     if (!confirm("Supprimer définitivement l'abonnement de " + s.full_name + " (" + s.number + ") ?\nUne copie sera conservée dans l'historique des suppressions.")) return;
     const r = await sb.from("subscribers").delete().eq("id", s.id); if (r.error) return toast("Erreur : " + r.error.message);
     await loadAll(); draw(); toast("Enregistrement supprimé."); return;
+  }
+  const wn = t.closest("[data-warn]"); if (wn){
+    const pr = (window.CPT_DATA || []).find(x => x.id === wn.dataset.warn); if (!pr) return;
+    const msg = (prompt("Avertissement à afficher à " + (pr.full_name || pr.email) + " dans son compte (5 à 1000 caractères) :", "") || "").trim();
+    if (!msg) return;
+    const r = await sb.rpc("admin_warn_user", {p_user: pr.id, p_message: msg});
+    if (r.error || !r.data || r.data.status !== "ok") return toast("L'avertissement n'a pas pu être enregistré (message de 5 à 1000 caractères).");
+    toast("Avertissement enregistré : il s'affichera dans le compte de l'utilisateur."); drawCpt(); return;
+  }
+  const du = t.closest("[data-delu]"); if (du){
+    const pr = (window.CPT_DATA || []).find(x => x.id === du.dataset.delu); if (!pr) return;
+    const motif = (prompt("Suppression du compte de " + (pr.full_name || pr.email) + " (" + pr.email + ").\nL'abonnement et l'historique de paiement sont conservés, sans lien avec un compte.\nIndiquez le motif (5 caractères minimum) :", "") || "").trim();
+    if (!motif) return;
+    if ((prompt("Pour confirmer, retapez l'adresse e-mail du compte :", "") || "").trim().toLowerCase() !== String(pr.email).toLowerCase()) return toast("Adresse différente : suppression annulée.");
+    let r = await sb.rpc("admin_delete_user", {p_user: pr.id, p_motif: motif, p_sans_avertissement: false});
+    if (r.data && r.data.status === "no_warning"){
+      if (!confirm("Aucun avertissement n'a été envoyé à cet utilisateur. Supprimer quand même le compte ?")) return;
+      r = await sb.rpc("admin_delete_user", {p_user: pr.id, p_motif: motif, p_sans_avertissement: true});
+    }
+    const st = r.data && r.data.status;
+    if (r.error || st !== "ok") return toast(st === "admin" ? "Un compte d'administration ne peut pas être supprimé." : "La suppression n'a pas pu être effectuée.");
+    await loadAll(); toast("Compte supprimé."); drawCpt(); return;
+  }
+  const lk = t.closest("[data-link]"); if (lk){
+    const s0 = SUBS.find(x => x.id === lk.dataset.link);
+    const em = (prompt("Adresse Gmail du compte UniversIntellect à relier à l'abonnement de " + s0.full_name + " (" + s0.number + ") :\nLa personne doit s'être connectée au moins une fois avec Google.", s0.email) || "").trim().toLowerCase();
+    if (!em) return;
+    const pr = await sb.from("profiles").select("id,email").eq("email", em).limit(1);
+    if (pr.error || !pr.data || !pr.data.length) return toast("Aucun compte trouvé pour cette adresse. La personne doit d'abord se connecter avec Google.");
+    const dup = SUBS.find(x => x.user_id === pr.data[0].id && x.id !== s0.id);
+    if (dup && !confirm("Ce compte est déjà relié à un autre abonnement (" + dup.number + "). Relier quand même ?")) return;
+    const u = await sb.from("subscribers").update({user_id: pr.data[0].id}).eq("id", s0.id); if (u.error) return toast("Erreur : " + u.error.message);
+    await loadAll(); draw(); toast("Abonnement relié au compte " + em + "."); return;
   }
   const ok = t.closest("[data-trok]"); if (ok){
     const r0 = TR.find(x => x.id === ok.dataset.trok);
@@ -415,40 +449,6 @@ document.addEventListener("click", async ev => {
 });
 
 /* ================= NUMÉROS OUBLIÉS (demandes des visiteurs) ================= */
-async function drawNum(){
-  { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
-  const m = $("#main"); m.innerHTML = `<div class="empty">Chargement…</div>`;
-  const r = await sb.from("numero_oublie").select("id,email,statut,created_at").order("created_at", {ascending: false}).limit(100);
-  if (tab !== "num") return;
-  if (r.error){ m.innerHTML = `<div class="empty">Rubrique indisponible. Avez-vous lancé le script « supabase-mise-a-jour.sql » ?<br><small>${esc(r.error.message)}</small></div>`; return; }
-  const rows = r.data || [], mails = [...new Set(rows.map(x => x.email))];
-  const subs = mails.length ? ((await sb.from("subscribers").select("email,number,full_name,expires").in("email", mails)).data || []) : [];
-  m.innerHTML = `<p class="m">Visiteurs ayant oublié leur numéro d'abonnement. Vérifiez que l'adresse correspond bien à un abonné, envoyez-lui son numéro par e-mail (le bouton ouvre votre messagerie), puis marquez la demande comme traitée.</p>` +
-    (rows.length ? rows.map(x => { const sb1 = subs.find(u => String(u.email).toLowerCase() === x.email);
-      const body = sb1 ? "Bonjour,%0D%0A%0D%0AVoici votre numéro d'abonnement UniversIntellect : " + encodeURIComponent(sb1.number) + "%0D%0A%0D%0ACordialement,%0D%0AUniversIntellect" : "";
-      return `<div class="card"><b>${esc(x.email)}</b> <span class="pill ${x.statut === "traite" ? "on" : "pen"}">${x.statut === "traite" ? "Traité" : "Nouveau"}</span>
-      <div class="m">${esc(String(x.created_at).slice(0, 16).replace("T", " "))} · ${sb1 ? "Abonné trouvé : " + esc(sb1.full_name || "") + " · n° " + esc(sb1.number) : "Aucun abonné avec cette adresse"}</div>
-      <div class="row">${sb1 ? `<a class="btn sm" href="mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent("Votre numéro d'abonnement UniversIntellect")}&body=${body}">Écrire à l'abonné</a>` : ""}
-      ${x.statut === "traite" ? "" : `<button class="btn sm ghost" data-numdone="${esc(x.id)}">Marquer traité</button>`}<button class="btn sm ghost" data-numdel="${esc(x.id)}">Supprimer</button></div></div>`; }).join("") : `<div class="empty">Aucune demande.</div>`);
-}
-document.addEventListener("click", async e => {
-  const t = e.target.closest("button"); if (!t || tab !== "num") return;
-  try {
-    if (t.dataset.numdone){ const r = await sb.from("numero_oublie").update({statut: "traite"}).eq("id", t.dataset.numdone); if (r.error) throw r.error; await drawNum(); }
-    else if (t.dataset.numdel){ if (!confirm("Supprimer cette demande ?")) return; const r = await sb.from("numero_oublie").delete().eq("id", t.dataset.numdel); if (r.error) throw r.error; await drawNum(); }
-  } catch (er){ toast("Erreur : " + (er && er.message || er)); }
-});
-
-/* ================= FICHIERS REÇUS (manuscrits, livres proposés) ================= */
-let DEPL = [];
-
-/* ===== TÉMOIGNAGES PUBLIÉS SUR LE SITE ===== */
-const TEM_DUR = [["1j","1 jour",1],["2j","2 jours",2],["3j","3 jours",3],["1s","1 semaine",7],["2s","2 semaines",14],["1m","1 mois",30],["2m","2 mois",60],["3m","3 mois",90],["6m","6 mois",180]];
-const TEM_TYPES = ["Guérison","Délivrance","Restauration familiale","Restauration financière","Conversion et transformation de vie","Protection divine","Exaucement de prière","Réussite et accomplissement","Restauration spirituelle","Autre témoignage"];
-let TEML = [];
-const temExp = (dur, indef) => { if (indef) return null; const d = TEM_DUR.find(x => x[0] === dur) || TEM_DUR[3]; return new Date(Date.now() + d[2] * 86400000).toISOString(); };
-const temState = t => !t.publie ? "brouillon" : (t.expire_at && new Date(t.expire_at).getTime() <= Date.now() ? "expire" : "publie");
-const temDurLbl = t => t.indefinie ? "Durée indéterminée" : ((TEM_DUR.find(x => x[0] === t.duree) || [0, "—"])[1]);
 async function drawTem(){
   { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
   const m = $("#main"); m.innerHTML = `<div class="empty">Chargement…</div>`;
@@ -506,15 +506,44 @@ document.addEventListener("click", async e => {
     await drawTem(); toast("Fait.");
   } catch (er){ toast("Erreur : " + (er && er.message || er)); }
 });
+let PEN_F = "all";
 async function drawPen(){
   { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
   const m = $("#main"); m.innerHTML = `<div class="empty">Chargement…</div>`;
-  const r = await sb.from("paiements").select("nom,email,plan,amount,currency,status,subscriber_number,created_at,paid_at").order("created_at", {ascending: false}).limit(200);
+  const r = await sb.from("paiements").select("nom,email,plan,amount,currency,status,subscriber_number,created_at,paid_at,user_id").order("created_at", {ascending: false}).limit(300);
   if (tab !== "pen") return;
   if (r.error){ m.innerHTML = `<div class="empty">Rubrique indisponible. Avez-vous lancé le script « supabase-mise-a-jour.sql » ?<br><small>${esc(r.error.message)}</small></div>`; return; }
+  const all = r.data || [], paid = all.filter(x => x.status === "paid"), dons = paid.filter(x => x.plan === "don"), abos = paid.filter(x => x.plan !== "don");
+  const sum = a => a.reduce((t, x) => t + Number(x.amount || 0), 0).toFixed(2);
   const lb = {pending: "En attente", paid: "Payé", failed: "Échoué"};
-  m.innerHTML = `<p class="m">Paiements en ligne (SasPay) : les abonnements payés sont créés automatiquement dans la rubrique « Abonnés ». 200 derniers paiements.</p>` +
-    ((r.data || []).length ? r.data.map(x => `<div class="card"><b>${esc(x.nom)}</b> <span class="m">· ${esc(x.email)}</span><div class="m">${esc(x.plan)} · ${esc(String(x.amount))} ${esc(x.currency)} · ${lb[x.status] || esc(x.status)} · ${esc(String(x.created_at).slice(0, 16).replace("T", " "))}${x.subscriber_number ? " · n° " + esc(x.subscriber_number) : ""}</div></div>`).join("") : `<div class="empty">Aucun paiement en ligne pour le moment.</div>`);
+  const rows = all.filter(x => PEN_F === "all" || (PEN_F === "don" ? x.plan === "don" : PEN_F === "abo" ? x.plan !== "don" : x.status === PEN_F));
+  m.innerHTML = `<div class="stats"><span><b>${abos.length}</b> abonnements payés (${sum(abos)} $)</span><span><b>${dons.length}</b> dons reçus (${sum(dons)} $)</span><span><b>${all.filter(x => x.status === "pending").length}</b> en attente</span></div>
+    <div class="bar"><select id="penf"><option value="all">Tous les paiements</option><option value="abo">Abonnements</option><option value="don">Dons</option><option value="paid">Payés</option><option value="pending">En attente</option><option value="failed">Échoués</option></select></div>
+    <p class="m">Paiements en ligne (SasPay) : les abonnements payés sont créés automatiquement dans « Abonnés » et reliés au compte Google de l'acheteur. 300 derniers paiements.</p>` +
+    (rows.length ? rows.map(x => `<div class="card"><b>${esc(x.nom)}</b> <span class="m">· ${esc(x.email)}</span><div class="m">${x.plan === "don" ? "Don" : "Abonnement " + esc(x.plan)} · ${esc(String(x.amount))} ${esc(x.currency)} · ${lb[x.status] || esc(x.status)} · ${esc(String(x.created_at).slice(0, 16).replace("T", " "))}${x.subscriber_number ? " · n° " + esc(x.subscriber_number) : ""}${x.user_id ? " · compte relié" : ""}</div></div>`).join("") : `<div class="empty">Aucun paiement pour ce filtre.</div>`);
+  $("#penf").value = PEN_F; $("#penf").onchange = e => { PEN_F = e.target.value; drawPen(); };
+}
+let CPT_Q = "";
+async function drawCpt(){
+  { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
+  const m = $("#main"); m.innerHTML = `<div class="empty">Chargement…</div>`;
+  const r = await sb.from("profiles").select("id,email,full_name,phone,created_at").order("created_at", {ascending: false}).limit(500);
+  if (tab !== "cpt") return;
+  if (r.error){ m.innerHTML = `<div class="empty">Rubrique indisponible.<br><small>${esc(r.error.message)}</small></div>`; return; }
+  const [wr, dr] = await Promise.all([sb.from("avertissements").select("user_id,message,created_at").order("created_at", {ascending: false}).limit(500), sb.from("comptes_supprimes").select("email,full_name,par,motif,deleted_at").order("deleted_at", {ascending: false}).limit(100)]);
+  if (tab !== "cpt") return;
+  const WARN = wr.data || [], GONE = dr.data || [];
+  const all = r.data || [], ql = CPT_Q.toLowerCase();
+  const rows = all.filter(p => !ql || (String(p.full_name) + " " + p.email).toLowerCase().includes(ql));
+  const sub = id => SUBS.find(x => x.user_id === id);
+  const nAb = all.filter(p => { const x = sub(p.id); return x && isActive(x); }).length;
+  m.innerHTML = `<div class="stats"><span><b>${all.length}</b> comptes</span><span><b>${nAb}</b> avec abonnement actif</span><span><b>${all.length - all.filter(p => sub(p.id)).length}</b> sans abonnement</span></div>
+    <div class="bar"><input id="cq" type="search" placeholder="Rechercher : nom ou e-mail" value="${esc(CPT_Q)}"></div>
+    <p class="m">Comptes créés avec Google. Un seul compte par adresse Gmail. Avant toute suppression, envoyez un avertissement : le message s'affiche dans « Mon compte » de l'utilisateur. L'utilisateur peut aussi supprimer lui-même son compte.</p>` +
+    (rows.length ? rows.map(p => { const x = sub(p.id); return `<div class="card"><h3>${esc(p.full_name || "—")}</h3><div class="m">${esc(p.email)}${p.phone ? " · " + esc(p.phone) : ""}<br>Créé le ${fd(String(p.created_at).slice(0, 10))} · ${x ? `<span class="pill ${isActive(x) ? "on" : "exp"}">${isActive(x) ? "Abonné actif" : "Abonnement expiré"}</span> ${x.type === "vip" ? "VIP" : "Standard"} · n° <span class="num">${esc(x.number)}</span>` : `<span class="pill pen">Sans abonnement</span>`}${WARN.filter(w => w.user_id === p.id).length ? ` · <span class="pill exp">${WARN.filter(w => w.user_id === p.id).length} avertissement(s)</span>` : ""}</div><div class="row"><button class="btn sm ghost" data-warn="${p.id}">Avertir</button><button class="btn sm red" data-delu="${p.id}">Supprimer le compte</button></div></div>`; }).join("") : `<div class="empty">Aucun compte.</div>`) +
+    `<h3 style="margin-top:24px">Comptes supprimés (${GONE.length})</h3>` + (GONE.length ? GONE.map(g => `<div class="card"><b>${esc(g.full_name || "—")}</b> <span class="m">· ${esc(g.email || "")}</span><div class="m">Supprimé le ${fd(String(g.deleted_at).slice(0, 10))} · par ${g.par === "utilisateur" ? "l'utilisateur" : "l'administration"}${g.motif ? " · motif : " + esc(g.motif) : ""}</div></div>`).join("") : `<div class="empty">Aucune suppression de compte.</div>`);
+  window.CPT_DATA = all;
+  $("#cq").onchange = e => { CPT_Q = e.target.value; drawCpt(); };
 }
 async function drawDep(){
   { const s = document.getElementById("tabsel"); if (s) s.value = tab; }
