@@ -629,7 +629,7 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .annend{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 0;opacity:0;height:0;overflow:hidden;transition:opacity .3s}
   .annend.on{opacity:1;height:auto}
   /* v29 : bloc livre */
-  .grid.bkcgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+  .grid.bkcgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:32px}
   .bkc{background:#eceef1;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
   .bkc-top{display:flex;gap:14px;align-items:flex-start}
   .bkc-cover{flex:0 0 34%;max-width:140px}
@@ -638,20 +638,18 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .bkc-info{min-width:0;display:flex;flex-direction:column;gap:7px}
   .bkc-tags{display:flex;flex-wrap:wrap;gap:6px}
   .bkc-tags span{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;line-height:1.25}
-  .bkc-tags .c1{background:#fff;color:#a8361c}.bkc-tags .c2{background:none;color:#a8361c;padding-left:4px;padding-right:4px}.bkc-tags .c3{background:none;color:#136b3a;padding-left:4px;padding-right:4px}
+  .bkc-tags .c1{background:#fff;color:#0b57e3}.bkc-tags .c2{background:none;color:#0b57e3;padding-left:4px;padding-right:4px}.bkc-tags .c3{background:none;color:#d9560f;padding-left:4px;padding-right:4px}
   .bkc-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--navy);font-size:clamp(20px,5.4vw,24px);line-height:1.15;overflow-wrap:anywhere}
   .bkc-auth{font-weight:400;color:#555b66;font-size:14.5px}
-  .bkc-dl{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--navy)}
+  .bkc-dl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--navy)}.bkc-dl>span{display:flex;align-items:center;gap:8px}
   .bkc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-  .bkc-dl svg,.bkc-meta svg{stroke:#c0401f}.bkc b{font-weight:800}
+  .bkc b{font-weight:800}
   .bkc-act{display:grid;gap:8px}.bkc-act.two{grid-template-columns:1fr 1fr}.bkc-act.three{grid-template-columns:.8fr 1.1fr 1.1fr}
   .bkc .bk-read{display:contents}
   .bkc .btn,.bkc .bk-read .btn{min-width:0;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;font-size:13px;border-radius:999px;text-transform:none;letter-spacing:0;font-weight:700;box-shadow:none;background-image:none;box-sizing:border-box}
-  .bkc .bk-read .btn{background:#c8401c;color:#fff;border:1.5px solid #c8401c}
+  .bkc .bk-read .btn{background:#0b57e3;color:#fff;border:1.5px solid #0b57e3}
   .bkc .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #fff}
-  .bkc .bk-like.on svg{fill:#c8401c;stroke:#c8401c}
-  .bkc-meta{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--navy);border-top:1px solid #d6dae0;padding-top:10px}
-  .bkc-meta>span{display:flex;align-items:center;gap:7px}
+  .bkc .bk-like.on svg{fill:#0b57e3;stroke:#0b57e3}
   .bk-open{text-align:center;margin-top:-2px}
   .bk-open button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:3px 6px;color:#0b57e3;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
   .bk-open svg{width:18px;height:18px}
@@ -1022,10 +1020,9 @@ function itemCard(i){
   if (i.type !== "book") return `<article class="card click" data-open="${i.id}">${coverHTML(i)}<div class="body"><span class="tag">${TYPE[i.type]} · ${esc(i.cat)}</span><b>${esc(i.title)}</b><div class="meta">${esc(i.author)}</div></div></article>`;
   const added = !!(AUTH.user && AUTH.favs.has(i.id));
   return `<article class="bkc"><div class="bkc-top"><div class="bkc-cover">${coverHTML(i)}</div><div class="bkc-info"><div class="bkc-tags"><span class="c1">${esc(i.cat)}</span><span class="c2">${esc(i.format || "PDF")}</span>${isFree(i) ? `<span class="c3">Gratuit</span>` : ""}</div><h3 class="bkc-title">${esc(i.title)}</h3><div class="bkc-auth">${esc(i.author)}</div></div></div>
-  <div class="bkc-dl">${BKI.dl}<span>Téléchargement <b>${fmtN(i.dlc)}</b></span></div>
+  <div class="bkc-dl"><span>${BKI.dl}<span>Téléchargement <b>${fmtN(i.dlc)}</b></span></span><span>${BKI.pages}<span>Pages <b>${i.pages || "—"}</b></span></span></div>
   <div class="bkc-act two"><span class="bk-read">${readBtn(i, BKI.book + "<span>Lire en ligne</span>")}</span><button type="button" class="btn ghost" data-getbook="${i.id}">${BKI.dl}<span>Télécharger</span></button></div>
   <div class="bkc-act three"><button type="button" class="btn ghost bk-like" data-like="${i.id}" aria-pressed="false" aria-label="J'aime">${BKI.like}<b data-likecount="${i.id}">${fmtN(likeN(i.id))}</b></button><button type="button" class="btn ghost bkadd" data-fav="${i.id}">${added ? BKI.minus : BKI.plus}<span>${added ? "Retirer" : "Ajouter"}</span></button><button type="button" class="btn ghost" data-share="${i.id}">${BKI.share}<span>Partager</span></button></div>
-  <div class="bkc-meta"><span>${BKI.lang}<span>Langue <b>${esc(i.lang || "Français")}</b></span></span><span>${BKI.pages}<span>Pages <b>${i.pages || "—"}</b></span></span></div>
   <div class="bk-open"><button type="button" data-open="${i.id}">${BKI.eye}<span>Voir l'affiche</span></button></div></article>`;
 }
 function hero(title, text, small){
@@ -1323,10 +1320,10 @@ function openItem(id){
   if (i.type === "video") media = `<video controls preload="none" src="${esc(i.src)}"></video>`;
   openModal(`<div class="pad">
     <h2 style="margin:0;padding-right:34px">${esc(i.title)}</h2>
-    <div class="meta">Ajouté le ${fdate(i.date)}</div>
+    ${i.author ? `<div class="meta" style="font-size:15px;margin-top:2px">${esc(i.author)}</div>` : ""}
+    ${i.type === "book" ? `<div class="meta">Langue : ${esc(i.lang || "Français")}</div>` : ""}<div class="meta">Ajouté le ${fdate(i.date)}</div>
     ${i.rating ? `<div class="stars">${stars(i.rating)} <span class="meta">${i.rating.toFixed(1)}</span></div>` : ""}
-    <p><b>${esc(i.desc)}</b></p>
-    ${i.resume ? `<h3 style="margin:14px 0 4px">Résumé</h3><p>${esc(i.resume)}</p>` : ""}
+        ${i.resume ? `<h3 style="margin:14px 0 4px">Résumé</h3><p>${esc(i.resume)}</p>` : ""}
     ${media}
     <div><div class="meta">Votre note :</div><div class="rate" data-rate="${id}">${[1,2,3,4,5].map(n => `<button data-n="${n}" class="${n <= my ? "on" : ""}" aria-label="${n} étoile${n > 1 ? "s" : ""}">★</button>`).join("")}</div></div>
     <a href="#/auteurs" data-close class="meta bkbtn">Consulter la fiche de l'auteur<svg class='chev bkr' viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></a>
@@ -3025,6 +3022,7 @@ const FLAG = {
 const EN_RULES = [
   [/^de (.+)$/, (m, a) => "by " + a],
   [/^\s*sur (\d+)$/, (m, a) => " of " + a],
+  [/^Langue : (.+)$/, (m, a) => "Language: " + (a === "Français" ? "French" : a)],
   [/^Ma messagerie \((\d+)\)$/, (m, n) => "My messages (" + n + ")"],
   [/^Ce que vous permet votre abonnement (.+)$/, (m, a) => "What your " + a + " subscription gives you"],
   [/^(\d+) jours? restants?$/, (m, a) => a + (a === "1" ? " day left" : " days left")],
