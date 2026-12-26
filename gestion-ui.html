@@ -51,6 +51,7 @@ input,select,textarea{padding:10px 12px;border:1px solid var(--line);border-radi
 #amenu nav button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-radius:12px;padding:14px 12px;font:inherit;font-size:16px;font-weight:600;color:var(--navy);cursor:pointer}
 #amenu nav button.on{background:#e9f0ff;color:var(--accent)}
 .nbadge{background:#d92d20;color:#fff;border-radius:999px;font-size:12.5px;font-weight:700;padding:1px 9px;min-width:22px;text-align:center}
+.notelk{display:inline-block;margin-left:10px;font-size:13px;font-weight:600;color:#0b57e3;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}.notebox{position:relative}.notebox .nx{position:absolute;top:-6px;right:-6px;width:34px;height:34px;border-radius:50%;border:0;background:#eef1f6;font-size:20px;line-height:1;cursor:pointer}.notebox h2{padding-right:34px}.notebox h4{margin:14px 0 4px;font-size:14px;color:var(--navy)}.notebox p{font-size:14px;line-height:1.5;margin:4px 0}
 .curt{font-size:20px;font-weight:800;color:var(--navy);margin:2px 0 12px}
 </style>
 </head>
@@ -83,26 +84,36 @@ async function drawMsg(){
   const L = r.data.items || [], P = pr.data || [];
   m.innerHTML = `<p class="m">Messages écrits par les utilisateurs depuis « Ma messagerie » (ils ne passent pas par le service d'envoi de formulaires) et messages envoyés par vous. Le nom affiché en rouge indique un message non lu.</p>
     <div class="card"><h3>Écrire à un compte</h3><form id="mnew"><label>Compte<select name="u" required><option value="">Choisir…</option>${P.map(x => `<option value="${esc(x.id)}">${esc(x.full_name || "")} · ${esc(x.email || "")}</option>`).join("")}</select></label><div class="cols"><label>Type<select name="g"><option value="info">Information</option><option value="avertissement">Avertissement</option></select></label><label>Objet (facultatif)<input name="o" maxlength="120"></label></div><label>Message<textarea name="c" rows="3" maxlength="2000" required></textarea></label><button class="btn" type="submit">Envoyer</button></form></div>
-    ${L.length ? L.map((x, i) => `<div class="card" data-mid="${esc(x.id)}"><div class="m"><b style="${x.sens === "user" && !x.lu ? "color:#d92d20" : ""}">${esc(x.nom || "Compte")}</b> · ${esc(x.email || "")} · ${new Date(x.at).toLocaleString("fr-FR")}</div><div style="margin-top:4px"><span class="pill ${x.sens === "user" ? "pen" : "nb"}">${x.sens === "user" ? "Reçu" : GL[x.genre] || "Envoyé"}</span> ${x.objet ? `<b>${esc(x.objet)}</b>` : ""}</div><p style="white-space:pre-wrap;margin:6px 0">${esc(x.corps)}</p>
+    ${L.length ? L.map((x, i) => `<div class="card fi" data-mid="${esc(x.id)}"><div class="m"><b style="${x.sens === "user" && !x.lu ? "color:#d92d20" : ""}">${esc(x.nom || "Compte")}</b> · ${esc(x.email || "")} · ${new Date(x.at).toLocaleString("fr-FR")}</div><div style="margin-top:4px"><span class="pill ${x.sens === "user" ? "pen" : "nb"}">${x.sens === "user" ? "Reçu" : GL[x.genre] || "Envoyé"}</span> ${x.objet ? `<b>${esc(x.objet)}</b>` : ""}</div><p style="white-space:pre-wrap;margin:6px 0">${esc(x.corps)}</p>
       <div class="row">${x.sens === "user" ? `<button class="btn sm" data-mre="${i}">Répondre</button>${x.lu ? "" : `<button class="btn sm ghost" data-mrd="${esc(x.id)}">Marquer comme lu</button>`}` : ""}<button class="btn sm red" data-mdel="${esc(x.id)}">Supprimer</button></div></div>`).join("") : `<div class="empty">Aucun message.</div>`}`;
   $("#mnew").onsubmit = async e => { e.preventDefault(); const f = e.target; const x = await sb.rpc("admin_send_message", {p_user: f.u.value, p_genre: f.g.value, p_objet: f.o.value.trim(), p_corps: f.c.value.trim()}); if (x.error || !x.data || x.data.status !== "ok") return toast("Message non envoyé. Vérifiez les champs."); toast("Message envoyé."); drawMsg(); };
+  addFilter(m, {delAll: ["Supprimer tous les messages de votre tableau de bord ? Les utilisateurs gardent leurs propres messages tant qu'ils ne les ont pas supprimés.", async () => { await sb.rpc("admin_delete_all_messages"); loadBadges(); drawMsg(); }]});
   m.onclick = async e => {
     const re = e.target.closest("[data-mre]"), rd = e.target.closest("[data-mrd]"), dl = e.target.closest("[data-mdel]");
     if (re){ const x = L[re.dataset.mre]; $("#box").innerHTML = `<h2>Répondre à ${esc(x.nom || x.email)}</h2><form id="mrf"><p class="m" style="white-space:pre-wrap">${esc(x.corps)}</p><label>Votre réponse<textarea name="c" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="btn" type="submit">Envoyer</button><button class="btn ghost" type="button" id="mrc">Annuler</button></div></form>`; $("#modal").classList.add("on"); $("#mrc").onclick = () => $("#modal").classList.remove("on");
       $("#mrf").onsubmit = async ev => { ev.preventDefault(); const y = await sb.rpc("admin_send_message", {p_user: x.user_id, p_genre: "info", p_objet: x.objet ? "Re : " + x.objet.slice(0, 100) : "Réponse d'UniversIntellect", p_corps: ev.target.c.value.trim()}); if (y.error || !y.data || y.data.status !== "ok") return toast("Réponse non envoyée."); await sb.rpc("admin_mark_message", {p_id: x.id, p_delete: false}); $("#modal").classList.remove("on"); toast("Réponse envoyée."); loadBadges(); drawMsg(); }; return; }
     if (rd){ await sb.rpc("admin_mark_message", {p_id: rd.dataset.mrd, p_delete: false}); loadBadges(); return drawMsg(); }
-    if (dl){ if (!confirm("Supprimer ce message de votre tableau de bord ? L'utilisateur le conserve dans sa messagerie tant qu'il ne l'a pas supprimé.")) return; await sb.rpc("admin_mark_message", {p_id: dl.dataset.mdel, p_delete: true}); loadBadges(); return drawMsg(); }
+    if (dl){ if (!confirm("Supprimer ce message de votre tableau de bord ? L'utilisateur le conserve dans sa messagerie tant qu'il ne l'a pas supprimé.")) return; await sb.rpc("admin_delete_message", {p_id: dl.dataset.mdel}); loadBadges(); return drawMsg(); }
   };
 }
-const PT = {ecriture: "Écriture", lecture: "Lecture", autre: "Autre service"};
+const PT = {ecriture: "Écriture", lecture: "Lecture", encadrement: "Intellect Encadrement", editions: "Intellect Éditions", creation: "Intellect Création", publicite: "Intellect Publicité", autre: "Autre projet particulier"};
+function addFilter(m, opts){
+  opts = opts || {}; const bar = document.createElement("div"); bar.className = "bar";
+  bar.innerHTML = `<input type="search" placeholder="Rechercher dans cette rubrique" id="fq">${opts.types ? `<select id="ft"><option value="">Tous les types</option>${Object.keys(opts.types).map(k => `<option value="${k}">${esc(opts.types[k])}</option>`).join("")}</select>` : ""}${opts.delAll ? `<button type="button" class="btn sm red" id="fda">Tout supprimer</button>` : ""}`;
+  m.insertBefore(bar, m.firstChild);
+  const go = () => { const v = $("#fq").value.toLowerCase(), t = $("#ft") ? $("#ft").value : ""; m.querySelectorAll(".fi").forEach(c => { c.style.display = (!v || c.textContent.toLowerCase().includes(v)) && (!t || c.dataset.pt === t) ? "" : "none"; }); };
+  $("#fq").oninput = go; if ($("#ft")) $("#ft").onchange = go;
+  if (opts.delAll && $("#fda")) $("#fda").onclick = async () => { if (!m.querySelector(".fi")) return toast("Rien à supprimer."); if (!confirm(opts.delAll[0])) return; if (!confirm("Dernière confirmation : cette suppression est définitive. Continuer ?")) return; await opts.delAll[1](); };
+}
 async function drawPrj(){
   const m = $("#main"); m.innerHTML = `<div class="empty">Chargement…</div>`;
   const r = await sb.rpc("admin_projets");
   if (tab !== "prj") return;
   if (r.error || !r.data || r.data.status !== "ok"){ m.innerHTML = `<div class="empty">Rubrique indisponible.<br><small>${esc(r.error ? r.error.message : "")}</small></div>`; return; }
   const L = r.data.items || [];
-  m.innerHTML = `<p class="m">Projets que les utilisateurs ont remis à UniversIntellect depuis « Mes projets ». Les brouillons restent privés et ne sont jamais visibles ici.</p>` + (L.length ? L.map(x => `<div class="card"><div class="m"><b style="${x.vu ? "" : "color:#d92d20"}">${esc(x.nom || "Compte")}</b> · ${esc(x.email || "")} · ${new Date(x.at).toLocaleString("fr-FR")}</div><div style="margin-top:4px"><span class="pill nb">${esc(PT[x.type] || x.type)}</span> <b>${esc(x.titre)}</b></div><p style="white-space:pre-wrap;margin:6px 0">${esc(x.contenu)}</p>${x.vu ? "" : `<div class="row"><button class="btn sm ghost" data-pvu="${esc(x.id)}">Marquer comme vu</button></div>`}</div>`).join("") : `<div class="empty">Aucun projet remis.</div>`);
-  m.onclick = async e => { const b = e.target.closest("[data-pvu]"); if (b){ await sb.rpc("admin_mark_projet", {p_id: b.dataset.pvu}); loadBadges(); drawPrj(); } };
+  m.innerHTML = `<p class="m">Projets que les utilisateurs ont remis à UniversIntellect depuis « Mes projets ». Les brouillons restent privés et ne sont jamais visibles ici.</p>` + (L.length ? L.map(x => `<div class="card fi" data-pt="${esc(x.type)}"><div class="m"><b style="${x.vu ? "" : "color:#d92d20"}">${esc(x.nom || "Compte")}</b> · ${esc(x.email || "")} · ${new Date(x.at).toLocaleString("fr-FR")}</div><div style="margin-top:4px"><span class="pill nb">${esc(PT[x.type] || x.type)}</span> <b>${esc(x.titre)}</b></div><p style="white-space:pre-wrap;margin:6px 0">${esc(x.contenu)}</p><div class="row">${x.vu ? "" : `<button class="btn sm ghost" data-pvu="${esc(x.id)}">Marquer comme vu</button>`}<button class="btn sm red" data-pdel="${esc(x.id)}">Supprimer</button></div></div>`).join("") : `<div class="empty">Aucun projet remis.</div>`);
+  addFilter(m, {types: PT, delAll: ["Supprimer tous les projets remis ? Les brouillons des utilisateurs ne sont pas touchés.", async () => { await sb.rpc("admin_delete_all_projets"); loadBadges(); drawPrj(); }]});
+  m.onclick = async e => { const b = e.target.closest("[data-pvu]"), d = e.target.closest("[data-pdel]"); if (b){ await sb.rpc("admin_mark_projet", {p_id: b.dataset.pvu}); loadBadges(); drawPrj(); } if (d){ if (!confirm("Supprimer ce projet ?")) return; await sb.rpc("admin_delete_projet", {p_id: d.dataset.pdel}); loadBadges(); drawPrj(); } };
 }
 function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 5000); }
 let sb = null, tab = "subs", SUBS = [], TR = [], DL = [], DEL = [], q = "", flt = "all";
@@ -143,11 +154,34 @@ function shell(){
   am.onclick = e => { if (e.target.closest("[data-mclose]")) return am.classList.remove("on"); const b = e.target.closest("button[data-go]"); if (b){ tab = b.dataset.go; am.classList.remove("on"); draw(); window.scrollTo(0, 0); } };
   paintMenu(); loadBadges();
 }
-const MENU = [["subs", "Abonnés"], ["cpt", "Comptes"], ["msg", "Messagerie"], ["prj", "Projets remis"], ["pen", "Paiements et dons"], ["tr", "Transferts d'abonnement"], ["dl", "Téléchargements"], ["lib", "Livres de la bibliothèque"], ["prod", "Produits et services"], ["ann", "Annonces"], ["tem", "Témoignages"], ["dep", "Fichiers reçus"], ["vis", "Visiteurs du site"]];
+const MENU = [["subs", "Abonnés"], ["cpt", "Comptes"], ["msg", "Messagerie"], ["prj", "Projets remis"], ["pen", "Paiements et dons"], ["tr", "Transferts d'abonnement"], ["dl", "Téléchargements"], ["lib", "Livres de la bibliothèque"], ["acc", "Accueil : livres populaires et nouveautés"], ["prod", "Produits et services"], ["ann", "Annonces"], ["tem", "Témoignages"], ["dep", "Fichiers reçus"], ["vis", "Visiteurs du site"]];
 const BADGE = {};
+const NOTES = {
+ subs: ["Abonnés", "Cette rubrique liste les abonnements (Standard 5,70 $/mois, VIP 16,80 $/mois). Un abonnement est lié à un compte Google de l'utilisateur et porte un numéro unique (6 chiffres + 4 lettres) qui ne change jamais, même après un transfert.", "Administrateur : rechercher par nom, e-mail ou numéro, créer, modifier les dates ou supprimer un abonnement. Le téléchargement n'est ouvert à l'utilisateur qu'après vérification de l'abonnement côté serveur.", "Limites : aucune limite de nombre. Un compte ne peut porter qu'un seul abonnement actif."],
+ cpt: ["Comptes", "Liste des comptes créés par connexion Google. Le badge indique les nouveaux comptes depuis votre dernière visite.", "Administrateur : rechercher un compte, voir son profil, envoyer un avertissement, supprimer un compte (ses messages et projets sont supprimés avec lui).", "Limites : aucune limite de nombre de comptes."],
+ msg: ["Messagerie", "Messages échangés avec les utilisateurs connectés. Le badge indique les messages non lus.", "Utilisateur : peut envoyer 3 messages tant qu'il n'a reçu aucune réponse ; dès que vous répondez, il peut en envoyer 3 de plus. Au-delà de 20 messages non supprimés, les plus anciens sont supprimés automatiquement (l'utilisateur en est informé sur sa page). Administrateur : lire, répondre, supprimer un message, ou tout supprimer après lecture.", "Limites : 3 messages sans réponse par utilisateur ; 20 messages conservés par conversation."],
+ prj: ["Projets remis", "Projets que les utilisateurs vous ont envoyés depuis « Mes projets » (écriture, lecture, Intellect Encadrement, Éditions, Création, Publicité, autre).", "Utilisateur : 100 projets maximum dans son compte, 3 projets envoyés à UniversIntellect par mois (remise à zéro le mois suivant). Les brouillons restent privés. Administrateur : ouvrir, marquer comme vu, supprimer un projet ou tout supprimer après vérification. Un message automatique confirme la réception à l'utilisateur.", "Limites : 100 projets par compte ; 3 envois par mois et par utilisateur."],
+ pen: ["Paiements et dons", "Suivi des paiements d'abonnements et des dons reçus via le prestataire de paiement. Un paiement n'est validé qu'après vérification de la signature de notification côté serveur.", "Administrateur : consulter, rechercher, vérifier le statut. Les montants sont calculés par le serveur, jamais par le navigateur.", "Limites : un paiement réel est irréversible depuis cette page."],
+ tr: ["Transferts d'abonnement", "Demandes des utilisateurs qui veulent passer leur abonnement vers une autre adresse e-mail. Le badge indique les demandes en attente.", "Administrateur : approuver (l'abonnement quitte l'ancien compte et passe tel quel sur le nouveau : même numéro, mêmes dates, pas de renouvellement) ou refuser.", "Limites : si le nouveau compte a déjà un abonnement, un avertissement s'affiche avant approbation."],
+ dl: ["Téléchargements", "Historique des téléchargements de livres par les abonnés.", "Administrateur : consulter et rechercher.", "Limites : lecture seule."],
+ lib: ["Livres de la bibliothèque", "Gère les livres visibles sur le site (titre, auteur, catégorie, couverture, liens, statut gratuit ou payant, publié ou masqué).", "Utilisateur : voit les livres par lots de 50 (2 lots affichés au maximum, soit 100 livres à l'écran) ; peut enregistrer jusqu'à 100 livres en favoris. Administrateur : ajouter, modifier, masquer, supprimer un livre. Respectez le droit d'auteur : seulement des livres dont vous détenez les droits, du domaine public ou autorisés.", "Limites : 100 favoris par utilisateur."],
+ acc: ["Accueil : livres populaires et nouveautés", "Choisit les livres affichés sur la page d'accueil, dans « Livres populaires » et « Nos nouveautés ».", "Vous choisissez jusqu'à 10 livres par liste. S'il en manque, le site complète automatiquement : les plus anciens publiés pour Populaires, les plus récents pour Nouveautés. Utilisateur : voit 10 livres par liste, puis un lien vers la bibliothèque complète.", "Limites : 10 livres par liste."],
+ prod: ["Produits et services", "Contenus des rubriques Intellect Produits : choisissez la rubrique puis la sous-rubrique.", "Administrateur : ajouter, modifier, masquer ou supprimer un produit.", "Limites : 100 produits maximum par rubrique ; au-delà, l'ajout est refusé."],
+ ann: ["Annonces", "Vidéos et nouveautés défilant sur l'accueil.", "Administrateur : ajouter, modifier, masquer, supprimer. Une annonce mise en avant passe en premier.", "Limites : 100 vidéos d'annonce maximum."],
+ tem: ["Témoignages", "Témoignages envoyés par les utilisateurs. Aucun n'est publié automatiquement : vous validez chacun.", "Utilisateur : doit avoir un compte et être connecté ; 3 témoignages maximum par mois (remise à zéro le mois suivant). Le site affiche 500 témoignages au maximum, par lots de 50. Administrateur : approuver, masquer, supprimer un témoignage ou tout supprimer après vérification.", "Limites : 3 envois par mois et par utilisateur ; 500 témoignages affichés."],
+ dep: ["Fichiers reçus", "Fichiers déposés par les utilisateurs via les formulaires (manuscrits, contributions).", "Administrateur : consulter, télécharger, supprimer. Le badge indique les nouveaux fichiers.", "Limites : espace de stockage du plan gratuit limité ; supprimez les fichiers traités."],
+ vis: ["Visiteurs du site", "Statistiques de fréquentation.", "Administrateur : consulter.", "Limites : lecture seule."],
+ txt: ["Textes du site", "Modifie certains textes du site sans toucher au code.", "Administrateur : modifier puis enregistrer ; le texte s'affiche à la prochaine ouverture du site.", "Limites : un visiteur ordinaire ne peut jamais modifier ces textes."]
+};
+function showNote(k){
+  const n = NOTES[k]; if (!n) return;
+  $("#box").innerHTML = `<div class="notebox"><button type="button" class="nx" data-notex aria-label="Fermer">×</button><h2>${esc(n[0])}</h2><h4>À quoi sert cette rubrique</h4><p>${esc(n[1])}</p><h4>Utilisation</h4><p>${esc(n[2])}</p><h4>Limites</h4><p>${esc(n[3])}</p></div>`;
+  $("#modal").classList.add("on");
+}
+
 function paintMenu(){
   const it = $("#amitems"), cur = MENU.find(x => x[0] === tab) || (tab === "txt" ? ["txt", "Textes du site"] : MENU[0]);
-  const ct = $("#curt"); if (ct) ct.textContent = cur[1];
+  const ct = $("#curt"); if (ct){ ct.textContent = cur[1]; if (NOTES[tab]){ const b = document.createElement("button"); b.type = "button"; b.className = "notelk"; b.dataset.note = tab; b.textContent = "Voir la note"; ct.appendChild(b); } }
   if (!it) return;
   it.innerHTML = MENU.map(([k, n]) => `<button type="button" data-go="${k}" class="${k === tab ? "on" : ""}"><span>${esc(n)}</span>${BADGE[k] ? `<span class="nbadge">${BADGE[k]}</span>` : ""}</button>`).join("");
 }
@@ -205,6 +239,7 @@ function draw(){
   if (tab === "msg") return drawMsg();
   if (tab === "prj") return drawPrj();
   if (tab === "vis") return drawVis();
+  if (tab === "acc") return drawAcc();
   if (tab === "tem") return drawTem();
   if (tab === "pen") return drawPen();
   if (tab === "cpt") return drawCpt();
@@ -279,6 +314,8 @@ function closeM(){ $("#modal").classList.remove("on"); $("#box").innerHTML = "";
 document.addEventListener("click", async ev => {
   const t = ev.target;
   if (t === $("#modal")) return closeM();
+  if (t.closest("[data-note]")) return showNote(t.closest("[data-note]").dataset.note);
+  if (t.closest("[data-notex]")) return closeM();
   const ed = t.closest("[data-edit]"); if (ed) return form(SUBS.find(x => x.id === ed.dataset.edit));
   const cp = t.closest("[data-copy]"); if (cp){ const ok = await copyText(cp.dataset.copy); toast(ok ? "Numéro copié : " + cp.dataset.copy : "Copie impossible sur cet appareil. Numéro : " + cp.dataset.copy); return; }
   const dl = t.closest("[data-del]"); if (dl){
@@ -323,8 +360,12 @@ document.addEventListener("click", async ev => {
   const ok = t.closest("[data-trok]"); if (ok){
     const r0 = TR.find(x => x.id === ok.dataset.trok);
     if (!confirm("Remplacer l'adresse e-mail de l'abonnement " + r0.number + " par " + r0.new_email + " ?")) return;
-    const u = await sb.from("subscribers").update({email: r0.new_email}).eq("number", r0.number); if (u.error) return toast("Erreur : " + u.error.message);
-    await sb.from("transfer_requests").update({status: "done"}).eq("id", r0.id); await loadAll(); draw(); toast("Transfert appliqué. Envoyez maintenant l'e-mail de confirmation."); return;
+    const np = await sb.from("profiles").select("id").ilike("email", r0.new_email).limit(1);
+    const nid = np.data && np.data[0] ? np.data[0].id : null;
+    const ex = SUBS.find(x => x.number !== r0.number && (x.email || "").toLowerCase() === r0.new_email.toLowerCase());
+    if (ex && !confirm("La nouvelle adresse a déjà l'abonnement " + ex.number + ". Continuer quand même ?")) return;
+    const u = await sb.from("subscribers").update({email: r0.new_email, user_id: nid}).eq("number", r0.number); if (u.error) return toast("Erreur : " + u.error.message);
+    await sb.from("transfer_requests").update({status: "done"}).eq("id", r0.id); await loadAll(); draw(); toast("Transfert appliqué : l'abonnement (même numéro, même état) est maintenant sur le nouveau compte" + (nid ? "." : ", dès qu'il se connectera avec la nouvelle adresse.") + " Envoyez maintenant l'e-mail de confirmation."); return;
   }
   const no = t.closest("[data-trno]"); if (no){
     if (!confirm("Refuser cette demande de transfert ?")) return;
@@ -535,8 +576,9 @@ async function drawTem(){
   const lbl = {brouillon: "Non publié", publie: "Publié", expire: "Expiré : dépublié automatiquement"};
   m.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="btn" data-temnew>Ajouter un témoignage</button></div>
     <p class="m">Ces témoignages s'affichent sur la page « Témoignages » du site, sous « Lire les témoignages ». À la fin de la durée choisie, un témoignage est dépublié automatiquement : il reste ici et peut être republié ou supprimé. Les témoignages envoyés par les visiteurs ne sont jamais publiés automatiquement.</p>` +
-    (TEML.length ? TEML.map((t, i) => { const st = temState(t); return `<div class="card"><div style="display:flex;gap:12px;align-items:flex-start">${safeUrl(t.photo_url) ? `<img src="${esc(t.photo_url)}" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover">` : ""}<div style="min-width:0"><b>${esc(t.nom)}</b> <span class="m">· ${esc(t.type || "")}</span><div class="m">${lbl[st]} · ${esc(temDurLbl(t))}${t.expire_at && st !== "brouillon" ? " · fin le " + fd(String(t.expire_at).slice(0, 10)) : ""}</div><div style="margin-top:6px;white-space:pre-line">${esc(String(t.texte || "").slice(0, 220))}${String(t.texte || "").length > 220 ? "…" : ""}</div></div></div>
+    (TEML.length ? TEML.map((t, i) => { const st = temState(t); return `<div class="card fi"><div style="display:flex;gap:12px;align-items:flex-start">${safeUrl(t.photo_url) ? `<img src="${esc(t.photo_url)}" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover">` : ""}<div style="min-width:0"><b>${esc(t.nom)}</b> <span class="m">· ${esc(t.type || "")}</span><div class="m">${lbl[st]} · ${esc(temDurLbl(t))}${t.expire_at && st !== "brouillon" ? " · fin le " + fd(String(t.expire_at).slice(0, 10)) : ""}</div><div style="margin-top:6px;white-space:pre-line">${esc(String(t.texte || "").slice(0, 220))}${String(t.texte || "").length > 220 ? "…" : ""}</div></div></div>
       <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-temed="${i}">Modifier</button>${st === "publie" ? `<button class="btn sm ghost" data-temun="${i}">Dépublier</button>` : `<button class="btn sm" data-tempub="${i}">${st === "expire" ? "Republier" : "Publier"}</button>`}<button class="btn sm red" data-temdel="${i}">Supprimer</button></div></div>`; }).join("") : `<div class="empty">Aucun témoignage pour le moment.</div>`);
+  addFilter(m, {delAll: ["Supprimer tous les témoignages ? Cette action supprime aussi les témoignages publiés.", async () => { const d = await sb.from("temoignages_publies").delete().not("id", "is", null); if (d.error) toast("Erreur : " + d.error.message); drawTem(); }]});
 }
 function temForm(t){
   const edit = !!t; t = t || {nom: "", photo_url: "", type: TEM_TYPES[0], texte: "", duree: "1m", indefinie: false};
@@ -663,6 +705,31 @@ function drawLiv(){
   $("#lq").oninput = e => { lq = e.target.value; const l = LV.filter(b => (lflt === "all" || b.statut === lflt || (lflt === "une" && b.en_avant)) && (!lq || (b.titre + " " + b.auteur).toLowerCase().includes(lq.toLowerCase()))); $("#llist").innerHTML = l.length ? l.map(lCard).join("") : `<div class="empty">Aucun livre.</div>`; };
   $("#lflt").onchange = e => { lflt = e.target.value; drawLiv(); };
 }
+/* ================= ACCUEIL : POPULAIRES / NOUVEAUTES ================= */
+let ACC = [], accL = "populaires", accQ = "";
+async function loadAcc(){ if (!LV.length) await loadLiv(); const r = await sb.from("accueil_livres").select("*").order("position"); ACC = r.error ? [] : (r.data || []); }
+async function drawAcc(keep){
+  const m = $("#main"); if (!keep) m.innerHTML = `<div class="empty">Chargement…</div>`;
+  await loadAcc();
+  const cur = ACC.filter(x => x.liste === accL), ids = new Set(cur.map(x => x.book_id)), ql = accQ.toLowerCase();
+  const pub = LV.filter(b => b.statut === "publie");
+  const res = ql ? pub.filter(b => !ids.has(b.id) && (b.titre + " " + b.auteur).toLowerCase().includes(ql)).slice(0, 15) : [];
+  m.innerHTML = `<div class="card"><label>Liste<select id="accl"><option value="populaires">Livres populaires</option><option value="nouveautes">Nouveautés</option></select></label>
+    <p class="m">${cur.length} / 10 livres choisis. Les places libres sont complétées automatiquement (${accL === "populaires" ? "livres les plus anciens" : "livres les plus récents"}).</p>
+    <div id="acur">${cur.length ? cur.map(x => { const b = LV.find(v => v.id === x.book_id); return `<div class="card" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(b ? b.titre : x.book_id)}</span><button class="btn ghost sm" data-accdel="${esc(x.book_id)}">Retirer</button></div>`; }).join("") : `<div class="empty">Aucun livre choisi : le site choisit automatiquement.</div>`}</div>
+    ${cur.length ? `<button class="btn ghost sm" id="accall">Tout retirer de cette liste</button>` : ""}</div>
+    <div class="card"><h3 style="margin-top:0">Ajouter un livre</h3><div class="bar"><input id="accq" type="search" placeholder="Rechercher : titre ou auteur" value="${esc(accQ)}"></div>
+    <div id="ares">${res.map(b => `<div class="card" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(b.titre)} <small>— ${esc(b.auteur || "")}</small></span><button class="btn sm" data-accadd="${esc(b.id)}"${cur.length >= 10 ? " disabled" : ""}>Ajouter</button></div>`).join("") || (ql ? `<div class="empty">Aucun livre trouvé.</div>` : "")}</div></div>`;
+  $("#accl").value = accL; $("#accl").onchange = e => { accL = e.target.value; accQ = ""; drawAcc(); };
+  $("#accq").oninput = e => { accQ = e.target.value; clearTimeout(drawAcc.t); drawAcc.t = setTimeout(async () => { await drawAcc(true); const i = $("#accq"); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); };
+  m.onclick = async ev => {
+    const a = ev.target.closest("[data-accadd]"), d = ev.target.closest("[data-accdel]"), all = ev.target.closest("#accall");
+    if (a){ const r = await sb.from("accueil_livres").insert({liste: accL, book_id: a.dataset.accadd, position: cur.length + 1}); if (r.error) alert("Impossible d'ajouter : limite de 10 livres atteinte ou erreur."); drawAcc(true); }
+    if (d){ await sb.from("accueil_livres").delete().eq("liste", accL).eq("book_id", d.dataset.accdel); drawAcc(true); }
+    if (all && confirm("Retirer tous les livres choisis de cette liste ?")){ await sb.from("accueil_livres").delete().eq("liste", accL); drawAcc(true); }
+  };
+}
+
 const lCard = b => `<div class="card"><div style="display:flex;gap:10px;align-items:flex-start">${safeUrl(b.cover_url) ? `<img class="thumb" style="height:64px" src="${esc(b.cover_url)}" alt="">` : `<div class="thumb" style="height:64px;display:flex;align-items:center;justify-content:center;color:#6b7aa0"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>`}<div style="flex:1;min-width:0"><h3>${esc(b.titre)}</h3><div class="m">${esc(b.auteur)} · ${esc(b.categorie)}</div>
   <div style="margin-top:4px">${stPill(b.statut)} <span class="pill ${b.acces === "gratuit" ? "on" : "pen"}">${b.acces === "gratuit" ? "Gratuit" : "Payant"}</span> ${b.en_avant ? `<span class="pill on">À la une</span>` : ""} <span class="pill ${LDL[b.id] ? "on" : "pen"}">${LDL[b.id] ? "Téléchargement relié" : "Sans lien de téléchargement"}</span></div></div></div>
   <div class="row"><button class="btn sm ghost" data-editl="${esc(b.id)}">Modifier</button><button class="btn sm ghost" data-togl="${esc(b.id)}">${b.statut === "publie" ? "Dépublier" : "Publier"}</button><button class="btn sm ghost" data-favl="${esc(b.id)}">${b.en_avant ? "Retirer de la une" : "Mettre en avant"}</button><button class="btn sm red" data-dell="${esc(b.id)}">Supprimer</button></div></div>`;

@@ -604,6 +604,14 @@ form.f .rd input{width:auto;min-width:0;margin:0}
   .favl{list-style:none;padding:0;margin:8px 0}.favl li{padding:9px 0;border-bottom:1px solid #e6ecf7;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
   .favl .fr{margin-left:auto;font-size:13px}
   /* v27 : bloc livre */
+  /* v30 : lots */
+  .needbox{display:none;border:1px solid var(--line,#dde3ee);border-radius:14px;padding:18px;background:#f4f7fc;text-align:center}.needbox p{margin:8px 0 14px;font-size:14px}
+  body:not(.islogged) form[data-need]{display:none}body:not(.islogged) .needbox{display:block}
+  .lotbar{text-align:center;margin:18px 0}.lotbar .btn{white-space:normal;max-width:100%}.lotinfo{text-align:center;margin:0 0 12px}
+  /* v29b : profil propre, favoris, zoom */
+  .mccard{display:flex;gap:14px;align-items:center;margin-bottom:12px}.mcid{min-width:0}.mcid h3{margin:0;font-size:20px;overflow-wrap:anywhere}.mcid p{margin:2px 0 0;overflow-wrap:anywhere}
+  .pinfo{margin:0 0 6px;border:1px solid #e1e8f5;border-radius:14px;overflow:hidden}.pinfo .pr{display:grid;grid-template-columns:38% 1fr;gap:10px;padding:11px 14px;border-bottom:1px solid #e1e8f5;align-items:start}.pinfo .pr:last-child{border-bottom:0}.pinfo dt{font-weight:700;color:var(--navy);font-size:14px}.pinfo dd{margin:0;font-family:var(--fb);font-size:14.5px;overflow-wrap:anywhere}
+  .bkc-cover{cursor:zoom-in}.zoomc{padding:14px;text-align:center}.zoomc img{max-width:100%;max-height:80vh;border-radius:10px}
   /* v29 : mon compte / création */
   .mcp{padding:6px 0 18px}.mcp h2{margin:0 0 10px}.mcp .centerbtns{margin-top:14px;flex-wrap:wrap}
   .intbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;font-weight:400;color:var(--ink);cursor:pointer}
@@ -1055,9 +1063,12 @@ async function depotUpload(file){
   } finally { clearTimeout(tm); }
   return path;
 }
+const NEEDACC = ["editions", "pub", "contrib", "creation"];
+function needBox(){ return `<div class="needbox"><b>Un compte UniversIntellect est nécessaire</b><p>Pour envoyer ce formulaire, vous devez avoir un compte gratuit et être connecté. Vos demandes restent ainsi liées à votre compte et vous pouvez en suivre l'avancement.</p><button type="button" class="btn" data-needlogin>Se connecter ou créer un compte</button></div>`; }
 function formHTML(fields, btn, kind){
   const note = CONFIG.formEndpoint ? "" : `<div class="banner" style="margin:0">Mode démonstration : le formulaire n'est pas encore relié à l'adresse e-mail. Rien ne sera envoyé pour le moment.${CONFIG.email ? ` En attendant, écrivez-nous à ${esc(CONFIG.email)}.` : ""}</div>`;
-  return `<form class="f demo" data-kind="${kind || "contact"}">${fields.map(f => field(f)).join("")}<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit"${fields.some(f => f[2] === "consent") ? " disabled" : ""}>${esc(btn)}</button>${note}<div class="note" style="margin:0">Vos informations sont utilisées uniquement pour traiter votre demande. <a href="#/confidentialite">Politique de confidentialité</a>.</div></form>`;
+  const need = NEEDACC.includes(kind);
+  return (need ? needBox() : "") + `<form class="f demo" data-kind="${kind || "contact"}"${need ? " data-need" : ""}>${fields.map(f => field(f)).join("")}<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit"${fields.some(f => f[2] === "consent") ? " disabled" : ""}>${esc(btn)}</button>${note}<div class="note" style="margin:0">Vos informations sont utilisées uniquement pour traiter votre demande. <a href="#/confidentialite">Politique de confidentialité</a>.</div></form>`;
 }
 const SOCIC = {"Facebook": ["fill", "<path d=\"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z\"/>"], "TikTok": ["fill", "<path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/>"], "YouTube": ["fill", "<path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/>"], "Instagram": ["stroke", "<rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"/><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/><path d=\"M17.5 6.5h.01\"/>"], "Threads": ["stroke", "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8\"/>"]};
 const socIcon = n => { const d = SOCIC[n]; if (!d) return ""; return d[0] === "fill" ? `<svg class="soi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d[1]}</svg>` : `<svg class="soi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[1]}</svg>`; };
@@ -1087,7 +1098,7 @@ function branchCards(dark){
 }
 
 /* ============ PAGES ============ */
-const LIB = {type:"all", sort:"recent", cat:"all", q:""};
+const LIB = {type:"all", sort:"recent", cat:"all", q:"", lo:0, hi:0}, LOT = 50;
 const PAGES = {};
 
 const AUTHSEC = `<section class="blk white"><div class="wrap two" style="align-items:center">
@@ -1098,7 +1109,15 @@ PAGES.accueil = () => {
   const fe = i => i.feat ? 1 : 0;
   const byDate = [...ITEMS].sort((a, b) => fe(b) - fe(a) || b.date.localeCompare(a.date));
   const pop = t => ITEMS.filter(i => i.type === t).sort((a, b) => fe(b) - fe(a) || b.pop - a.pop).slice(0, 4);
-  const row = (title, list) => !list.length ? "" : `<div style="margin-bottom:28px"><h3>${title}</h3><div class="grid bkcgrid" style="margin-top:10px">${list.map(itemCard).join("")}</div></div>`;
+  const books = ITEMS.filter(i => i.type === "book");
+  const home = (liste, dir) => {
+    const ids = (CMS.accueil || []).filter(x => x.liste === liste).map(x => x.book_id);
+    const out = ids.map(id => books.find(b => b.id === id)).filter(Boolean).slice(0, 10);
+    const rest = books.filter(b => !out.includes(b)).sort((a, b) => dir * a.date.localeCompare(b.date));
+    return out.concat(rest).slice(0, 10);
+  };
+  const more = `<div class="lotbar"><a class="btn ghost" href="#/bibliotheque" data-libset="all">Ouvrir la bibliothèque pour voir d'autres livres</a></div>`;
+  const row = (title, list) => !list.length ? "" : `<div style="margin-bottom:28px"><h3>${title}</h3><div class="grid bkcgrid" style="margin-top:10px">${list.map(itemCard).join("")}</div>${more}</div>`;
   return `
   <div class="hero photo multi"><div class="herobg" data-slider aria-hidden="true"><i class="on" style="background-image:url('${IMG["ph-p10"]}')"></i><i style="background-image:url('${IMG["ph-h2"]}');background-position:center 30%"></i><i style="background-image:url('${IMG["ph-h3"]}');background-position:center 75%"></i></div><div class="wrap herogrid"><div class="herotxt">
     <small>La connaissance à portée de tous</small>
@@ -1114,8 +1133,7 @@ PAGES.accueil = () => {
 
   <section class="blk white"><div class="wrap">
     <h2>À la découverte</h2><p class="sub">Les contenus mis en avant sur UniversIntellect.</p>
-    ${row("Livres populaires", pop("book"))}
-    ${row("Nouveaux livres", byDate.filter(i => i.type === "book").slice(0, 4))}
+    ${row("Livres populaires", home("populaires", 1))}
   </div></section>
 
   <section class="blk"><div class="wrap">
@@ -1133,7 +1151,7 @@ PAGES.accueil = () => {
 
   <section class="blk"><div class="wrap">
     <h2>Nos nouveautés</h2><p class="sub">Les dernières publications de la plateforme.</p>
-    <div class="grid bkcgrid">${byDate.slice(0, 4).map(itemCard).join("")}</div>
+    <div class="grid bkcgrid">${home("nouveautes", -1).map(itemCard).join("")}</div>${more}
   </div></section>`;
 };
 
@@ -1141,7 +1159,7 @@ PAGES.bibliotheque = () => `
   ${heroPhoto(PH.p4, "Notre bibliothèque", "Découvrez notre bibliothèque numérique et accédez à une diversité de ressources intellectuelles, éducatives et culturelles. Recherchez un contenu, explorez les catégories ou découvrez les dernières publications.")}
   ${slideSec([IMG["ph-l1"], IMG["ph-l2"], IMG["ph-l3"]])}
   <section class="blk"><div class="wrap">
-    <a class="bibband" href="#/bible"><span class="bi">${I("book")}</span><span><b>Lire la Bible en ligne</b><br><small>Plusieurs versions sont proposées gratuitement</small></span><span class="ar"><svg class='chev' viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></span></a>
+    <a class="bibband" href="#/bible"><span class="bi">${I("book")}</span><span><b>Lire la Bible en ligne</b></span><span class="ar"><svg class='chev' viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></span></a>
     <div class="tools">
       <input id="libQ" type="search" placeholder="Que souhaitez-vous découvrir ?" value="${esc(LIB.q)}" aria-label="Rechercher">
       <select id="libSort" aria-label="Trier">
@@ -1160,7 +1178,7 @@ PAGES.livres = () => {
 PAGES.categories = () => `
   ${heroPhoto(PH.p1, "Explorez le savoir par domaine", "Retrouvez facilement les contenus qui correspondent à vos centres d'intérêt grâce à notre classement thématique. Chaque catégorie regroupe des livres.")}
   ${slideSec([IMG["ph-k1"], IMG["ph-k2"]])}
-  <section class="blk" style="padding:30px 0 0"><div class="wrap legal"><h3 style="font-size:22px;color:var(--navy);margin:0 0 12px">Une bibliothèque riche et accessible à tous</h3><p>UniversIntellect met à votre disposition une grande diversité d’ouvrages, comprenant de nombreux livres gratuits ainsi que certains ouvrages payants.</p><p>Ouvrez la fiche d’un livre pour découvrir sa description et son résumé. Certains ouvrages peuvent être lus gratuitement en ligne, directement depuis leur fiche. Le téléchargement des livres est réservé aux abonnés : il suffit d’appuyer sur « Télécharger » et de saisir votre adresse e-mail et votre numéro d’abonnement. Les ouvrages en vente ne sont pas disponibles en lecture en ligne.</p><p>N’hésitez donc pas à parcourir notre bibliothèque et à rechercher librement les ouvrages qui vous intéressent. Que vous soyez à la recherche de connaissances, d’inspiration ou de moments de lecture, vous êtes au bon endroit !</p><p><b>Bonne découverte et excellente lecture sur UniversIntellect !</b></p></div></section>
+  <section class="blk" style="padding:30px 0 0"><div class="wrap legal"><details class="acc"><summary>Une bibliothèque riche et accessible à tous</summary><div class="accb"><p>UniversIntellect met à votre disposition une grande diversité d’ouvrages, comprenant de nombreux livres gratuits ainsi que certains ouvrages payants.</p><p>N’hésitez donc pas à parcourir notre bibliothèque et à rechercher librement les ouvrages qui vous intéressent. Que vous soyez à la recherche de connaissances, d’inspiration ou de moments de lecture, vous êtes au bon endroit.</p></div></details></div></section>
   <section class="blk"><div class="wrap"><div class="grid catgrid">${CATS.map((c, n) => {
     const nb = ITEMS.filter(i => i.cat === c).length;
     return `<button class="catcard" data-cat="${esc(c)}"><i style="background:${PAL[n][0]}">${n + 1}</i><span>${esc(c)}<br><span class="meta" style="font-weight:400">${nb} contenu${nb > 1 ? "s" : ""}</span></span></button>`;
@@ -1265,21 +1283,43 @@ PAGES.contact = () => `
 Object.keys(LEGAL).forEach(k => PAGES[k] = () => `${hero(esc(LEGAL[k].title), "")}<section class="blk"><div class="wrap legal"><div class="upd">${esc(LEGAL[k].updated)}</div>${LEGAL[k].html}</div></section>`);
 
 /* ============ PAGE : BIBLIOTHÈQUE (liste) ============ */
-function renderLib(){
+function libList(){
   const q = LIB.q.trim().toLowerCase();
-  let list = ITEMS.filter(i => (LIB.type === "all" || i.type === LIB.type) && (LIB.cat === "all" || i.cat === LIB.cat) &&
+  const list = ITEMS.filter(i => (LIB.type === "all" || i.type === LIB.type) && (LIB.cat === "all" || i.cat === LIB.cat) &&
     (!q || (i.title + " " + i.author + " " + i.cat + " " + i.desc + " " + (i.resume || "")).toLowerCase().includes(q)));
   if (LIB.sort === "recent") list.sort((a, b) => b.date.localeCompare(a.date));
   if (LIB.sort === "pop") list.sort((a, b) => b.pop - a.pop);
   if (LIB.sort === "rated") list.sort((a, b) => b.rating - a.rating);
-  $("#libList").innerHTML = list.length ? list.map(itemCard).join("") : `<p class="empty">Aucun contenu trouvé.</p>`;
+  return list;
+}
+function renderLib(anchor){
+  const list = libList(), box = $("#libList"); if (!box) return;
+  const lots = Math.max(1, Math.ceil(list.length / LOT));
+  if (LIB.hi > lots - 1){ LIB.hi = lots - 1; } if (LIB.lo > LIB.hi) LIB.lo = LIB.hi;
+  const part = list.slice(LIB.lo * LOT, (LIB.hi + 1) * LOT);
+  const prev = LIB.lo > 0 ? `<div class="lotbar"><button type="button" class="btn ghost" data-lot="prev">Appuyer ici pour revoir les livres précédents</button></div>` : "";
+  const next = LIB.hi < lots - 1 ? `<div class="lotbar"><button type="button" class="btn ghost" data-lot="next">Appuyer ici pour voir d'autres livres</button></div>` : "";
+  const info = list.length > LOT ? `<p class="meta lotinfo">Livres ${LIB.lo * LOT + 1} à ${LIB.lo * LOT + part.length} sur ${list.length}</p>` : "";
+  let y0 = null, el = null;
+  if (anchor){ el = box.querySelector(`[data-like="${anchor}"]`); el = el && el.closest(".bkc"); if (el) y0 = el.getBoundingClientRect().top; }
+  box.innerHTML = list.length ? prev + info + `<div class="grid bkcgrid">${part.map(itemCard).join("")}</div>` + next : `<p class="empty">Aucun contenu trouvé.</p>`;
+  if (anchor && y0 !== null){ const n = box.querySelector(`[data-like="${anchor}"]`), c = n && n.closest(".bkc"); if (c) window.scrollBy(0, c.getBoundingClientRect().top - y0); }
+  if (typeof paintLikes === "function") paintLikes();
+}
+function libMove(dir){
+  const box = $("#libList"), cards = [...box.querySelectorAll(".bkc")]; if (!cards.length) return;
+  const card = dir === "next" ? cards[cards.length - 1] : cards[0], btn = card.querySelector("[data-like]"), id = btn && btn.dataset.like;
+  if (dir === "next"){ LIB.hi++; if (LIB.hi - LIB.lo > 1) LIB.lo = LIB.hi - 1; } else { LIB.lo--; LIB.hi = Math.min(LIB.hi, LIB.lo + 1); }
+  renderLib(id);
 }
 function bindLib(){
   $("#libSort").value = LIB.sort; $("#libCat").value = LIB.cat;
-  $("#libQ").addEventListener("input", e => { LIB.q = e.target.value; renderLib(); });
-  $("#libSort").addEventListener("change", e => { LIB.sort = e.target.value; renderLib(); });
-  $("#libCat").addEventListener("change", e => { LIB.cat = e.target.value; renderLib(); });
-  renderLib();
+  const rs = () => { LIB.lo = LIB.hi = 0; renderLib(); };
+  $("#libQ").addEventListener("input", e => { LIB.q = e.target.value; rs(); });
+  $("#libSort").addEventListener("change", e => { LIB.sort = e.target.value; rs(); });
+  $("#libCat").addEventListener("change", e => { LIB.cat = e.target.value; rs(); });
+  $("#libList").addEventListener("click", e => { const b = e.target.closest("[data-lot]"); if (b) libMove(b.dataset.lot); });
+  rs();
 }
 
 /* ============ PAGE : CONTRIBUTEUR (formulaires) ============ */
@@ -1600,7 +1640,7 @@ async function favToggle(id, btn){
   if (btn && btn.dataset.busy) return; if (btn) btn.dataset.busy = "1";
   try {
     const f = await rpcA("toggle_favori", {p_book: id});
-    if (f.status === "limit"){ toast("Vous avez atteint la limite de 300 livres favoris."); return; }
+    if (f.status === "limit"){ toast("Vous avez atteint la limite de 100 livres favoris. Retirez un livre dans « Mon compte » pour en ajouter un autre."); return; }
     if (f.status !== "ok") throw new Error("fav");
     if (f.fav) AUTH.favs.add(id); else AUTH.favs.delete(id);
     paintLikes(); toast(f.fav ? "Livre ajouté à vos favoris." : "Livre retiré de vos favoris.");
@@ -1656,6 +1696,7 @@ PAGES.telecharger = () => {
 /* ---------- page : présentation de l'abonnement (menu) ---------- */
 PAGES.abonnement = () => `${heroPhoto(IMG["s20"], "Abonnement UniversIntellect", "Téléchargez les livres, bénéficiez d'avantages et soutenez la diffusion du savoir.", "Abonnement")}
   ${slideSec([IMG["s21"], IMG["s22"]])}
+  <section class="blk"><div class="wrap"><div class="centerbtns"><a class="btn" href="#/acheter">Acheter un abonnement</a></div></div></section>
   <section class="blk"><div class="wrap legal">
     <h2>Pourquoi souscrire à un abonnement UniversIntellect ?</h2>
     <p>La lecture en ligne de certains ouvrages est gratuite et accessible à tous. Toutefois, le téléchargement des livres est réservé aux personnes disposant d'un abonnement valide.</p>
@@ -1844,18 +1885,39 @@ PAGES.temoignages = () => `
     <h2 style="margin-top:34px">Lire les témoignages</h2>
     <div class="tlist" id="temList"><p class="meta">Chargement…</p></div>
   </div></section>`;
+const TEMS = {rows: [], lo: 0, hi: 0}, TLOT = 50;
+function temPaint(anchor){
+  const box = $("#temList"); if (!box) return;
+  const rows = TEMS.rows, lots = Math.max(1, Math.ceil(rows.length / TLOT));
+  if (TEMS.hi > lots - 1) TEMS.hi = lots - 1; if (TEMS.lo > TEMS.hi) TEMS.lo = TEMS.hi;
+  if (!rows.length){ box.innerHTML = `<p class="meta">Les témoignages publiés apparaîtront ici.</p>`; return; }
+  const part = rows.slice(TEMS.lo * TLOT, (TEMS.hi + 1) * TLOT);
+  const card = r => `<article class="tcard" data-tid="${esc(r._k)}">${safeUrl(r.photo_url) ? `<img src="${esc(r.photo_url)}" alt="${esc(r.nom)}" loading="lazy">` : ""}<div><div class="tt">${esc(r.type || "Témoignage")}</div><b>${esc(r.nom)}</b><p>${esc(r.texte).replace(/\n/g, "<br>")}</p></div></article>`;
+  const prev = TEMS.lo > 0 ? `<div class="lotbar"><button type="button" class="btn ghost" data-tlot="prev">Appuyer ici pour revoir les témoignages précédents</button></div>` : "";
+  const next = TEMS.hi < lots - 1 ? `<div class="lotbar"><button type="button" class="btn ghost" data-tlot="next">Appuyer ici pour voir d'autres témoignages</button></div>` : "";
+  let y0 = null; if (anchor){ const el = box.querySelector(`[data-tid="${anchor}"]`); if (el) y0 = el.getBoundingClientRect().top; }
+  box.innerHTML = prev + part.map(card).join("") + next;
+  if (y0 !== null){ const el = box.querySelector(`[data-tid="${anchor}"]`); if (el) window.scrollBy(0, el.getBoundingClientRect().top - y0); }
+}
+function temMove(dir){
+  const cs = [...document.querySelectorAll("#temList .tcard")]; if (!cs.length) return;
+  const id = (dir === "next" ? cs[cs.length - 1] : cs[0]).dataset.tid;
+  if (dir === "next"){ TEMS.hi++; if (TEMS.hi - TEMS.lo > 1) TEMS.lo = TEMS.hi - 1; } else { TEMS.lo--; TEMS.hi = Math.min(TEMS.hi, TEMS.lo + 1); }
+  temPaint(id);
+}
 async function temLoad(){
   const box = $("#temList"); if (!box) return;
   if (!sbOn()){ box.innerHTML = `<p class="meta">Les témoignages publiés apparaîtront ici.</p>`; return; }
   try {
-    const rows = await sbGet("temoignages_publies", "select=nom,photo_url,type,texte,expire_at,publie_at&order=publie_at.desc&limit=60");
+    const rows = await sbGet("temoignages_publies", "select=nom,photo_url,type,texte,expire_at,publie_at&order=publie_at.desc&limit=500");
     const now = Date.now();
-    const ok = (rows || []).filter(r => !r.expire_at || new Date(r.expire_at).getTime() > now);
-    if (!$("#temList")) return;
-    $("#temList").innerHTML = ok.length ? ok.map(r => `<article class="tcard">${safeUrl(r.photo_url) ? `<img src="${esc(r.photo_url)}" alt="${esc(r.nom)}" loading="lazy">` : ""}<div><div class="tt">${esc(r.type || "Témoignage")}</div><b>${esc(r.nom)}</b><p>${esc(r.texte)}</p></div></article>`).join("") : `<p class="meta">Aucun témoignage publié pour le moment.</p>`;
+    TEMS.rows = (rows || []).filter(r => !r.expire_at || new Date(r.expire_at).getTime() > now).slice(0, 500).map((r, i) => Object.assign(r, {_k: "t" + i}));
+    TEMS.lo = TEMS.hi = 0;
+    temPaint();
   } catch (e){ if ($("#temList")) $("#temList").innerHTML = `<p class="meta">Les témoignages publiés apparaîtront ici.</p>`; }
 }
 function openTem(){
+  if (!uiLoggedIn()){ openLogin("tem"); return; }
   openModal(`<div class="pad"><h2 style="margin:0">Raconter mon témoignage</h2><p class="meta" style="margin:6px 0 12px">Tous les champs sont obligatoires, sauf la photo. Aucun témoignage n'est publié automatiquement : l'équipe l'examine d'abord, et votre choix de publication est respecté.</p>
     <form class="f temf" novalidate>
       <label>Nom<input name="nom" maxlength="100" autocomplete="family-name" required></label>
@@ -1892,8 +1954,12 @@ document.addEventListener("submit", async e => {
     if (!/^image\//.test(ph.type) || DEP_BAD.test(ph.name)){ show("La photo doit être une image (JPG, PNG…)."); return; }
     if (ph.size > 5 * 1024 * 1024){ show("La photo dépasse 5 Mo. Choisissez une image plus légère."); return; }
   }
+  if (!uiLoggedIn()){ openLogin("tem"); return; }
   TEM_BUSY.add(f); const lab = btn.textContent; btn.disabled = true; btn.textContent = "Envoi en cours…";
   try {
+    let rt; try { rt = await rpcA("register_temoignage"); } catch (x){ rt = {}; }
+    if (rt.status === "limit_month"){ TEM_BUSY.delete(f); btn.disabled = false; btn.textContent = lab; show("Vous avez déjà envoyé 3 témoignages ce mois-ci. Vous pourrez en envoyer d'autres le mois prochain."); return; }
+    if (rt.status !== "ok"){ TEM_BUSY.delete(f); btn.disabled = false; btn.textContent = lab; show("Connexion impossible pour le moment. Reconnectez-vous puis réessayez."); return; }
     const priv = ch.value === TEM_PUB[2];
     let photoNote = "";
     if (ph){
@@ -1975,7 +2041,7 @@ function encFormHTML(kind, pre){
       <button class="btn" type="submit">${esc(c.btn)}</button>
     </form></div>`;
 }
-function openEnc(kind, pre){ openModal(encFormHTML(kind, pre)); }
+function openEnc(kind, pre){ if (!uiLoggedIn()){ openLogin("form"); return; } openModal(encFormHTML(kind, pre)); }
 
 /* --- moteur d'orientation local : lexique pondéré (radicaux, expressions, thèmes) --- */
 const ENC_CATS = {
@@ -2213,6 +2279,7 @@ document.addEventListener("input", e => {
 const ENC_BUSY = new WeakSet();
 document.addEventListener("submit", async e => {
   const f = e.target.closest("form.encf"); if (!f) return;
+  if (!uiLoggedIn()){ e.preventDefault(); openLogin("form"); return; }
   e.preventDefault();
   const kind = f.dataset.enc, msg = f.querySelector(".submsg"), btn = f.querySelector('button[type="submit"]');
   if (ENC_BUSY.has(f)) return;   // protection contre les doubles envois
@@ -2294,7 +2361,7 @@ function openBookWhenReady(id){
 
 /* ============ PRODUITS ET SERVICES : CONTENUS DYNAMIQUES (Supabase) ============ */
 let ANN_ALL = false;
-const CMS = {contenus: [], annonces: [], textes: {}, ok: false, t: 0, busy: false};
+const CMS = {contenus: [], annonces: [], textes: {}, accueil: [], ok: false, t: 0, busy: false};
 const CMS_RUB = {
   editions: {n: "Intellect Éditions", sub: "Édition et publication", ic: "pen", img: "q4", r: "intellect-editions", t: "Accompagnement, correction, mise en page et publication de vos œuvres."},
   publicite: {n: "Intellect Publicité", sub: "Publicité et visibilité", ic: "megaphone", img: "q2", r: "intellect-publicite", t: "Donnez de la visibilité à vos activités et à vos marques."},
@@ -2323,11 +2390,13 @@ async function cmsLoad(force){
   if (!sbOn() || CMS.busy || (!force && CMS.ok && Date.now() - CMS.t < 20000)) return;
   CMS.busy = true;
   try {
-    const [c, a, t, lv] = await Promise.all([
+    const [c, a, t, lv, ac] = await Promise.all([
       sbGet("contenus", "select=*&statut=eq.publie&order=ordre.asc,created_at.desc"),
       sbGet("annonces", "select=*&statut=eq.publie&order=mis_en_avant.desc,date_pub.desc"),
       sbGet("textes", "select=cle,valeur"),
-      sbGet("livres", "select=*&statut=eq.publie&order=date_ajout.asc,id.asc").catch(() => null)]);
+      sbGet("livres", "select=*&statut=eq.publie&order=date_ajout.asc,id.asc").catch(() => null),
+      sbGet("accueil_livres", "select=liste,book_id,position&order=position.asc").catch(() => [])]);
+    CMS.accueil = ac || [];
     CMS.contenus = c; CMS.annonces = a; CMS.textes = {}; t.forEach(x => CMS.textes[x.cle] = x.valeur);
     CMS.ok = true; CMS.t = Date.now();
     if (lv){
@@ -2415,6 +2484,7 @@ function cmsView(id){
     <div class="centerbtns" style="margin:6px 0 0">${cmsAction(c, true)}${demo && c.categorie !== "sites" ? `<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="${esc(demo)}">Voir la démonstration</a>` : ""}${cov ? `<button type="button" class="btn ghost" data-cmscover="${esc(c.id)}">Demander la personnalisation de la couverture</button>` : ""}</div></div>`);
 }
 function cmsForm(kind, title, fields, btn, intro){
+  if (NEEDACC.includes(kind) && !uiLoggedIn()){ openLogin("form"); return; }
   const html = formHTML(fields, btn, kind).replace('<form class="f demo"', `<form class="f demo" data-title="${esc(title)}"`);
   openModal(`<div class="pad"><h2 style="margin:0">${esc(btn)}</h2><p class="sub" style="margin:0"><b>${esc(title)}</b>${intro ? "<br>" + esc(intro) : ""}</p>${html}</div>`);
 }
@@ -2701,6 +2771,8 @@ document.addEventListener("click", e => {
     fo.textContent = f.includes(n) ? "Suivi" : "Suivre"; fo.classList.toggle("ghost", !f.includes(n));
     toast(f.includes(n) ? "Vous suivez maintenant " + n : "Vous ne suivez plus " + n); return;
   }
+  { const tl = t.closest("[data-tlot]"); if (tl){ temMove(tl.dataset.tlot); return; } }
+  if (t.closest("[data-needlogin]")){ openLogin("form"); return; }
   const fv = t.closest("[data-fav]"); if (fv){ favToggle(fv.dataset.fav, fv); return; }
   const sh = t.closest("[data-share]"); if (sh){
     const i = ITEMS.find(x => x.id === sh.dataset.share);
@@ -2750,6 +2822,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("submit", async e => {
   const f = e.target.closest("form.demo"); if (!f) return;
+  if (f.hasAttribute("data-need") && !uiLoggedIn()){ e.preventDefault(); openLogin("form"); return; }
   e.preventDefault();
   const kind = f.dataset.kind || "contact";
   const btn = f.querySelector('button[type="submit"]');
@@ -2790,6 +2863,11 @@ document.addEventListener("submit", async e => {
   fd.append("from_name", "Site UniversIntellect");
   if (mail) fd.append("replyto", mail);
   if (btn){ btn.disabled = true; btn.textContent = "Envoi en cours…"; }
+  if (kind === "contact"){
+    let dv = ""; try { dv = deviceId(); } catch (x){}
+    if (dv){ let rc = {}; try { rc = await rpc("register_contact", {p_device: dv}); } catch (x){}
+      if (rc.status === "limit_month"){ if (btn){ btn.disabled = false; btn.textContent = "Envoyer le message"; } toast("Vous avez déjà envoyé 5 messages ce mois-ci depuis cet appareil. Réessayez le mois prochain."); return; } }
+  }
   if (CONFIG.formEndpoint){
     try {
       sendGuard();
@@ -2915,6 +2993,7 @@ const QA = {
     ["Un problème avec mon abonnement ?", "Appuyez sur « Signaler un problème » ou écrivez-nous depuis la page Contact en choisissant la bonne branche."]
   ],
   temoignages: [
+    ["Y a-t-il des limites pour témoigner ?", "Il faut un compte UniversIntellect et être connecté. Vous pouvez envoyer 3 témoignages par mois ; le compteur repart à zéro le mois suivant."],
     ["Comment partager mon témoignage ?", "Appuyez sur « TÉMOIGNER », indiquez votre nom, votre e-mail, le type de témoignage et racontez votre histoire (1 000 caractères au maximum). Une photo est facultative."],
     ["Mon témoignage est-il publié automatiquement ?", "Non. Vous choisissez l'usage autorisé (site, réseaux sociaux ou aucune publication) et l'équipe lit chaque témoignage avant toute publication."]
   ],
@@ -2927,6 +3006,7 @@ const QA = {
     ["Faut-il un compte pour faire un don ?", "Non : les dons restent possibles sans compte. Votre paiement est confirmé automatiquement à votre retour sur le site."]
   ],
   contact: [
+    ["Combien de messages puis-je envoyer ?", "Depuis le formulaire de contact, 5 messages par mois et par appareil, sans compte nécessaire. Dans « Ma messagerie », 3 messages tant que vous n'avez pas reçu de réponse, puis 3 de plus après chaque réponse ; au-delà de 20 messages, les plus anciens sont supprimés automatiquement."],
     ["Comment vous écrire ?", "Remplissez le formulaire en précisant la branche concernée. Vous pouvez aussi nous écrire par e-mail ou nous appeler."],
     ["Où vous suivre ?", "Cherchez UniversIntellect sur Facebook, TikTok, YouTube et Instagram : les icônes figurent aussi en bas de page."]
   ],
@@ -3201,6 +3281,7 @@ function paintAuthBar(){
   let n = AUTH.user ? displayName() : ""; if (!n){ try { n = JSON.parse(lsGet("ui_au") || "{}").n || ""; } catch (e){} }
   const av = avHTML(AUTH.prof, n, "abav");
   $("#authbar").classList.toggle("in", !!lg);
+  document.body.classList.toggle("islogged", !!lg);
   b.innerHTML = lg ? `<a class="abn" href="#/mon-compte">${av}<span class="gdot" aria-hidden="true"></span><span class="abnm">${esc(n || "Mon compte")}</span></a><button type="button" class="abl" data-logout>${LOGOI}<span>Se déconnecter</span></button>`
                    : `<span class="abt">Connectez-vous à votre espace personnel</span><button type="button" class="abl pill" data-login>Se connecter</button>`;
   document.querySelectorAll('nav.menu a[data-r="mon-compte"]').forEach(a => { a.hidden = !lg; });
@@ -3211,6 +3292,8 @@ const LOGIN_TXT = {
   read: ["Créez un compte gratuit pour lire en ligne", "La lecture en ligne est gratuite, mais elle nécessite un compte UniversIntellect. Si vous avez déjà un compte, connectez-vous pour continuer votre lecture. Sinon, créez-le gratuitement en quelques instants."],
   dl: ["Connectez-vous pour télécharger", "Le téléchargement est réservé aux abonnés. Votre abonnement est vérifié automatiquement sur votre compte UniversIntellect : connectez-vous, aucun numéro à saisir."],
   fav: ["Connectez-vous pour ajouter ce livre à vos favoris", "Vos livres favoris sont enregistrés sur votre compte UniversIntellect. Vous les retrouvez à tout moment dans « Mon compte »."],
+  form: ["Un compte est nécessaire pour envoyer cette demande", "Pour contacter UniversIntellect à propos de ce service, créez un compte gratuit ou connectez-vous. Votre demande sera liée à votre compte."],
+  tem: ["Un compte est nécessaire pour témoigner", "Pour partager votre témoignage, créez un compte gratuit ou connectez-vous. Vous pouvez envoyer 3 témoignages par mois."],
   gen: ["Connexion à votre compte UniversIntellect", "Connectez-vous ou créez votre compte gratuit."]
 };
 const OTHI = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2 2"/></svg>`;
@@ -3332,6 +3415,9 @@ const PINT = {v: []};
 const ONB = {ret: ""};
 const MCSEL = {v: "profil", edit: false}, MC = {pr: null, m: null};
 function markRead(){ rpcA("mark_messages_read").catch(() => 0); }
+function purgeAuto(){ rpcA("purge_auto_messages").catch(() => 0); }
+window.addEventListener("hashchange", () => { if (MCSEL && MCSEL.v === "messagerie" && location.hash.indexOf("mon-compte") < 0){ MCSEL.prev = ""; MCSEL.v = "profil"; purgeAuto(); } });
+window.addEventListener("pagehide", () => { if (MCSEL && MCSEL.v === "messagerie") purgeAuto(); });
 function intLabel(){ return PINT.v.length ? PINT.v.length + (PINT.v.length > 1 ? " centres d'intérêt choisis" : " centre d'intérêt choisi") + " : " + PINT.v.join(", ") : "Choisir mes centres d'intérêt"; }
 function profFields(p){
   p = p || {}; PINT.v = Array.isArray(p.interests) ? p.interests.filter(x => CATS.includes(x)) : [];
@@ -3346,33 +3432,34 @@ function profFields(p){
     <label>Langue parlée (facultatif)<select name="spoken_language">${opt(SPOKEN, p.spoken_language, "Choisir ma langue")}</select></label>`;
 }
 function msgHTML(m){
-  const l = {info: "Information", avertissement: "Avertissement", message: "Vous"}[m.genre] || "Message";
+  const l = {info: "Information", avertissement: "Avertissement", message: "Vous", auto: "Message automatique"}[m.genre] || "Message";
   const mine = m.sens === "user";
   return `<article class="msg ${mine ? "mine" : "theirs"} g-${esc(m.genre)}"><div class="mh"><b>${mine ? "Vous" : "UniversIntellect"}</b>${mine ? "" : `<span class="gtag">${l}</span>`}<span class="meta">${fdt(m.at)}</span></div>${m.objet ? `<div class="mo">${esc(m.objet)}</div>` : ""}<p>${esc(m.corps).replace(/\n/g, "<br>")}</p><button type="button" class="textlink fr" data-msgdel="${esc(m.id)}">Supprimer</button></article>`;
 }
-const PTYPE = {ecriture: "Écriture", lecture: "Lecture", autre: "Autre service UniversIntellect"};
+const PTYPE = {ecriture: "Écriture", lecture: "Lecture", encadrement: "Intellect Encadrement", editions: "Intellect Éditions", creation: "Intellect Création", publicite: "Intellect Publicité", autre: "Autre projet particulier"};
 function projHTML(pr){
   const items = pr && pr.status === "ok" ? (pr.items || []) : [];
-  const intro = `<p>Cette rubrique vous permet de créer vos projets d'écriture, de lecture et d'autres projets liés aux services d'UniversIntellect. Un projet peut rester un brouillon, visible par vous seul, ou être remis à UniversIntellect lorsqu'il est prêt.</p>`;
+  const intro = `<p>Cette rubrique vous permet de créer vos projets d'écriture, de lecture et d'autres projets liés aux services d'UniversIntellect. Un projet peut rester un brouillon, visible par vous seul, ou être remis à UniversIntellect lorsqu'il est prêt. Vous pouvez garder 100 projets au maximum et en envoyer 3 par mois à UniversIntellect (projets envoyés ce mois-ci : <b>${(pr && pr.envoyes_mois) || 0} / 3</b>).</p>`;
   const list = items.length ? `<ul class="prjl">${items.map(x => `<li><div><b>${esc(x.titre)}</b><div class="meta">${esc(PTYPE[x.type] || x.type)} · ${x.statut === "remis" ? "Remis à UniversIntellect" : "Brouillon, juste pour moi"} · ${fdt(x.at)}</div></div><div class="prja"><button type="button" class="textlink" data-projopen="${esc(x.id)}">${x.statut === "remis" ? "Voir" : "Modifier"}</button>${x.statut === "remis" ? "" : `<button type="button" class="textlink fr" data-projdel="${esc(x.id)}">Supprimer</button>`}</div></li>`).join("")}</ul>` : "";
   return intro + list + `<div class="centerbtns"><button class="btn" type="button" data-newproj>${items.length ? "Ajouter un projet" : "Créer un projet"}</button></div>`;
 }
 function msgPanel(m){
   const items = m && m.status === "ok" ? (m.items || []) : [];
-  return `<p>Retrouvez ici les messages d'UniversIntellect (informations et avertissements) et écrivez-nous directement, sans passer par la page Contact. Vos messages restent ici jusqu'à ce que vous les supprimiez.</p>
+  return `<p>Retrouvez ici les messages d'UniversIntellect (informations et avertissements) et écrivez-nous directement, sans passer par la page Contact. Vous pouvez envoyer 3 messages tant que vous n'avez pas reçu de réponse ; dès qu'UniversIntellect vous répond, vous pouvez en envoyer 3 de plus (messages restants : <b>${m && m.status === "ok" && m.restants != null ? m.restants : 3}</b>). Au-delà de 20 messages, les plus anciens sont supprimés automatiquement.</p>
   <form class="f" id="msgForm" novalidate><label>Objet (facultatif)<input name="objet" maxlength="120"></label><label>Votre message<textarea name="corps" rows="4" maxlength="2000" required></textarea></label><div class="submsg errm" role="alert" hidden></div><button class="btn" type="submit">Envoyer à UniversIntellect</button></form>
   <div class="msgl">${items.length ? items.map(msgHTML).join("") : `<p class="meta">Vous n'avez aucun message pour le moment.</p>`}</div>`;
 }
 function compteHTML(p, s, f, h, w, m, pr){
   p = p || {}; const name = p.full_name || displayName(), mail = p.email || accEmail();
   const warn = w && w.status === "ok" && (w.items || []).length ? `<div class="submsg errm" role="alert" style="font-size:15px"><b>Message de l'équipe UniversIntellect</b>${w.items.map(x => `<p style="margin:6px 0 0">${esc(x.message)}<span class="meta"> (${fdt(x.at)})</span></p>`).join("")}<p style="margin:8px 0 0">Merci de respecter les règles d'utilisation de la plateforme.</p></div>` : "";
-  const prof = `<div class="mccard">${avHTML(p, name, "mcav")}<div><h3 style="margin:0">${esc(name)}</h3><p class="meta" style="margin:2px 0">${esc(mail)}</p><p class="meta" style="margin:0">Compte créé avec Google${p.created_at ? " · Membre depuis le " + fdt(p.created_at) : ""}</p></div></div>
-  <div class="mcinfo">${p.country ? `<p class="meta" style="margin:2px 0">Pays : ${esc(p.country)}</p>` : ""}${(p.interests || []).length ? `<p class="meta" style="margin:2px 0">Centres d'intérêt : ${esc(p.interests.join(", "))}</p>` : ""}</div>
+  const row = (l, v) => `<div class="pr"><dt>${l}</dt><dd>${v ? esc(v) : `<span class="meta">Non renseigné</span>`}</dd></div>`;
+  const prof = `<div class="mccard">${avHTML(p, name, "mcav")}<div class="mcid"><h3>${esc(name)}</h3><p class="meta">${esc(mail)}</p></div></div>
+  <dl class="pinfo">${row("Nom complet", name)}${row("Adresse e-mail", mail)}${row("Pays", p.country)}${row("Téléphone", p.phone)}${row("Date de naissance", p.birth_date ? fdate(p.birth_date) : "")}${row("Langue parlée", p.spoken_language)}${row("Centres d'intérêt", (p.interests || []).join(", "))}${row("Compte", "Créé avec Google" + (p.created_at ? " · membre depuis le " + fdt(p.created_at) : ""))}</dl>
   <div class="centerbtns"><button class="btn" type="button" data-editprof>Modifier mes informations</button><button class="btn ghost" type="button" data-logout>Se déconnecter</button><button class="btn ghost" type="button" data-delacc style="color:#b42318;border-color:#b42318">Supprimer mon compte</button></div>
   <form class="f" id="profForm" novalidate hidden>${profFields(p)}
     <div class="note" style="margin:-4px 0 0">L'adresse e-mail provient de votre compte Google et ne peut pas être modifiée ici.</div>
     <div class="submsg errm" role="alert" hidden></div>
-    <button class="btn" type="submit">Enregistrer</button></form>`;
+    <div class="centerbtns"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-editcancel>Annuler</button></div></form>`;
   let sub = "";
   if (s && s.status === "ok"){
     const t = SUBTYPE[s.type] || [s.type, ""], actif = s.state === "actif";
@@ -3383,7 +3470,7 @@ function compteHTML(p, s, f, h, w, m, pr){
     <table class="infotbl"><tr><td>Numéro d'abonnement</td><td><b>${esc(s.number)}</b></td></tr><tr><td>Type d'abonnement</td><td>${esc(t[0])}</td></tr><tr><td>Date d'achat</td><td>${fd2(s.purchased)}</td></tr><tr><td>Date d'expiration</td><td>${fd2(s.expires)}</td></tr><tr><td>Téléchargements restants</td><td><b>${esc(String(actif ? (s.dl_left == null ? "—" : s.dl_left) : 0))}</b>${lim ? " sur " + lim : ""}</td></tr></table>
     <div class="evo"><div class="evol"><span>Évolution de l'abonnement</span><span>${actif ? jours + (jours > 1 ? " jours restants" : " jour restant") : "Expiré"}</span></div><div class="bar2"><i style="width:${actif ? pct : 100}%"></i></div>
     ${lim ? `<div class="evol" style="margin-top:10px"><span>Téléchargements utilisés</span><span>${used} / ${lim}</span></div><div class="bar2"><i style="width:${dp}%"></i></div>` : ""}</div>
-    <div class="centerbtns"><a class="btn" href="#/acheter">${actif ? "Renouveler mon abonnement" : "Acheter un nouvel abonnement"}</a><button class="btn ghost" type="button" data-transfer>Déplacer mon abonnement vers une autre adresse e-mail</button></div>
+    <div class="centerbtns"><a class="btn" href="#/acheter">${actif ? "Renouveler mon abonnement" : "Acheter un nouvel abonnement"}</a><button class="btn ghost" type="button" data-transfer>Transfert d'abonnement</button></div>
     <div class="subbox" id="trBox" hidden><h3 style="margin-top:0">Transfert d'abonnement</h3>
       <form class="f subf" data-sub="transfer" novalidate>
         <label>Ancienne adresse e-mail<input name="email" type="email" autocomplete="off" required value="${esc(s.email)}"></label>
@@ -3398,8 +3485,9 @@ function compteHTML(p, s, f, h, w, m, pr){
     <div class="centerbtns"><a class="btn" href="#/acheter">Acheter un abonnement</a></div>${offersHTML()}`;
   }
   const ids = f && f.status === "ok" ? (f.books || []) : [], books = ids.map(id => ITEMS.find(x => x.id === id)).filter(Boolean);
-  const fav = books.length ? `<ul class="favl">${books.map(b => `<li><button type="button" class="textlink" data-open="${esc(b.id)}">${esc(b.title)}</button>${b.author ? `<span class="meta"> — ${esc(b.author)}</span>` : ""}<button type="button" class="textlink fr" data-favrm="${esc(b.id)}">Retirer</button></li>`).join("")}</ul>`
-    : `<p>Vous n'avez pas encore de livre favori. Appuyez sur le cœur d'un livre pour l'ajouter à vos favoris.</p>`;
+  const favNote = `<p class="note">Cette rubrique est votre mini-bibliothèque personnelle : elle garde les livres que vous ajoutez avec le bouton « Ajouter » (100 livres au maximum). Pour retirer un livre, appuyez sur « Retirer » dans son bloc, ou sur « Tout retirer » pour vider la liste. Quand la limite est atteinte, retirez un livre pour en ajouter un autre.</p><p class="meta"><b>${books.length}</b> / 100 livres</p>`;
+  const fav = favNote + (books.length ? `<div class="centerbtns"><button class="btn ghost" type="button" data-favclear>Tout retirer</button></div><div class="grid bkcgrid favgrid">${books.map(itemCard).join("")}</div>`
+    : `<p>Vous n'avez pas encore de livre dans cette rubrique. Appuyez sur « Ajouter » dans le bloc d'un livre pour le garder ici.</p>`);
   const pay = h && h.status === "ok" ? (h.payments || []) : [], dls = h && h.status === "ok" ? (h.downloads || []) : [];
   let his = pay.length ? `<table class="infotbl">${pay.map(x => `<tr><td>${fdt(x.paid_at)}</td><td>${x.renewal ? "Renouvellement" : "Achat"} · Abonnement ${esc((SUBTYPE[x.plan] || [x.plan])[0])}</td><td style="text-align:right">${esc(String(x.amount))} $</td></tr>`).join("")}</table>` : `<p class="meta">Aucun paiement pour le moment.</p>`;
   his += dls.length ? `<h3>Téléchargements récents</h3><ul class="favl">${dls.slice(0, 20).map(x => `<li>${esc(x.titre || x.book_id)}<span class="meta"> — ${fdt(x.at)}</span></li>`).join("")}</ul>` : "";
@@ -3448,6 +3536,7 @@ function projForm(x){
     <label>Type de projet<select name="type"${ro ? " disabled" : ""}>${Object.keys(PTYPE).map(k => `<option value="${k}"${k === (x.type || "ecriture") ? " selected" : ""}>${esc(PTYPE[k])}</option>`).join("")}</select></label>
     <label>Titre<input name="titre" maxlength="120" required value="${esc(x.titre || "")}"${ro ? " readonly" : ""}></label>
     <label>Contenu<textarea name="contenu" rows="8" maxlength="20000"${ro ? " readonly" : ""}>${esc(x.contenu || "")}</textarea></label>
+    ${ro ? "" : `<label>Date de rappel (facultatif)<input name="rappel" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${esc(x.rappel || "")}"><small class="fhint">À cette date, un message automatique du service de rappel projet d'UniversIntellect vous sera envoyé dans votre messagerie.</small></label>`}
     <div class="submsg errm" role="alert" hidden></div>
     ${ro ? `<p class="meta">Ce projet a été remis à UniversIntellect et ne peut plus être modifié.</p>` : `<div class="centerbtns"><button class="btn ghost" type="submit" data-rem="0">Garder en brouillon (juste pour moi)</button><button class="btn" type="submit" data-rem="1">Remettre à UniversIntellect</button></div>`}</form></div>`);
 }
@@ -3456,7 +3545,8 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 document.addEventListener("change", e => {
   if (e.target && e.target.id === "mcSel"){
     MCSEL.v = e.target.value; document.querySelectorAll(".mcp").forEach(x => { x.hidden = x.id !== "mcp-" + MCSEL.v; });
-    if (MCSEL.v === "messagerie") markRead();
+    if (MCSEL.v === "messagerie") markRead(); else if (MCSEL.prev === "messagerie") purgeAuto();
+    MCSEL.prev = MCSEL.v;
   }
 });
 document.addEventListener("click", async e => {
@@ -3467,6 +3557,9 @@ document.addEventListener("click", async e => {
   const po = t.closest("[data-projopen]"); if (po){ const x = ((MC.pr && MC.pr.items) || []).find(i => i.id === po.dataset.projopen); if (x) projForm(Object.assign({}, x)); return; }
   const pd = t.closest("[data-projdel]"); if (pd){ if (!confirm("Supprimer ce brouillon ?")) return; try { await rpcA("delete_my_projet", {p_id: pd.dataset.projdel}); } catch (x){} bindCompte(); return; }
   const md = t.closest("[data-msgdel]"); if (md){ try { await rpcA("delete_my_message", {p_id: md.dataset.msgdel}); } catch (x){} bindCompte(); return; }
+  if (t.closest("[data-editcancel]")){ MCSEL.edit = false; PHO.data = null; PHO.reset = false; const f = $("#profForm"); if (f) f.hidden = true; const top = $("#mcp-profil"); if (top) top.scrollIntoView({block: "start"}); return; }
+  if (t.closest("[data-favclear]")){ if (!confirm("Retirer tous les livres de vos favoris ? Cette action est immédiate.")) return; try { const r = await rpcA("clear_favoris"); if (r.status !== "ok") throw 0; AUTH.favs.clear(); paintLikes(); toast("Tous les livres ont été retirés."); } catch (x){ toast("Action impossible pour le moment. Réessayez dans un instant."); } MCSEL.v = "fav"; bindCompte(); return; }
+  const zc = t.closest(".bkc-cover"); if (zc){ const im = zc.querySelector("img"); if (im){ openModal(`<div class="pad zoomc"><img src="${esc(im.currentSrc || im.src)}" alt="Couverture agrandie"></div>`); return; } }
   const oc = t.closest("[data-onbcancel]"); if (oc){ ONB.ret = ""; await authLogout(); location.hash = "#/accueil"; return; }
 });
 document.addEventListener("submit", async e => {
@@ -3476,7 +3569,7 @@ document.addEventListener("submit", async e => {
     e.preventDefault(); const msg = f.querySelector(".submsg"), btn = f.querySelector("button"), c = f.elements.corps.value.trim();
     if (c.length < 2){ msg.hidden = false; msg.textContent = "Écrivez votre message."; return; }
     btn.disabled = true;
-    try { const r = await rpcA("send_message", {p_objet: f.elements.objet.value.trim(), p_corps: c}); if (r.status === "limit"){ msg.hidden = false; msg.textContent = "Vous avez envoyé beaucoup de messages. Réessayez dans une heure."; btn.disabled = false; return; } if (r.status !== "ok") throw 0; toast("Votre message a été envoyé à UniversIntellect."); bindCompte(); }
+    try { const r = await rpcA("send_message", {p_objet: f.elements.objet.value.trim(), p_corps: c}); if (r.status === "limit_reply"){ msg.hidden = false; msg.textContent = "Vous avez déjà envoyé 3 messages sans réponse. Attendez la réponse d'UniversIntellect avant d'en envoyer d'autres."; btn.disabled = false; return; } if (r.status === "limit"){ msg.hidden = false; msg.textContent = "Vous avez envoyé beaucoup de messages. Réessayez dans une heure."; btn.disabled = false; return; } if (r.status !== "ok") throw 0; toast("Votre message a été envoyé à UniversIntellect."); bindCompte(); }
     catch (x){ msg.hidden = false; msg.textContent = "Le message n'a pas pu être envoyé. Réessayez dans un instant."; btn.disabled = false; }
     return;
   }
@@ -3484,7 +3577,7 @@ document.addEventListener("submit", async e => {
     e.preventDefault(); const msg = f.querySelector(".submsg"), rem = SUBMITTER === "1"; SUBMITTER = null;
     if (!f.elements.titre.value.trim()){ msg.hidden = false; msg.textContent = "Donnez un titre à votre projet."; return; }
     if (rem && !confirm("Remettre ce projet à UniversIntellect ? Vous ne pourrez plus le modifier.")) return;
-    try { const r = await rpcA("save_projet", {p_id: f.dataset.id || null, p_type: f.elements.type.value, p_titre: f.elements.titre.value.trim(), p_contenu: f.elements.contenu.value, p_remettre: rem}); if (r.status !== "ok") throw 0; closeModal(); toast(rem ? "Votre projet a été remis à UniversIntellect." : "Votre brouillon est enregistré."); MCSEL.v = "projets"; bindCompte(); }
+    try { const r = await rpcA("save_projet", {p_id: f.dataset.id || null, p_type: f.elements.type.value, p_titre: f.elements.titre.value.trim(), p_contenu: f.elements.contenu.value, p_remettre: rem, p_rappel: (f.elements.rappel && f.elements.rappel.value) || null}); if (r.status === "limit_month"){ msg.hidden = false; msg.textContent = "Vous avez déjà envoyé 3 projets à UniversIntellect ce mois-ci. Vous pourrez en envoyer d'autres le mois prochain ; vous pouvez garder celui-ci en brouillon."; return; } if (r.status === "limit"){ msg.hidden = false; msg.textContent = "Vous avez atteint la limite de 100 projets. Supprimez un brouillon pour en créer un nouveau."; return; } if (r.status === "invalid_date"){ msg.hidden = false; msg.textContent = "La date de rappel doit être aujourd'hui ou plus tard."; return; } if (r.status !== "ok") throw 0; closeModal(); toast(rem ? "Votre projet a été remis à UniversIntellect." : "Votre brouillon est enregistré."); MCSEL.v = "projets"; bindCompte(); }
     catch (x){ msg.hidden = false; msg.textContent = "Le projet n'a pas pu être enregistré. Réessayez dans un instant."; }
   }
 });
